@@ -247,10 +247,16 @@ are all detected automatically.
 vercel deploy --prod
 ```
 
-**Production currently sits behind Vercel Deployment Protection**, so every
-request redirects to Vercel SSO and the site is not publicly reachable. Use
-`vercel curl <url>` to fetch it from the terminal, or turn protection off in
-Project Settings → Deployment Protection when you want it public.
+Live, publicly reachable, at
+https://explain-5jv97hufy-eunice-modupes-projects.vercel.app
+
+SSO deployment protection was turned off (`vercel project protection disable
+--sso`) so the URL is shareable. Git fork protection is still on. To put the
+site back behind Vercel SSO:
+
+```bash
+vercel project protection enable --sso
+```
 
 The repo is not connected to Vercel's Git integration yet — `vercel link` tried
 `PenielShell/explain` and could not reach it. Connecting it with `vercel git
