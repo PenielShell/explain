@@ -139,22 +139,26 @@ The current setup returns a 404 status, a server-rendered body and a correct
 
 ### Region
 
-The live project `explain` (`vrhdkcbhdaxxsbvqmpuc`) is in **`eu-west-1` (Ireland)**.
+The live project is **`explain-fra` (`yowonzhgujyaikdxnuzc`) in `eu-central-1`
+(Frankfurt)**.
 
-That satisfies EU data residency, which is the point that matters: letter
-contents are personal data and never leave the EU. `eu-central-1` (Frankfurt)
-would be the lower-latency choice for German users — roughly 5–15 ms versus
-25–35 ms from Germany, which compounds over several round trips per request.
+Frankfurt because Germany is the launch market and expansion is EU-only: letter
+contents are personal data and never leave the EU, and Frankfurt is the
+lowest-latency EU region for German users — roughly 5–15 ms from Germany versus
+25–35 ms from Ireland, which compounds over several round trips per request.
 
 Supabase fixes a project's region at creation and **cannot change it
-afterwards**, so moving means creating a new project and re-running
-`db push`. That is cheap while the database is empty and expensive once it
-holds user data.
+afterwards**, so moving means creating a new project and re-running `db push`.
+That is cheap while the database is empty and expensive once it holds user data.
+
+It is called `explain-fra` only because Supabase refuses duplicate project
+names within an organisation and an older `explain` still existed when it was
+created. Rename it to `explain` in the dashboard once that one is gone.
 
 ### Creating it
 
-The project exists and all three migrations are applied. These are the steps
-that produced it, for reference or for recreating it in another region:
+All three migrations are applied. These are the steps that produced the
+project, for reference or for recreating it in another region:
 
 ```bash
 npx supabase login                       # browser flow, once
@@ -162,7 +166,7 @@ npx supabase orgs list                   # grab your --org-id
 npx supabase projects create explain \
   --org-id <org-id> \
   --region eu-central-1 \
-  --db-password '<a strong password>'
+  --db-password '<a strong password>'   # kept in supabase/.env.local (gitignored)
 
 npx supabase link --project-ref <project-ref>
 npx supabase db push                     # applies supabase/migrations in order
