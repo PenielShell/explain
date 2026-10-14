@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "title": "Explain",
+    "description": "Turn dense material into explanations anyone can follow."
+  },
+  "Nav": {
+    "skipToContent": "Skip to content",
+    "features": "Features",
+    "docs": "Docs"
+  },
+  "HomePage": {
+    "eyebrow": "Now in early access",
+    "title": "Make hard things easy to read",
+    "subtitle": "Explain rewrites dense material into clear, structured explanations — in your reader's language.",
+    "primaryCta": "Get started",
+    "secondaryCta": "See how it works",
+    "stat": "{count, plural, =0 {No explanations yet} one {# explanation generated} other {# explanations generated}}",
+    "lastUpdated": "Last updated {date, date, long}"
+  },
+  "Features": {
+    "heading": "Built for clarity",
+    "clarity": {
+      "title": "Plain language",
+      "description": "Jargon is replaced with words your reader already knows, without losing precision."
+    },
+    "structure": {
+      "title": "Real structure",
+      "description": "Long passages become sections, summaries and examples you can actually scan."
+    },
+    "languages": {
+      "title": "Every locale",
+      "description": "The interface and your content both travel — translations are wired in from the first commit."
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "locale": "{locale, select, en {English} de {Deutsch} other {Unknown}}"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "That page doesn't exist, or it moved somewhere else.",
+    "back": "Back to home"
+  },
+  "Footer": {
+    "builtWith": "Built with Next.js, TypeScript and Tailwind CSS."
+  }
+}
