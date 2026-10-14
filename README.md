@@ -241,6 +241,75 @@ local stack (`supabase start`, `supabase db reset`, `supabase db dump`) needs
 Docker, which is not installed here, so local iteration on migrations will need
 Docker Desktop or Podman first.
 
+## Claude API
+
+### The key
+
+`ANTHROPIC_API_KEY` is read from the server environment. It deliberately has no
+`NEXT_PUBLIC_` prefix, so Next.js never inlines it into the browser bundle, and
+`src/app/api/explain/route.ts` is the only module that touches it.
+
+- **Locally:** in `.env`, which `.gitignore` excludes. `.env.example` documents
+  the variable and is the one `.env*` file that *is* committed.
+- **On Vercel:** stored as a Secret for Production and Preview
+  (`vercel env ls` to confirm). Not set for Development — local `.env` covers
+  that. Changing it needs a redeploy to take effect.
+
+Never pass the key to the client, and don't read it from a Client Component —
+`new Anthropic()` picks it up from the environment on its own.
+
+### The route
+
+`POST /api/explain` takes a letter and returns a plain-language explanation.
+
+```bash
+curl -s -X POST http://localhost:3000/api/explain \
+  -H "Content-Type: application/json" \
+  -d '{"locale":"de","text":"Sehr geehrte Frau Muster, ..."}'
+```
+
+```jsonc
+{
+  "explanation": "**Was ist das?** ...",
+  "locale": "de",
+  "model": "claude-opus-5-5",
+  "stopReason": "end_turn",
+  "usage": { "inputTokens": 462, "outputTokens": 777 }
+}
+```
+
+`GET /api/explain` is a config check: it reports whether the key is present
+**without** calling the API, so it costs nothing to hit.
+
+| Status | When |
+| ------ | ---- |
+| 400    | body isn't JSON, or `text` is missing/empty |
+| 413    | `text` is over 20,000 characters |
+| 422    | a safety classifier declined the request |
+| 429    | rate limited |
+| 500    | `ANTHROPIC_API_KEY` missing or rejected |
+| 502    | Claude API unreachable or erroring |
+
+Every validation failure returns before any API call, so bad input never costs
+anything.
+
+Notes on the request itself:
+
+- **Model is `claude-opus-5-5`.** Thinking is always on for it, so the
+  `thinking` parameter is omitted. Its effort default is `medium`, set
+  explicitly here so a future default change can't silently move it.
+- **Server-side refusal fallbacks are enabled** (`fallbacks: "default"`). If a
+  safety classifier declines, the API retries the same request on a fallback
+  model within the same call, and bills the rescue at that model's rates. Drop
+  the `fallbacks` and `betas` fields to turn this off.
+- **`maxDuration` is 60s.** A non-streaming Opus call took ~8s for a short
+  letter; the Vercel default would be tight for a long one.
+- **It does not stream.** Fine for a test route. For production, and
+  particularly for long letters, switch to `client.beta.messages.stream(...)`
+  with `.finalMessage()` so neither the SDK nor the function times out.
+- `locale` is validated against `src/i18n/routing.ts` and falls back to the
+  default locale, so the explanation comes back in the reader's language.
+
 ## Deploying
 
 Live on Vercel as the project `explain` under the `eunice-modupes-projects`
