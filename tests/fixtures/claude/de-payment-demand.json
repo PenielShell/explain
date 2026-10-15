@@ -1,25 +1,25 @@
 {
   "slug": "de-payment-demand",
   "description": "Payment demand with an amount, a due date and a late-payment surcharge.",
-  "recordedAt": "2026-10-15T09:14:54.121Z",
+  "recordedAt": "2026-10-15T10:40:11.570Z",
   "request": {
     "locale": "de",
     "text": "Sehr geehrter Herr Beispiel, aufgrund des Bescheides vom 14.09.2026 besteht eine Forderung in Höhe von 487,50 EUR. Der Betrag war am 01.10.2026 zur Zahlung fällig. Bis heute konnten wir keinen Zahlungseingang feststellen. Wir bitten Sie, den offenen Betrag bis zum 05.11.2026 auf das unten genannte Konto zu überweisen. Bei Nichtzahlung erheben wir einen Säumniszuschlag von 1 Prozent des rückständigen Betrages für jeden angefangenen Monat. Kassenzeichen: 99-4471-2."
   },
   "response": {
     "model": "claude-opus-5-5",
-    "id": "msg_011Cg3mWHvmDCkhvS1uAjE9Z",
+    "id": "msg_011Cg3t1X82MvbW7Yz39hZVE",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "thinking",
         "thinking": "",
-        "signature": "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"
+        "signature": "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"
       },
       {
         "type": "text",
-        "text": "# Erklärung des Briefs\n\n## Worum geht es?\nDas ist eine **Zahlungserinnerung**. Sie sollen Geld bezahlen, das schon fällig war.\n\n## Was bedeutet das für Sie?\n- Am **14.09.2026** haben Sie einen Bescheid bekommen. Danach müssen Sie **487,50 Euro** zahlen.\n- Sie hätten das Geld bis zum **01.10.2026** zahlen müssen.\n- Bei der Behörde ist bis jetzt **keine Zahlung angekommen**.\n- Sie sollen das Geld jetzt bis spätestens **05.11.2026** überweisen.\n- Wenn Sie nicht zahlen, wird es teurer: Für **jeden angefangenen Monat** kommt **1 Prozent** dazu. Das sind etwa **4,90 Euro pro Monat**.\n\n## Was ist unklar?\n- Im Text steht nicht, **wer** den Brief geschickt hat und **wofür** das Geld ist. Das steht vermutlich im Bescheid vom 14.09.2026.\n- Die **Kontonummer** steht „unten“, ist aber im Text hier nicht enthalten. Schauen Sie im Original-Brief nach.\n- Es steht nicht klar da, **ab wann** der Zuschlag berechnet wird: ab dem 01.10. oder erst nach dem 05.11.\n\n## Was sollten Sie jetzt tun?\n1. **Prüfen Sie, ob Sie schon bezahlt haben.** Wenn ja: Melden Sie sich bei der Behörde und schicken Sie einen Beleg, zum Beispiel einen Kontoauszug.\n2. **Wenn nicht: Überweisen Sie 487,50 Euro bis zum 05.11.2026** auf das Konto im Brief.\n3. Schreiben Sie bei der Überweisung unbedingt das **Kassenzeichen 99-4471-2** in den Verwendungszweck. Sonst kann die Behörde Ihre Zahlung vielleicht nicht zuordnen.\n4. **Wenn Sie nicht alles auf einmal zahlen können:** Melden Sie sich möglichst vor dem 05.11. bei der Behörde und fragen Sie nach einer Lösung.\n5. **Wenn Sie denken, dass die Forderung falsch ist:** Holen Sie sich Hilfe, zum Beispiel bei einer Beratungsstelle. Ich kann keine Rechtsberatung geben."
+        "text": "# Erklärung des Briefs\n\n## Worum geht es?\n\nDas ist eine **Zahlungserinnerung**. Sie schulden **487,50 Euro**. Dieser Betrag stammt aus einem früheren Brief (einem „Bescheid“) vom **14.09.2026**. Sie hätten bis zum **01.10.2026** bezahlen sollen. Laut dem Absender ist bisher kein Geld angekommen.\n\n## Was bedeutet das für Sie?\n\n- Sie sollen die **487,50 Euro bis zum 05.11.2026** überweisen.\n- Wenn Sie nicht zahlen, kommt ein **Zuschlag** dazu: **1 % des offenen Betrags für jeden angefangenen Monat**. Bei 487,50 Euro sind das **etwa 4,88 Euro pro Monat**.\n\n## Was im Brief unklar ist\n\n- **Wer den Brief geschickt hat**, steht im Text nicht. Das sehen Sie wahrscheinlich im Briefkopf.\n- **Wofür** Sie das Geld schulden, steht nur im früheren Bescheid vom 14.09.2026.\n- **Die Kontonummer** fehlt im Text. Es heißt nur „unten genannte Konto“. Sie steht vermutlich weiter unten auf dem Original.\n- **Ab wann** der Zuschlag berechnet wird, sagt der Brief nicht genau.\n\n## Was Sie jetzt tun können\n\n1. **Prüfen Sie, ob Sie schon bezahlt haben.** Schauen Sie auf Ihre Kontoauszüge. Wenn ja, melden Sie sich beim Absender und schicken Sie einen Nachweis.\n2. **Wenn nicht: Zahlen Sie bis zum 05.11.2026.** Schreiben Sie bei der Überweisung unbedingt das **Kassenzeichen 99-4471-2** in den Verwendungszweck. So kann Ihre Zahlung richtig zugeordnet werden.\n3. **Wenn Sie nicht alles auf einmal zahlen können**, melden Sie sich **vor** dem 05.11. beim Absender und fragen Sie nach einer Lösung, zum Beispiel einer Ratenzahlung.\n4. **Wenn Sie glauben, dass die Forderung falsch ist**, suchen Sie den Bescheid vom 14.09.2026 heraus und wenden Sie sich an den Absender oder an eine Beratungsstelle.\n\n*Hinweis: Das ist eine Erklärung in einfacher Sprache, keine Rechtsberatung.*"
       }
     ],
     "container": null,
@@ -37,7 +37,7 @@
       "iterations": [
         {
           "input_tokens": 430,
-          "output_tokens": 1252,
+          "output_tokens": 1246,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -48,9 +48,9 @@
           "model": null
         }
       ],
-      "output_tokens": 1252,
+      "output_tokens": 1246,
       "output_tokens_details": {
-        "thinking_tokens": 374
+        "thinking_tokens": 337
       },
       "service_tier": "standard",
       "inference_geo": "global"

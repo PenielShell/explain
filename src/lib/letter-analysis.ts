@@ -103,6 +103,11 @@ export const letterAnalysisSchema = z.object({
     .describe(
       "When readable is false, one short sentence saying what is wrong with the image, addressed to the person who took it. Null when readable is true.",
     ),
+  letter_text: z
+    .string()
+    .describe(
+      "The letter transcribed verbatim, as printed, including the reference number and any dates. Keep the original language and wording - this is the record a follow-up question is answered from, so do not summarise, correct or translate it. Empty string if unreadable.",
+    ),
   summary: z
     .string()
     .describe(

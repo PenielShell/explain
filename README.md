@@ -522,6 +522,123 @@ This is not hypothetical: one of these pages is already titled
 produces answers that look sourced and are wrong, which is worse than no
 sources at all.
 
+## Accounts, archive and reminders
+
+Nothing is saved until a reader asks for it. The upload flow works signed out;
+the offer to keep a letter comes **after** the first result, when they can see
+what they would be saving.
+
+### Magic-link sign-in
+
+`POST /api/auth/magic-link` emails a link; `/auth/confirm` exchanges the token
+and sets the session. There is no password, so there is no password to leak.
+
+Two things worth knowing:
+
+- **The reply is identical whether or not the address has an account.** Saying
+  "no such user" would turn this into a way to find out who is registered.
+- **`/auth/confirm` sits outside the `[locale]` segment.** The link is built by
+  Supabase and lives in an email, so it must not depend on a locale prefix; the
+  locale travels as a query parameter.
+
+Sessions are refreshed in `src/proxy.ts`, which also does the i18n routing. The
+refreshed cookies are copied onto the response next-intl produced — that
+response may be a redirect, and a redirect that dropped the new cookies would
+sign the reader out on their next click.
+
+The analysis survives the trip to the email client in `localStorage`
+(`src/lib/pending-letter.ts`), and `ClaimPendingLetter` writes it to the
+archive on return. **Limitation:** open the link on a different device and the
+letter isn't there — they have to upload it again.
+
+### Archive
+
+`/{locale}/letters` groups by sender, biggest group first, unknown senders
+last. Search is a plain GET form, so a search survives a reload and can be
+shared.
+
+Search runs on a generated `tsvector` over sender, title, reference and the
+letter's own text, with the `german` config — the default would not stem German.
+The letter text is in there deliberately: a reader searches for a phrase they
+remember reading, not for metadata.
+
+### Follow-up chat
+
+`POST /api/letters/[id]/chat` answers from the stored letter text plus official
+passages retrieved **for the question asked** — not the original classification
+query, because "what happens if I miss the date" needs different passages than
+the first pass did. Citations are filtered against what was actually supplied,
+the same guard as the analysis. An unanswerable question gets told so.
+
+### Reply drafts, and what we refuse
+
+`src/lib/reply-guardrails.ts`. **No guardrails existed in the repo, so these
+are defined there and are meant to be reviewed.**
+
+Drafted: `submit_documents`, `request_extension`, `request_clarification`,
+`confirm_receipt`, `report_change`.
+
+Refused: objections and appeals, disputing facts or amounts, admitting or
+denying liability, anything touching court proceedings, negotiating what is
+owed.
+
+The line is **neutral administrative correspondence, not legal acts**, and the
+reason is the asymmetry of harm. A clumsy covering note for some payslips
+wastes a stamp. A clumsy Widerspruch can forfeit a right on a statutory
+deadline, and it reads as authoritative precisely because software produced it.
+The reader who most needs this help is least placed to judge whether the draft
+was any good. Refusing, and naming an advice service, is the better answer.
+
+The allow-list is enforced **before** any model call, so a client asking for
+`widerspruch` is turned away without spending anything; the prompt is a second
+line of defence for a request dressed up as an allowed type.
+
+Drafts are shown in two columns: the reply in the letter's own language (what
+gets sent) beside a translation in the reader's language (so they can check
+what they are about to send). Anything that needs filling in is left as a
+`[placeholder]`, so it is obviously unfinished rather than silently wrong.
+
+### Deadline reminders
+
+`vercel.json` runs `/api/cron/deadline-reminders` daily at 07:00 UTC, emailing
+anyone whose deadline is **7 or 2 days** away.
+
+- Vercel Cron signs its requests with `CRON_SECRET`. Without that variable the
+  endpoint refuses to run at all, rather than letting anyone trigger a mailout.
+- Every send is recorded in `deadline_reminders`, unique on
+  `(deadline_id, days_before)`. That constraint is the only thing stopping a
+  re-run from emailing the same person twice.
+- The record is written **after** a confirmed send. With no mailer configured
+  the job reports what it *would* have sent and records nothing, so configuring
+  Resend later doesn't skip reminders that were never actually delivered.
+
+Needs `RESEND_API_KEY` and `REMINDER_FROM`. Supabase's built-in mailer only
+sends auth emails.
+
+### Deleting things for real
+
+`DELETE /api/letters/[id]` and `DELETE /api/account`. No soft-delete flag, no
+retention copy — the rows are gone.
+
+Deleting the auth user cascades through `public.users` to letters, deadlines,
+chat messages, source links and pending reminders; every foreign key in that
+chain is `ON DELETE CASCADE`. Account deletion asks the reader to type the
+confirmation word, because it takes every letter they have saved with it.
+
+### Verified against a real database
+
+`npm run verify:accounts` creates two throwaway users, exercises all of the
+above and deletes everything it made. **29 checks pass**, including that a
+second user cannot read, delete or post to the first user's letter, and that
+deleting a letter takes its deadline, messages and reminders with it.
+
+That script earned its keep immediately: it found that **every chat message
+insert would have failed**. PostgREST normalises the column list across a bulk
+insert, so the question row — which omitted `citations` while the answer row
+supplied it — was sent as an explicit `NULL` and rejected by the `NOT NULL`.
+No mocked test would have caught it. There is now a regression test for it in
+the database suite.
+
 ## Testing
 
 | Command                    | What it runs                                       |

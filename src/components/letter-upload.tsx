@@ -13,6 +13,7 @@ import {
 } from "@/lib/letter-analysis";
 import {readSse} from "@/lib/sse-client";
 import LetterResult from "./letter-result";
+import SaveLetter from "./save-letter";
 
 const ACCEPT_ATTRIBUTE = [...ACCEPTED_IMAGE_TYPES, ACCEPTED_PDF_TYPE].join(",");
 const MAX_MEGABYTES = MAX_UPLOAD_BYTES / 1024 / 1024;
@@ -44,7 +45,7 @@ type State =
   | {name: "idle"}
   | {name: "ready"; file: File}
   | {name: "working"; phase: Phase; summary: string}
-  | {name: "done"; analysis: LetterAnalysis}
+  | {name: "done"; analysis: LetterAnalysis; letterTypeKey: string | null}
   | {name: "retake"; reason: string | null}
   | {name: "error"; messageKey: UploadErrorKey};
 
@@ -126,6 +127,7 @@ export default function LetterUpload() {
     }
 
     let summary = "";
+    let letterTypeKey: string | null = null;
 
     for await (const message of readSse(response.body)) {
       if (message.event === "status") {
@@ -136,7 +138,12 @@ export default function LetterUpload() {
         continue;
       }
 
-      if (message.event === "classified" || message.event === "sources") {
+      if (message.event === "classified") {
+        letterTypeKey = (message.data as {letterType?: string}).letterType ?? null;
+        continue;
+      }
+
+      if (message.event === "sources") {
         // Informational; the result event carries what the UI renders.
         continue;
       }
@@ -150,7 +157,7 @@ export default function LetterUpload() {
 
       if (message.event === "result") {
         const {analysis} = message.data as {analysis: LetterAnalysis};
-        setState({name: "done", analysis});
+        setState({name: "done", analysis, letterTypeKey});
         return;
       }
 
@@ -172,7 +179,17 @@ export default function LetterUpload() {
   }
 
   if (state.name === "done") {
-    return <LetterResult analysis={state.analysis} onStartOver={reset} />;
+    return (
+      <div className="flex flex-col gap-6">
+        <LetterResult analysis={state.analysis} onStartOver={reset} />
+        {/* Offered here, not before: the reader can see what they would be
+            saving and whether it was any use. */}
+        <SaveLetter
+          analysis={state.analysis}
+          letterTypeKey={state.letterTypeKey}
+        />
+      </div>
+    );
   }
 
   return (

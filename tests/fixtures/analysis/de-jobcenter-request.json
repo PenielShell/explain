@@ -1,7 +1,7 @@
 {
   "slug": "de-jobcenter-request",
   "description": "Synthetic German authority letter: missing income proof, a deadline, an amount and a reference number.",
-  "recordedAt": "2026-10-15T09:15:16.792Z",
+  "recordedAt": "2026-10-15T10:40:32.027Z",
   "request": {
     "locale": "de",
     "mediaType": "application/pdf",
@@ -10,16 +10,17 @@
   "model": "claude-opus-5-5",
   "stopReason": "end_turn",
   "usage": {
-    "inputTokens": 4709,
-    "outputTokens": 1120
+    "inputTokens": 4818,
+    "outputTokens": 1297
   },
-  "rawText": "{\"readable\":true,\"unreadable_reason\":null,\"summary\":\"Das Jobcenter Musterstadt teilt Ihnen mit, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen die fehlenden Einkommensnachweise für Januar bis März 2026 bis zum 28.10.2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne zu erklären, wofür sie ist oder bis wann sie bezahlt werden soll.\",\"sender\":\"Jobcenter Musterstadt\",\"letter_type\":\"Aufforderung zur Einreichung von Unterlagen\",\"urgency\":\"high\",\"deadline_date\":\"2026-10-28\",\"deadline_description\":\"Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 nachreichen\",\"amount_value\":487.5,\"amount_currency\":\"EUR\",\"reference_number\":\"1234/567890\",\"action_steps\":[{\"step\":\"Sammeln Sie alle Einkommensnachweise für Januar, Februar und März 2026 (z. B. Lohnabrechnungen).\",\"citations\":[]},{\"step\":\"Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter ein und geben Sie dabei das Aktenzeichen 1234/567890 an.\",\"citations\":[]},{\"step\":\"Lassen Sie sich die Abgabe bestätigen oder heben Sie einen Nachweis über den Versand auf, und behalten Sie Kopien.\",\"citations\":[]},{\"step\":\"Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist.\",\"citations\":[]},{\"step\":\"Wenn Sie die Frist nicht schaffen, melden Sie sich vor dem 28.10.2026 beim Jobcenter.\",\"citations\":[]}],\"grounded\":false,\"sources_note\":\"Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie offene Fragen direkt mit dem Jobcenter.\",\"risk_flags\":[\"deadline_soon\",\"money_owed\",\"benefit_at_risk\"]}",
+  "rawText": "{\"readable\":true,\"unreadable_reason\":null,\"letter_text\":\"Jobcenter Musterstadt\\nBehoerdenstrasse 12, 12345 Musterstadt\\nFrau Erika Muster\\nBeispielweg 3\\n12345 Musterstadt\\nMusterstadt, 05.10.2026\\nAktenzeichen: 1234/567890\\nAufforderung zur Mitwirkung\\nSehr geehrte Frau Muster,\\ngemaess Paragraph 60 Abs. 1 SGB I sind Sie verpflichtet, die fuer die\\nLeistung erheblichen Tatsachen anzugeben. Die von Ihnen eingereichten\\nUnterlagen sind unvollstaendig.\\nWir fordern Sie auf, die fehlenden Einkommensnachweise fuer den\\nZeitraum 01.01.2026 bis 31.03.2026 bis zum 28.10.2026 nachzureichen.\\nAusserdem besteht eine offene Forderung in Hoehe von 487,50 EUR.\\nSollten Sie dieser Aufforderung nicht fristgerecht nachkommen, kann die\\nLeistung gemaess Paragraph 66 SGB I ganz oder teilweise entzogen werden.\\nMit freundlichen Gruessen\\nSachgebiet Leistungen\",\"summary\":\"Das Jobcenter Musterstadt schreibt Ihnen, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen bis zum 28.10.2026 die fehlenden Einkommensnachweise für Januar bis März 2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann Ihre Leistung ganz oder teilweise gestrichen werden. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne genauer zu erklären, wofür sie ist oder bis wann sie zu zahlen ist.\",\"sender\":\"Jobcenter Musterstadt\",\"letter_type\":\"Aufforderung zur Mitwirkung (Unterlagen nachreichen)\",\"urgency\":\"high\",\"deadline_date\":\"2026-10-28\",\"deadline_description\":\"Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 nachreichen\",\"amount_value\":487.5,\"amount_currency\":\"EUR\",\"reference_number\":\"1234/567890\",\"action_steps\":[{\"step\":\"Sammeln Sie alle Einkommensnachweise für Januar, Februar und März 2026 (z. B. Lohnabrechnungen).\",\"citations\":[]},{\"step\":\"Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter Musterstadt ein und geben Sie das Aktenzeichen 1234/567890 an.\",\"citations\":[]},{\"step\":\"Lassen Sie sich die Abgabe bestätigen (Eingangsstempel) oder bewahren Sie einen Versandnachweis und Kopien auf.\",\"citations\":[]},{\"step\":\"Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist.\",\"citations\":[]},{\"step\":\"Wenn Sie die Frist nicht schaffen, melden Sie sich vorher beim Jobcenter und erklären Sie den Grund.\",\"citations\":[]}],\"grounded\":false,\"sources_note\":\"Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie Fragen direkt mit dem Jobcenter Musterstadt oder einer Beratungsstelle.\",\"risk_flags\":[\"deadline_soon\",\"money_owed\",\"benefit_at_risk\"]}",
   "analysis": {
     "readable": true,
     "unreadable_reason": null,
-    "summary": "Das Jobcenter Musterstadt teilt Ihnen mit, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen die fehlenden Einkommensnachweise für Januar bis März 2026 bis zum 28.10.2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne zu erklären, wofür sie ist oder bis wann sie bezahlt werden soll.",
+    "letter_text": "Jobcenter Musterstadt\nBehoerdenstrasse 12, 12345 Musterstadt\nFrau Erika Muster\nBeispielweg 3\n12345 Musterstadt\nMusterstadt, 05.10.2026\nAktenzeichen: 1234/567890\nAufforderung zur Mitwirkung\nSehr geehrte Frau Muster,\ngemaess Paragraph 60 Abs. 1 SGB I sind Sie verpflichtet, die fuer die\nLeistung erheblichen Tatsachen anzugeben. Die von Ihnen eingereichten\nUnterlagen sind unvollstaendig.\nWir fordern Sie auf, die fehlenden Einkommensnachweise fuer den\nZeitraum 01.01.2026 bis 31.03.2026 bis zum 28.10.2026 nachzureichen.\nAusserdem besteht eine offene Forderung in Hoehe von 487,50 EUR.\nSollten Sie dieser Aufforderung nicht fristgerecht nachkommen, kann die\nLeistung gemaess Paragraph 66 SGB I ganz oder teilweise entzogen werden.\nMit freundlichen Gruessen\nSachgebiet Leistungen",
+    "summary": "Das Jobcenter Musterstadt schreibt Ihnen, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen bis zum 28.10.2026 die fehlenden Einkommensnachweise für Januar bis März 2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann Ihre Leistung ganz oder teilweise gestrichen werden. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne genauer zu erklären, wofür sie ist oder bis wann sie zu zahlen ist.",
     "sender": "Jobcenter Musterstadt",
-    "letter_type": "Aufforderung zur Einreichung von Unterlagen",
+    "letter_type": "Aufforderung zur Mitwirkung (Unterlagen nachreichen)",
     "urgency": "high",
     "deadline_date": "2026-10-28",
     "deadline_description": "Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 nachreichen",
@@ -32,11 +33,11 @@
         "citations": []
       },
       {
-        "step": "Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter ein und geben Sie dabei das Aktenzeichen 1234/567890 an.",
+        "step": "Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter Musterstadt ein und geben Sie das Aktenzeichen 1234/567890 an.",
         "citations": []
       },
       {
-        "step": "Lassen Sie sich die Abgabe bestätigen oder heben Sie einen Nachweis über den Versand auf, und behalten Sie Kopien.",
+        "step": "Lassen Sie sich die Abgabe bestätigen (Eingangsstempel) oder bewahren Sie einen Versandnachweis und Kopien auf.",
         "citations": []
       },
       {
@@ -44,12 +45,12 @@
         "citations": []
       },
       {
-        "step": "Wenn Sie die Frist nicht schaffen, melden Sie sich vor dem 28.10.2026 beim Jobcenter.",
+        "step": "Wenn Sie die Frist nicht schaffen, melden Sie sich vorher beim Jobcenter und erklären Sie den Grund.",
         "citations": []
       }
     ],
     "grounded": false,
-    "sources_note": "Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie offene Fragen direkt mit dem Jobcenter.",
+    "sources_note": "Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie Fragen direkt mit dem Jobcenter Musterstadt oder einer Beratungsstelle.",
     "risk_flags": [
       "deadline_soon",
       "money_owed",

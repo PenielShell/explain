@@ -1,28 +1,65 @@
-import {hasLocale} from 'next-intl';
-import createMiddleware from 'next-intl/middleware';
-import type {NextRequest} from 'next/server';
-import {routing} from './i18n/routing';
+import {createServerClient} from "@supabase/ssr";
+import {hasLocale} from "next-intl";
+import createMiddleware from "next-intl/middleware";
+import type {NextRequest} from "next/server";
+import {routing} from "./i18n/routing";
 
-// Negotiates the locale and redirects `/` to `/<locale>`.
-// Named `proxy.ts` because Next.js 16 renamed `middleware.ts`.
 const handleI18nRouting = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+/**
+ * Runs on every page request and does two jobs.
+ *
+ * Named `proxy.ts` because Next.js 16 renamed `middleware.ts`.
+ */
+export default async function proxy(request: NextRequest) {
   // `global-not-found.tsx` renders outside the `[locale]` segment, so it can't
   // read the locale from the route. Pass it along as a request header.
-  const segment = request.nextUrl.pathname.split('/')[1];
+  const segment = request.nextUrl.pathname.split("/")[1];
   const locale = hasLocale(routing.locales, segment)
     ? segment
     : routing.defaultLocale;
 
-  request.headers.set('x-app-locale', locale);
+  request.headers.set("x-app-locale", locale);
 
-  return handleI18nRouting(request);
+  const response = handleI18nRouting(request);
+
+  // Supabase access tokens last an hour. Refreshing here is what keeps a
+  // signed-in reader signed in; without it their session would simply expire
+  // mid-session and the archive would start returning nothing.
+  //
+  // The refreshed cookies have to be copied onto the response next-intl
+  // produced - it may be a redirect, and a redirect that drops the new cookies
+  // would log the reader out on their next navigation.
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) return response;
+
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        for (const {name, value, options} of cookiesToSet) {
+          response.cookies.set(name, value, options);
+        }
+      },
+    },
+  });
+
+  try {
+    await supabase.auth.getUser();
+  } catch {
+    // A refresh failure must not take the whole page down; the reader just
+    // appears signed out.
+  }
+
+  return response;
 }
 
 export const config = {
   // Match all pathnames except for
   // - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
   // - … the ones containing a dot (e.g. `favicon.ico`)
-  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)'
+  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
 };

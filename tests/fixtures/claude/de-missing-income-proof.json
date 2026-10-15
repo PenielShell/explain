@@ -1,25 +1,25 @@
 {
   "slug": "de-missing-income-proof",
   "description": "Authority asks for missing income documents, with a deadline and a threat to withdraw the benefit.",
-  "recordedAt": "2026-10-15T09:14:41.618Z",
+  "recordedAt": "2026-10-15T10:39:59.027Z",
   "request": {
     "locale": "de",
     "text": "Sehr geehrte Frau Muster, gemäß § 60 Abs. 1 Satz 1 Nr. 1 SGB I sind Sie verpflichtet, die für die Leistung erheblichen Tatsachen anzugeben. Die von Ihnen eingereichten Unterlagen sind unvollständig. Wir fordern Sie auf, die fehlenden Einkommensnachweise für den Zeitraum 01.01.2026 bis 31.03.2026 bis zum 28.10.2026 nachzureichen. Sollten Sie dieser Aufforderung nicht fristgerecht nachkommen, kann die Leistung gemäß § 66 SGB I ganz oder teilweise entzogen werden. Aktenzeichen: 1234/567890."
   },
   "response": {
     "model": "claude-opus-5-5",
-    "id": "msg_011Cg3mVgUoS6ChyHDQiLYBE",
+    "id": "msg_011Cg3szqfTgBcCKPbeS34ZZ",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "thinking",
         "thinking": "",
-        "signature": "CAQSkgYKEAgSGAI4AUIIdGhpbmtpbmcSDHrdpEIzTi73or7EHRoMi21/dNdR1tjvwm3yIjAy9T2epcic1rUxftpqnMnINewcfEuryMXjASCI6qtXbMK98BHTpMqgvOCSj2VI7kcqrwU/XU5CDx7Or9BNwXtVJEilMpHp47s8nbTb8qkxwGKK22GX1cbY9PlKCvUsflwD+9w4oH/Hc7ECmbC10C8wvBOky3szPZyJh2m+s+O6AgIGMwU68B1mdluZ9Lixc6eslJGIS2eD4IUzEwLbsYEH5AQ3ozP0+IyeO0Z24Q0lQj26ruxVs2D+GWdqORRFBA4l0u1I0E5UizyWwChkVFQa/Qv7nYojRQOFKLUxbxfaUWSYBM4lhcimMuSfzt3l1uga62uf0FRDNTGaqWKJSE1OCrDMx1zIrZ45ZbtfzZZngzJsA3aZhq8tZUCpAqzmqNWpfbJ6xtUYNzTdozAou67faL3xRBN0oajUig0sihn2ovOgMZAUPBYIElrU3c0M6JAeyZpAPTX1a3qYVvWc5Wc0hiB5PQP5+CCRb7KuqBlpmf2DOvQFBSb2NlCK4SUYUnn2wOyvCAhi0IJv40HPkwZGSWBXmmu28vxYykVGobvOL9suLi68QqYN6045IajYiJW9TtMYPG9AVQQYFuZeIArn9odVOuYh07EQNFzAFQyrF3z4hkb/JFVoGGcmfP1ALCLv2/DWVl92cp8xKydbc2eLD67VOPaBko334nIfMCehdZQJnh36QJotl19k9IkSNhTnS/sOL42pZIQSuzznrGVd8hjCS5xS6vd6khZJY3X59bl0QSsaNp6vL8WCdto8irtXVUjjSg4Of/9XCfW37uE4PmBFn2dkKFBdjWHOmtq7+zxFv5LUg3rfxbhN326iJAfMh5TxY7kJj1nfUU0HerAaXru9tnAWt8yDG+FRw7QhsyNkbNjRB68BDmhMx02SHIQHHKjr1ud20gsMhDk64YbRMDFQN4xXWLGA6RfjKRug04yU7mdRRcZzlrCct56CkNyGY1mBNUHS7L13GRJT2AYppg0YAQ=="
+        "signature": "CAQSpAcKEAgSGAI4AUIIdGhpbmtpbmcSDB9qCTgEj5aJ8dDRmxoMzy6lcs/yzE/yBRJdIjAxh46J5fijWvG4VNGHSGlo9HSPw8Wk2LkMkFP4lCTMT7gR+lAObQORtohtpL3NPjYqwQbdTpGjc1+Sb0hREiKwJs61vnZmBgemLVX11eQpULS0JmyCKMS+dDGI5uj0IBRf69qsIVOQCe8TlGRUlvPuSvts3cZ7DEUpVRT43tLWjIsihMf628dNbHy2qMBfP1Ue5sBax70wFd3gRahuP/FbxptbPPvr9ugZaTbI5u1Pq7RGCT96LF4slhmSQIWSeIjOeTM3rT5mdRZL2iD6fz1jeXstx1UoSCe7V+3M6URZA3c4cw882Zo9wYrCf0n8ZL7LvhQK8NjpqSPcBf1t7ViD1RfGVQjDpMN6PdJHvHzESvQwkFngDl1EEbK3HaAi3jVFK3dna0TOHgBdy1BICOWoF+3UIzWwyhZq3PMGNXAPW3MHaI56RrN3WDK0PVxj8luwmLRxc7CsjPGdltryk+NDT1MCmUAeNX21TYv8BLOdgomraoUGoJPHnEOwEPgkg2gOJmYp3JOvLv6PWoiR9VBx28+UaYmRbpu71TIhWVSWPZWZyHax3Ktdk7Iqi7lBEX29ACEFPpCiVt8Bgirgv+pSMWtWeE/TGHmzTLFVUODbs//aAhl3jhSC9Vbqs1tqYaC6xGyxpnPgwtfFs6/40uaJzue1Alb1qAIhX6R/Fj7NMOnVMN78YaVrPBZ+oTwg7cyX9/OrfeVZ+Hiq+w3rxZAh/+O4tf5qLinUyzXBhoiJywqk3PybBc07uh0UtjCDimWWker84L+EZEgy7A3j66+ytuQIcRZchlatouyn7mZlxpSLYChgpeix9kMbkeCY9TnGbHVeJeq+jkBQ1BckkhVGM1+BCfcUDcKmUd9GvVGKzfJysg0brX/DWjOJcZu30B3Z5gWvdwzKDpniKkrf6TjqYVmfc33GzETOUglzL2PezJ2qK/xMKnNymOpLiKicHkjBZHQB72oNbnn2t2zcvAqUTRD6RbnO/xFRbGFOevIvGZiVAuMJtwtF6aVXOV2GLSITkYcB+cVdiF3uy+Wi/qJtYkv55qmnmn7K+mS5rI7vuyQeGj7rJ19zbdXtvClET7fOk/xH1eRL21y0vdmob6fgJBUA8+1pR7iSVfIqWjqIaTGJuX+YIRf7FNDdA7HqbcYEq0wuUPPMss073SCi+/pUbolNGhgB"
       },
       {
         "type": "text",
-        "text": "**Was ist das?**\n\nEin Amt schreibt Ihnen wegen einer Leistung, die Sie bekommen oder beantragt haben. Welches Amt und welche Leistung, steht im Text nicht. Das sehen Sie vielleicht oben im Briefkopf.\n\n**Was bedeutet das für Sie?**\n\n- Das Amt sagt: Ihre Unterlagen sind nicht vollständig.\n- Es fehlen **Nachweise über Ihr Einkommen** für **Januar, Februar und März 2026** (01.01.2026 bis 31.03.2026).\n- Sie sollen diese Nachweise **bis spätestens 28.10.2026** schicken.\n- Wenn Sie das nicht rechtzeitig tun, **kann** das Amt Ihnen die Leistung ganz oder teilweise streichen.\n\nDie Paragrafen im Brief bedeuten nur: Wer eine Leistung bekommt, muss dem Amt die nötigen Angaben machen. Sonst darf das Amt die Leistung kürzen oder stoppen.\n\n**Was ist unklar?**\n\nIm Brief steht nicht genau, welche Nachweise gemeint sind. Das können zum Beispiel Lohnabrechnungen oder Kontoauszüge sein. Wenn Sie unsicher sind, fragen Sie beim Amt nach.\n\n**Was sollten Sie jetzt tun?**\n\n1. Sammeln Sie Ihre Einkommensnachweise für Januar bis März 2026.\n2. Schicken Sie sie vor dem 28.10.2026 an das Amt. Schreiben Sie dabei das **Aktenzeichen 1234/567890** dazu.\n3. Machen Sie sich Kopien und notieren Sie, wann Sie die Unterlagen abgeschickt oder abgegeben haben.\n4. Wenn Sie nicht wissen, was genau fehlt, oder die Frist nicht schaffen, melden Sie sich **vor** dem 28.10.2026 beim Amt.\n\n*Hinweis: Das ist eine Erklärung des Briefes, keine Rechtsberatung. Bei Fragen hilft Ihnen zum Beispiel eine Sozialberatungsstelle.*"
+        "text": "**Worum geht es?**\n\nDas ist eine Aufforderung vom Amt, das Ihnen eine Leistung zahlt. Ihnen fehlen noch Unterlagen. Welche Leistung gemeint ist und welches Amt schreibt, steht im Text nicht. Das sehen Sie wahrscheinlich im Briefkopf.\n\n**Was bedeutet das für Sie?**\n\n- Wer eine Leistung bekommt, muss dem Amt alle wichtigen Informationen geben. Das steht im Gesetz.\n- Sie haben schon Unterlagen geschickt, aber es fehlt etwas.\n- **Es fehlen:** Nachweise über Ihr Einkommen für **Januar, Februar und März 2026** (01.01.2026 bis 31.03.2026).\n- **Frist:** Das Amt muss die Nachweise bis zum **28.10.2026** haben.\n- **Wenn Sie nichts schicken:** Das Amt *kann* Ihnen die Leistung ganz oder teilweise streichen. Es muss das nicht tun, aber es darf.\n\n**Unklar im Brief:**\n\nEs steht nicht genau, welche Nachweise gemeint sind (zum Beispiel Lohnabrechnungen oder Kontoauszüge). Es steht auch nicht, wie Sie sie schicken sollen (per Post, online oder persönlich).\n\n**Was Sie jetzt tun sollten:**\n\n1. Suchen Sie Ihre Einkommensnachweise für Januar bis März 2026 heraus.\n2. Schicken Sie sie rechtzeitig vor dem 28.10.2026 an das Amt.\n3. Schreiben Sie das **Aktenzeichen 1234/567890** auf jedes Blatt oder in Ihr Schreiben.\n4. Behalten Sie Kopien und notieren Sie, wann Sie die Unterlagen abgeschickt haben.\n5. Wenn Sie nicht wissen, welche Nachweise genau gemeint sind, oder wenn Sie die Frist nicht schaffen: Rufen Sie das Amt an oder schreiben Sie hin, **bevor** die Frist abläuft.\n\n*Hinweis: Das ist eine Erklärung des Briefes, keine Rechtsberatung.*"
       }
     ],
     "container": null,
@@ -37,7 +37,7 @@
       "iterations": [
         {
           "input_tokens": 456,
-          "output_tokens": 842,
+          "output_tokens": 908,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -48,9 +48,9 @@
           "model": null
         }
       ],
-      "output_tokens": 842,
+      "output_tokens": 908,
       "output_tokens_details": {
-        "thinking_tokens": 65
+        "thinking_tokens": 114
       },
       "service_tier": "standard",
       "inference_geo": "global"

@@ -97,6 +97,7 @@ describe("letterAnalysisSchema", () => {
     const parsed = letterAnalysisSchema.safeParse({
       readable: true,
       unreadable_reason: null,
+      letter_text: "Dear Sir, this is the letter.",
       summary: "A short letter.",
       sender: null,
       letter_type: null,
