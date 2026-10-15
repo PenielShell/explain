@@ -17,7 +17,13 @@ import LetterResult from "./letter-result";
 const ACCEPT_ATTRIBUTE = [...ACCEPTED_IMAGE_TYPES, ACCEPTED_PDF_TYPE].join(",");
 const MAX_MEGABYTES = MAX_UPLOAD_BYTES / 1024 / 1024;
 
-type Phase = "compressing" | "uploading" | "reading" | "retrying";
+type Phase =
+  | "compressing"
+  | "uploading"
+  | "classifying"
+  | "retrieving"
+  | "reading"
+  | "retrying";
 
 /**
  * Keys that exist under the `UploadError` namespace. Typed as a union rather
@@ -127,6 +133,11 @@ export default function LetterUpload() {
         // A retry restarts the summary, so drop what was drawn so far.
         if (phase === "retrying") summary = "";
         setState({name: "working", phase, summary});
+        continue;
+      }
+
+      if (message.event === "classified" || message.event === "sources") {
+        // Informational; the result event carries what the UI renders.
         continue;
       }
 

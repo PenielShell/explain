@@ -1,7 +1,7 @@
 {
   "slug": "de-jobcenter-request",
   "description": "Synthetic German authority letter: missing income proof, a deadline, an amount and a reference number.",
-  "recordedAt": "2026-10-15T08:42:27.789Z",
+  "recordedAt": "2026-10-15T09:15:16.792Z",
   "request": {
     "locale": "de",
     "mediaType": "application/pdf",
@@ -10,29 +10,46 @@
   "model": "claude-opus-5-5",
   "stopReason": "end_turn",
   "usage": {
-    "inputTokens": 4075,
-    "outputTokens": 1202
+    "inputTokens": 4709,
+    "outputTokens": 1120
   },
-  "rawText": "{\"readable\":true,\"unreadable_reason\":null,\"summary\":\"Das Jobcenter Musterstadt schreibt Ihnen, dass Ihre eingereichten Unterlagen unvollständig sind. Es fehlen Nachweise über Ihr Einkommen von Januar bis März 2026, die Sie bis zum 28.10.2026 nachreichen sollen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem steht im Brief, dass noch ein Betrag von 487,50 EUR offen ist; wofür und bis wann, steht nicht im Brief.\",\"sender\":\"Jobcenter Musterstadt\",\"letter_type\":\"Aufforderung, Unterlagen nachzureichen\",\"urgency\":\"high\",\"deadline_date\":\"2026-10-28\",\"deadline_description\":\"Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 einreichen\",\"amount_value\":487.5,\"amount_currency\":\"EUR\",\"reference_number\":\"1234/567890\",\"action_steps\":[\"Suchen Sie alle Einkommensnachweise für Januar, Februar und März 2026 heraus (z. B. Lohnabrechnungen).\",\"Reichen Sie diese spätestens bis zum 28.10.2026 beim Jobcenter Musterstadt ein und schreiben Sie das Aktenzeichen 1234/567890 dazu.\",\"Lassen Sie sich die Abgabe bestätigen oder bewahren Sie einen Nachweis auf (z. B. Eingangsstempel auf einer Kopie, Einschreiben).\",\"Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist, da der Brief das nicht erklärt.\",\"Falls Sie die Nachweise nicht rechtzeitig bekommen, melden Sie sich vor dem 28.10.2026 beim Jobcenter und erklären Sie den Grund.\"],\"risk_flags\":[\"deadline_soon\",\"money_owed\",\"benefit_at_risk\"]}",
+  "rawText": "{\"readable\":true,\"unreadable_reason\":null,\"summary\":\"Das Jobcenter Musterstadt teilt Ihnen mit, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen die fehlenden Einkommensnachweise für Januar bis März 2026 bis zum 28.10.2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne zu erklären, wofür sie ist oder bis wann sie bezahlt werden soll.\",\"sender\":\"Jobcenter Musterstadt\",\"letter_type\":\"Aufforderung zur Einreichung von Unterlagen\",\"urgency\":\"high\",\"deadline_date\":\"2026-10-28\",\"deadline_description\":\"Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 nachreichen\",\"amount_value\":487.5,\"amount_currency\":\"EUR\",\"reference_number\":\"1234/567890\",\"action_steps\":[{\"step\":\"Sammeln Sie alle Einkommensnachweise für Januar, Februar und März 2026 (z. B. Lohnabrechnungen).\",\"citations\":[]},{\"step\":\"Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter ein und geben Sie dabei das Aktenzeichen 1234/567890 an.\",\"citations\":[]},{\"step\":\"Lassen Sie sich die Abgabe bestätigen oder heben Sie einen Nachweis über den Versand auf, und behalten Sie Kopien.\",\"citations\":[]},{\"step\":\"Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist.\",\"citations\":[]},{\"step\":\"Wenn Sie die Frist nicht schaffen, melden Sie sich vor dem 28.10.2026 beim Jobcenter.\",\"citations\":[]}],\"grounded\":false,\"sources_note\":\"Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie offene Fragen direkt mit dem Jobcenter.\",\"risk_flags\":[\"deadline_soon\",\"money_owed\",\"benefit_at_risk\"]}",
   "analysis": {
     "readable": true,
     "unreadable_reason": null,
-    "summary": "Das Jobcenter Musterstadt schreibt Ihnen, dass Ihre eingereichten Unterlagen unvollständig sind. Es fehlen Nachweise über Ihr Einkommen von Januar bis März 2026, die Sie bis zum 28.10.2026 nachreichen sollen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem steht im Brief, dass noch ein Betrag von 487,50 EUR offen ist; wofür und bis wann, steht nicht im Brief.",
+    "summary": "Das Jobcenter Musterstadt teilt Ihnen mit, dass Ihre eingereichten Unterlagen unvollständig sind. Sie sollen die fehlenden Einkommensnachweise für Januar bis März 2026 bis zum 28.10.2026 nachreichen. Wenn Sie das nicht rechtzeitig tun, kann das Jobcenter Ihre Leistungen ganz oder teilweise streichen. Außerdem nennt der Brief eine offene Forderung von 487,50 EUR, ohne zu erklären, wofür sie ist oder bis wann sie bezahlt werden soll.",
     "sender": "Jobcenter Musterstadt",
-    "letter_type": "Aufforderung, Unterlagen nachzureichen",
+    "letter_type": "Aufforderung zur Einreichung von Unterlagen",
     "urgency": "high",
     "deadline_date": "2026-10-28",
-    "deadline_description": "Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 einreichen",
+    "deadline_description": "Fehlende Einkommensnachweise für 01.01.2026 bis 31.03.2026 nachreichen",
     "amount_value": 487.5,
     "amount_currency": "EUR",
     "reference_number": "1234/567890",
     "action_steps": [
-      "Suchen Sie alle Einkommensnachweise für Januar, Februar und März 2026 heraus (z. B. Lohnabrechnungen).",
-      "Reichen Sie diese spätestens bis zum 28.10.2026 beim Jobcenter Musterstadt ein und schreiben Sie das Aktenzeichen 1234/567890 dazu.",
-      "Lassen Sie sich die Abgabe bestätigen oder bewahren Sie einen Nachweis auf (z. B. Eingangsstempel auf einer Kopie, Einschreiben).",
-      "Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist, da der Brief das nicht erklärt.",
-      "Falls Sie die Nachweise nicht rechtzeitig bekommen, melden Sie sich vor dem 28.10.2026 beim Jobcenter und erklären Sie den Grund."
+      {
+        "step": "Sammeln Sie alle Einkommensnachweise für Januar, Februar und März 2026 (z. B. Lohnabrechnungen).",
+        "citations": []
+      },
+      {
+        "step": "Reichen Sie die Nachweise vor dem 28.10.2026 beim Jobcenter ein und geben Sie dabei das Aktenzeichen 1234/567890 an.",
+        "citations": []
+      },
+      {
+        "step": "Lassen Sie sich die Abgabe bestätigen oder heben Sie einen Nachweis über den Versand auf, und behalten Sie Kopien.",
+        "citations": []
+      },
+      {
+        "step": "Fragen Sie beim Jobcenter nach, wofür die offene Forderung von 487,50 EUR besteht und bis wann sie zu zahlen ist.",
+        "citations": []
+      },
+      {
+        "step": "Wenn Sie die Frist nicht schaffen, melden Sie sich vor dem 28.10.2026 beim Jobcenter.",
+        "citations": []
+      }
     ],
+    "grounded": false,
+    "sources_note": "Diese Antwort stützt sich nicht auf offizielle Informationsquellen; bitte klären Sie offene Fragen direkt mit dem Jobcenter.",
     "risk_flags": [
       "deadline_soon",
       "money_owed",

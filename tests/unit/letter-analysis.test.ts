@@ -108,6 +108,8 @@ describe("letterAnalysisSchema", () => {
       reference_number: null,
       action_steps: [],
       risk_flags: [],
+      grounded: false,
+      sources_note: "No official source covers this letter type.",
     });
 
     expect(parsed.success).toBe(true);

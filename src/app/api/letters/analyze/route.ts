@@ -3,9 +3,12 @@ import {resolveLocale} from "@/lib/explain-request";
 import {
   MAX_UPLOAD_BYTES,
   buildAnalysisRequest,
+  buildClassificationRequest,
   isAcceptedType,
   letterAnalysisSchema,
+  letterClassificationSchema,
 } from "@/lib/letter-analysis";
+import {formatChunksForPrompt, retrieveChunks} from "@/lib/retrieval";
 import {extractSummaryProgress} from "@/lib/stream-summary";
 
 export const maxDuration = 60;
@@ -68,22 +71,97 @@ export async function POST(request: Request) {
   const base64 = Buffer.from(await file.arrayBuffer()).toString("base64");
   const client = new Anthropic();
 
-  const requestParams = buildAnalysisRequest({
-    mediaType: file.type,
-    base64,
-    locale,
-  });
-
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: string, data: unknown) =>
         controller.enqueue(sse(event, data));
 
-      // Up to two attempts: structured outputs make malformed JSON unlikely,
-      // but a truncated or declined response still has to be survivable.
-      const MAX_ATTEMPTS = 2;
-
       try {
+        // ---------------------------------------------------------------
+        // Pass one: is it readable, and what should we retrieve?
+        // ---------------------------------------------------------------
+        send("status", {phase: "classifying"});
+
+        const classifyStream = client.messages.stream(
+          buildClassificationRequest({mediaType: file.type, base64, locale}),
+        );
+        const classifyMessage = await classifyStream.finalMessage();
+
+        if (classifyMessage.stop_reason === "refusal") {
+          send("error", {
+            code: "declined",
+            message: "Claude declined to read this document.",
+            category: classifyMessage.stop_details?.category ?? null,
+          });
+          controller.close();
+          return;
+        }
+
+        const classification = letterClassificationSchema.safeParse(
+          safeJsonParse(collectText(classifyMessage)),
+        );
+
+        if (!classification.success) {
+          send("error", {
+            code: "invalid_result",
+            message: "Could not classify the letter.",
+          });
+          controller.close();
+          return;
+        }
+
+        // Bail before the expensive pass - guessing at a blurry deadline is
+        // worse than admitting the photo is unusable.
+        if (!classification.data.readable) {
+          send("unreadable", {
+            reason: classification.data.unreadable_reason,
+            locale,
+          });
+          controller.close();
+          return;
+        }
+
+        const letterType = classification.data.letter_type_key;
+        send("classified", {
+          letterType,
+          label: classification.data.letter_type_label,
+        });
+
+        // ---------------------------------------------------------------
+        // Retrieval
+        // ---------------------------------------------------------------
+        send("status", {phase: "retrieving"});
+
+        const retrieval = await retrieveChunks({
+          query: classification.data.retrieval_query,
+          letterType: letterType === "other" ? null : letterType,
+        });
+
+        send("sources", {
+          found: retrieval.chunks.length,
+          reason: retrieval.reason,
+          urls: [...new Set(retrieval.chunks.map((chunk) => chunk.url))],
+        });
+
+        const sourcesBlock =
+          retrieval.chunks.length > 0
+            ? formatChunksForPrompt(retrieval.chunks)
+            : null;
+
+        const allowedUrls = new Set(retrieval.chunks.map((chunk) => chunk.url));
+
+        // ---------------------------------------------------------------
+        // Pass two: the grounded analysis, retried once if malformed
+        // ---------------------------------------------------------------
+        const requestParams = buildAnalysisRequest({
+          mediaType: file.type,
+          base64,
+          locale,
+          sources: sourcesBlock,
+        });
+
+        const MAX_ATTEMPTS = 2;
+
         for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
           send("status", {phase: "reading", attempt});
 
@@ -94,8 +172,6 @@ export async function POST(request: Request) {
 
           stream.on("text", (delta) => {
             buffer += delta;
-
-            // Surface the summary while the rest of the object is still coming.
             const progress = extractSummaryProgress(buffer);
             if (progress && progress.text.length > sentSummary) {
               send("summary", {delta: progress.text.slice(sentSummary)});
@@ -121,7 +197,6 @@ export async function POST(request: Request) {
 
           if (!parsed.success) {
             if (attempt < MAX_ATTEMPTS) {
-              // Tell the client so it can reset any partial summary it drew.
               send("status", {
                 phase: "retrying",
                 reason:
@@ -142,7 +217,6 @@ export async function POST(request: Request) {
 
           const analysis = parsed.data;
 
-          // Never dress up an unreadable scan as an analysis.
           if (!analysis.readable) {
             send("unreadable", {
               reason: analysis.unreadable_reason,
@@ -153,7 +227,15 @@ export async function POST(request: Request) {
           }
 
           send("result", {
-            analysis,
+            // Drop any citation that was not in what we actually supplied. A
+            // model citing a URL from memory would look identical to a real
+            // source in the UI, which is the whole failure this guards.
+            analysis: withVerifiedCitations(analysis, allowedUrls),
+            letterType,
+            sources: {
+              found: retrieval.chunks.length,
+              reason: retrieval.reason,
+            },
             locale,
             model: message.model,
             usage: {
@@ -180,6 +262,26 @@ export async function POST(request: Request) {
       "X-Accel-Buffering": "no",
     },
   });
+}
+
+/**
+ * Strips citations we did not supply, and recomputes `grounded` from what
+ * survives, so the flag can never claim more support than exists.
+ */
+function withVerifiedCitations<T extends {
+  action_steps: Array<{step: string; citations: string[]}>;
+  grounded: boolean;
+}>(analysis: T, allowedUrls: Set<string>): T {
+  const action_steps = analysis.action_steps.map((step) => ({
+    ...step,
+    citations: step.citations.filter((url) => allowedUrls.has(url)),
+  }));
+
+  return {
+    ...analysis,
+    action_steps,
+    grounded: action_steps.some((step) => step.citations.length > 0),
+  };
 }
 
 function collectText(message: Anthropic.Message): string {

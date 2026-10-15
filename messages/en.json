@@ -57,7 +57,9 @@
     "uploading": "Uploading…",
     "reading": "Reading the letter…",
     "retrying": "That did not come back cleanly. Trying once more…",
-    "privacy": "Your letter is sent to Claude to be read. Nothing is stored yet."
+    "privacy": "Your letter is sent to Claude to be read. Nothing is stored yet.",
+    "classifying": "Working out what kind of letter this is…",
+    "retrieving": "Looking up official guidance…"
   },
   "UploadError": {
     "tooLarge": "That file is {megabytes} MB or larger. Please keep it under the limit.",
@@ -96,6 +98,12 @@
     "risksHeading": "Watch out for",
     "risk": "{flag, select, deadline_soon {There is a deadline coming up} money_owed {Money is being asked for} legal_consequence {Ignoring this has legal consequences} benefit_at_risk {A payment or benefit could stop} appeal_window {You may have a limited time to object} personal_data_requested {Personal documents or data are requested} possible_scam {Some details look unusual - check the sender} other {Worth a closer look}}",
     "disclaimer": "This is an automated reading of your letter, not legal advice. It can miss or misread things. Check anything important against the letter itself, and ask the sender or an advice service if you are unsure.",
-    "startOver": "Explain another letter"
+    "startOver": "Explain another letter",
+    "sourcesLabel": "{count, plural, one {# official source} other {# official sources}}",
+    "sourceCheckedOn": "checked {date, date, medium}",
+    "noSourcesTitle": "No official source found",
+    "noSourcesFallback": "We found no official page covering this letter type, so these steps are not backed by official guidance. Check anything important with the sender.",
+    "stepUnsourced": "No official source for this step",
+    "showSources": "Sources"
   }
 }

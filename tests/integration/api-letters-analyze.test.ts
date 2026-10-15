@@ -5,7 +5,17 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 import {MAX_UPLOAD_BYTES} from "@/lib/letter-analysis";
 import {readSse} from "@/lib/sse-client";
 
-const {stream} = vi.hoisted(() => ({stream: vi.fn()}));
+const {stream, retrieve} = vi.hoisted(() => ({
+  stream: vi.fn(),
+  retrieve: vi.fn(),
+}));
+
+// Retrieval is mocked so a test can supply official passages, or none, without
+// an embedding provider or a database.
+vi.mock("@/lib/retrieval", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/retrieval")>();
+  return {...actual, retrieveChunks: retrieve};
+});
 
 vi.mock("@anthropic-ai/sdk", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@anthropic-ai/sdk")>();
@@ -106,8 +116,38 @@ function sdkError(ctor: {prototype: object}): unknown {
   return Object.create(ctor.prototype);
 }
 
+const CLASSIFICATION = {
+  readable: true,
+  unreadable_reason: null,
+  letter_type_key: "buergergeld_mitwirkung",
+  letter_type_label: "Aufforderung zur Mitwirkung",
+  retrieval_query: "Frist Mitwirkung Jobcenter Einkommensnachweise",
+};
+
+function chunk(url: string, content = "Offizieller Hinweis zur Frist.") {
+  return {
+    id: crypto.randomUUID(),
+    letter_type: "buergergeld_mitwirkung",
+    content,
+    url,
+    publisher: "Bundesagentur für Arbeit",
+    fetched_at: "2026-10-15T00:00:00.000Z",
+    similarity: 0.82,
+  };
+}
+
+/** Pass one returns the classification, pass two the analysis. */
+function twoPass(analysisText: string, classification: unknown = CLASSIFICATION) {
+  stream
+    .mockReturnValueOnce(fakeStream(JSON.stringify(classification)))
+    .mockReturnValueOnce(fakeStream(analysisText));
+}
+
 beforeEach(() => {
   stream.mockReset();
+  retrieve.mockReset();
+  // Default: nothing configured, which is the honest-degradation path.
+  retrieve.mockResolvedValue({chunks: [], reason: "no_provider"});
 });
 
 describe("POST /api/letters/analyze - rejected uploads", () => {
@@ -126,6 +166,7 @@ describe("POST /api/letters/analyze - rejected uploads", () => {
     expect(response.status).toBe(status);
     // Nothing invalid should ever reach the API and cost money.
     expect(stream).not.toHaveBeenCalled();
+    expect(retrieve).not.toHaveBeenCalled();
   });
 
   it("names the limit in the too-large message", async () => {
@@ -139,7 +180,7 @@ describe("POST /api/letters/analyze - rejected uploads", () => {
 
 describe("POST /api/letters/analyze - a readable letter", () => {
   beforeEach(() => {
-    stream.mockReturnValue(fakeStream(readable.rawText));
+    twoPass(readable.rawText);
   });
 
   it("streams the summary before the result lands", async () => {
@@ -163,7 +204,7 @@ describe("POST /api/letters/analyze - a readable letter", () => {
 
     expect(events[0]).toMatchObject({
       event: "status",
-      data: {phase: "reading", attempt: 1},
+      data: {phase: "classifying"},
     });
   });
 
@@ -182,22 +223,53 @@ describe("POST /api/letters/analyze - a readable letter", () => {
     expect(events.find((e) => e.event === "result")?.data.locale).toBe("en");
   });
 
-  it("calls the API once when the first answer is good", async () => {
+  it("makes exactly two calls: classify, then analyse", async () => {
     await collect(await POST(request()));
 
-    expect(stream).toHaveBeenCalledTimes(1);
+    expect(stream).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports the letter type it identified", async () => {
+    const events = await collect(await POST(request()));
+
+    expect(events.find((e) => e.event === "classified")?.data).toMatchObject({
+      letterType: "buergergeld_mitwirkung",
+      label: "Aufforderung zur Mitwirkung",
+    });
+  });
+
+  it("retrieves using the query the classifier produced", async () => {
+    await collect(await POST(request()));
+
+    expect(retrieve).toHaveBeenCalledWith({
+      query: CLASSIFICATION.retrieval_query,
+      letterType: "buergergeld_mitwirkung",
+    });
+  });
+
+  it("retrieves across all types when the letter type is unknown", async () => {
+    stream.mockReset();
+    twoPass(readable.rawText, {...CLASSIFICATION, letter_type_key: "other"});
+
+    await collect(await POST(request()));
+
+    // `other` has no corpus of its own, so it must not filter by it.
+    expect(retrieve).toHaveBeenCalledWith(
+      expect.objectContaining({letterType: null}),
+    );
   });
 
   it("sends an image as an image block and a PDF as a document block", async () => {
     await collect(await POST(request({type: "image/png", filename: "p.png"})));
-    expect(stream.mock.calls[0][0].messages[0].content[0]).toMatchObject({
+    expect(stream.mock.calls[1][0].messages[0].content[0]).toMatchObject({
       type: "image",
       source: {media_type: "image/png"},
     });
 
-    stream.mockClear();
+    stream.mockReset();
+    twoPass(readable.rawText);
     await collect(await POST(request({type: "application/pdf"})));
-    expect(stream.mock.calls[0][0].messages[0].content[0]).toMatchObject({
+    expect(stream.mock.calls[1][0].messages[0].content[0]).toMatchObject({
       type: "document",
       source: {media_type: "application/pdf"},
     });
@@ -206,7 +278,17 @@ describe("POST /api/letters/analyze - a readable letter", () => {
 
 describe("POST /api/letters/analyze - an unreadable scan", () => {
   it("asks for a retake instead of guessing", async () => {
-    stream.mockReturnValue(fakeStream(unreadable.rawText));
+    stream.mockReturnValueOnce(
+      fakeStream(
+        JSON.stringify({
+          readable: false,
+          unreadable_reason: unreadable.analysis.unreadable_reason,
+          letter_type_key: "other",
+          letter_type_label: null,
+          retrieval_query: "",
+        }),
+      ),
+    );
 
     const events = await collect(await POST(request({type: "image/png"})));
 
@@ -217,17 +299,37 @@ describe("POST /api/letters/analyze - an unreadable scan", () => {
     // analysis.
     expect(events.some((e) => e.event === "result")).toBe(false);
   });
+
+  it("bails after one call, before the expensive extraction", async () => {
+    stream.mockReturnValueOnce(
+      fakeStream(
+        JSON.stringify({
+          readable: false,
+          unreadable_reason: "Zu dunkel.",
+          letter_type_key: "other",
+          letter_type_label: null,
+          retrieval_query: "",
+        }),
+      ),
+    );
+
+    await collect(await POST(request({type: "image/png"})));
+
+    expect(stream).toHaveBeenCalledTimes(1);
+    expect(retrieve).not.toHaveBeenCalled();
+  });
 });
 
 describe("POST /api/letters/analyze - retrying", () => {
   it("retries once when the answer does not match the schema", async () => {
     stream
+      .mockReturnValueOnce(fakeStream(JSON.stringify(CLASSIFICATION)))
       .mockReturnValueOnce(fakeStream('{"readable": true, "summary": '))
       .mockReturnValueOnce(fakeStream(readable.rawText));
 
     const events = await collect(await POST(request()));
 
-    expect(stream).toHaveBeenCalledTimes(2);
+    expect(stream).toHaveBeenCalledTimes(3);
     expect(
       events.find((e) => e.event === "status" && e.data.phase === "retrying"),
     ).toBeTruthy();
@@ -237,11 +339,14 @@ describe("POST /api/letters/analyze - retrying", () => {
   });
 
   it("gives up after the second bad answer rather than retrying forever", async () => {
-    stream.mockReturnValue(fakeStream('{"not": "the schema"}'));
+    stream
+      .mockReturnValueOnce(fakeStream(JSON.stringify(CLASSIFICATION)))
+      .mockReturnValue(fakeStream('{"not": "the schema"}'));
 
     const events = await collect(await POST(request()));
 
-    expect(stream).toHaveBeenCalledTimes(2);
+    // One classification plus two analysis attempts.
+    expect(stream).toHaveBeenCalledTimes(3);
     expect(events.find((e) => e.event === "error")?.data.code).toBe(
       "invalid_result",
     );
@@ -250,6 +355,7 @@ describe("POST /api/letters/analyze - retrying", () => {
 
   it("flags a truncated answer as the reason for the retry", async () => {
     stream
+      .mockReturnValueOnce(fakeStream(JSON.stringify(CLASSIFICATION)))
       .mockReturnValueOnce(
         fakeStream('{"readable": true, "summary": "cut off', {
           stop_reason: "max_tokens",
@@ -268,7 +374,7 @@ describe("POST /api/letters/analyze - retrying", () => {
 
 describe("POST /api/letters/analyze - failures", () => {
   it("does not retry a refusal", async () => {
-    stream.mockReturnValue(
+    stream.mockReturnValueOnce(
       fakeStream("", {
         stop_reason: "refusal",
         stop_details: {category: "cyber"},
@@ -294,5 +400,112 @@ describe("POST /api/letters/analyze - failures", () => {
     const events = await collect(await POST(request()));
 
     expect(events.find((e) => e.event === "error")?.data.code).toBe(code);
+  });
+});
+
+describe("POST /api/letters/analyze - grounding in official sources", () => {
+  const OFFICIAL = "https://www.gesetze-im-internet.de/sgb_1/__60.html";
+
+  /** The recorded analysis, with citations attached to the first step. */
+  function analysisCiting(urls: string[]) {
+    return JSON.stringify({
+      ...readable.analysis,
+      grounded: urls.length > 0,
+      sources_note: null,
+      action_steps: (
+        readable.analysis.action_steps as Array<{step: string}>
+      ).map((step, index) => ({
+        step: step.step,
+        citations: index === 0 ? urls : [],
+      })),
+    });
+  }
+
+  it("passes retrieved passages to Claude and tells it to cite them", async () => {
+    retrieve.mockResolvedValue({chunks: [chunk(OFFICIAL)], reason: null});
+    twoPass(analysisCiting([OFFICIAL]));
+
+    await collect(await POST(request()));
+
+    const prompt = stream.mock.calls[1][0].messages[0].content[1].text;
+    expect(prompt).toContain(OFFICIAL);
+    expect(prompt).toContain("Cite them");
+  });
+
+  it("keeps a citation that was actually supplied", async () => {
+    retrieve.mockResolvedValue({chunks: [chunk(OFFICIAL)], reason: null});
+    twoPass(analysisCiting([OFFICIAL]));
+
+    const events = await collect(await POST(request()));
+    const analysis = events.find((e) => e.event === "result")?.data
+      .analysis as {
+      grounded: boolean;
+      action_steps: Array<{citations: string[]}>;
+    };
+
+    expect(analysis.action_steps[0].citations).toEqual([OFFICIAL]);
+    expect(analysis.grounded).toBe(true);
+  });
+
+  it("strips a citation that was never supplied", async () => {
+    // The guard that matters. A URL recalled from memory renders identically
+    // to a retrieved one, so the reader would have no way to tell that the
+    // official-looking link behind their deadline was invented.
+    retrieve.mockResolvedValue({chunks: [chunk(OFFICIAL)], reason: null});
+    twoPass(analysisCiting(["https://example.gov/not-retrieved"]));
+
+    const events = await collect(await POST(request()));
+    const analysis = events.find((e) => e.event === "result")?.data
+      .analysis as {
+      grounded: boolean;
+      action_steps: Array<{citations: string[]}>;
+    };
+
+    expect(analysis.action_steps[0].citations).toEqual([]);
+    // And `grounded` is recomputed, so it cannot claim support that is gone.
+    expect(analysis.grounded).toBe(false);
+  });
+
+  it("announces which sources it found", async () => {
+    retrieve.mockResolvedValue({
+      chunks: [chunk(OFFICIAL), chunk(OFFICIAL, "Zweiter Absatz.")],
+      reason: null,
+    });
+    twoPass(analysisCiting([OFFICIAL]));
+
+    const events = await collect(await POST(request()));
+
+    expect(events.find((e) => e.event === "sources")?.data).toEqual({
+      found: 2,
+      reason: null,
+      // Deduplicated: two chunks from one page is one source to the reader.
+      urls: [OFFICIAL],
+    });
+  });
+
+  it("tells Claude to answer unsourced when retrieval found nothing", async () => {
+    retrieve.mockResolvedValue({chunks: [], reason: "no_match"});
+    twoPass(analysisCiting([]));
+
+    const events = await collect(await POST(request()));
+
+    const prompt = stream.mock.calls[1][0].messages[0].content[1].text;
+    expect(prompt).toContain("No official sources were found");
+    expect(prompt).toContain("Do not cite anything from memory");
+
+    expect(events.find((e) => e.event === "sources")?.data).toMatchObject({
+      found: 0,
+      reason: "no_match",
+    });
+  });
+
+  it("reports why retrieval was unavailable rather than staying silent", async () => {
+    retrieve.mockResolvedValue({chunks: [], reason: "no_provider"});
+    twoPass(analysisCiting([]));
+
+    const events = await collect(await POST(request()));
+    const result = events.find((e) => e.event === "result")?.data;
+
+    expect(result?.sources).toEqual({found: 0, reason: "no_provider"});
   });
 });

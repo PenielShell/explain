@@ -57,7 +57,9 @@
     "uploading": "Wird hochgeladen…",
     "reading": "Der Brief wird gelesen…",
     "retrying": "Das Ergebnis war unvollständig. Wir versuchen es noch einmal…",
-    "privacy": "Ihr Brief wird zum Lesen an Claude gesendet. Es wird noch nichts gespeichert."
+    "privacy": "Ihr Brief wird zum Lesen an Claude gesendet. Es wird noch nichts gespeichert.",
+    "classifying": "Wir ermitteln, um welche Art von Brief es sich handelt…",
+    "retrieving": "Offizielle Informationen werden gesucht…"
   },
   "UploadError": {
     "tooLarge": "Diese Datei ist {megabytes} MB oder größer. Bitte bleiben Sie unter dem Limit.",
@@ -96,6 +98,12 @@
     "risksHeading": "Darauf achten",
     "risk": "{flag, select, deadline_soon {Eine Frist läuft bald ab} money_owed {Es wird Geld gefordert} legal_consequence {Nichtstun hat rechtliche Folgen} benefit_at_risk {Eine Zahlung oder Leistung könnte wegfallen} appeal_window {Sie haben möglicherweise nur begrenzt Zeit zum Widerspruch} personal_data_requested {Es werden persönliche Unterlagen oder Daten verlangt} possible_scam {Einige Angaben wirken ungewöhnlich – prüfen Sie den Absender} other {Genauer ansehen}}",
     "disclaimer": "Dies ist eine automatische Auswertung Ihres Briefes und keine Rechtsberatung. Sie kann Dinge übersehen oder falsch lesen. Prüfen Sie Wichtiges am Brief selbst und fragen Sie im Zweifel beim Absender oder einer Beratungsstelle nach.",
-    "startOver": "Weiteren Brief erklären"
+    "startOver": "Weiteren Brief erklären",
+    "sourcesLabel": "{count, plural, one {# offizielle Quelle} other {# offizielle Quellen}}",
+    "sourceCheckedOn": "geprüft am {date, date, medium}",
+    "noSourcesTitle": "Keine offizielle Quelle gefunden",
+    "noSourcesFallback": "Wir haben keine offizielle Seite zu dieser Briefart gefunden. Diese Schritte sind daher nicht durch offizielle Informationen belegt. Prüfen Sie Wichtiges beim Absender.",
+    "stepUnsourced": "Keine offizielle Quelle für diesen Schritt",
+    "showSources": "Quellen"
   }
 }

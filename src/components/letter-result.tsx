@@ -14,6 +14,15 @@ const URGENCY_STYLES: Record<Urgency, string> = {
   critical: "border-red-500/50 text-red-700 dark:text-red-400",
 };
 
+/** Links are labelled by host: a reader recognises the authority, not a slug. */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 function daysBetween(from: Date, to: Date): number {
   const startOfDay = (date: Date) =>
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
@@ -160,7 +169,7 @@ export default function LetterResult({
               })}
             </p>
           </div>
-          <ul className="mt-4 flex flex-col gap-3">
+          <ul className="mt-4 flex flex-col gap-4">
             {analysis.action_steps.map((step, index) => (
               <li key={index}>
                 <label className="flex cursor-pointer items-start gap-3">
@@ -175,9 +184,33 @@ export default function LetterResult({
                       done.has(index) ? "line-through opacity-50" : ""
                     }`}
                   >
-                    {step}
+                    {step.step}
                   </span>
                 </label>
+
+                {/* Where this step comes from. A step with no official source
+                    says so, rather than borrowing authority from its
+                    neighbours. */}
+                {step.citations.length > 0 ? (
+                  <ul className="mt-1.5 ml-7 flex flex-col gap-1">
+                    {step.citations.map((url) => (
+                      <li key={url} className="text-xs">
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-2 opacity-60 hover:opacity-100"
+                        >
+                          {hostOf(url)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1.5 ml-7 text-xs opacity-40">
+                    {t("stepUnsourced")}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -200,6 +233,17 @@ export default function LetterResult({
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {/* Said plainly rather than left for the reader to infer from absent
+          links: nothing official backs these steps. */}
+      {!analysis.grounded ? (
+        <section className="rounded-2xl border-2 border-amber-500/50 p-6">
+          <h2 className="text-sm font-semibold">{t("noSourcesTitle")}</h2>
+          <p className="mt-2 text-sm/relaxed opacity-80">
+            {analysis.sources_note ?? t("noSourcesFallback")}
+          </p>
         </section>
       ) : null}
 

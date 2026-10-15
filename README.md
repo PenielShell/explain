@@ -396,6 +396,107 @@ and there is no `/letters/[id]` to share. The `letters`, `deadlines` and
 `sources` tables are already in place for this — wiring the analysis into them
 is the next step, and would turn the result into a real page with a URL.
 
+## Grounding answers in official sources
+
+Action steps are only as good as what backs them. This is a retrieval pipeline
+over official German pages, so a step about a deadline can point at the page
+that states it.
+
+### The corpus
+
+`content/official-sources.json` lists 23 pages across 10 letter types, from
+`arbeitsagentur.de`, `gesetze-im-internet.de`, `mahngerichte.de`,
+`deutsche-rentenversicherung.de`, `bundesfinanzministerium.de` and
+`rundfunkbeitrag.de`.
+
+**Every URL is verified, never recalled.** `npm run sources:verify` fetches each
+one and checks it still resolves *and* still contains phrases we depend on. This
+matters more here than in most projects: a plausible-looking but wrong
+government URL, attached to someone's benefit deadline, is worse than no link.
+A test also pins the corpus keys to the vocabulary Claude is allowed to classify
+into, so the two cannot drift apart.
+
+```bash
+npm run sources:verify    # free, no secrets, run it any time
+npm run sources:ingest    # fetch, chunk, embed, store (costs money)
+```
+
+### Embeddings need a provider
+
+**Claude has no embeddings endpoint**, so retrieval needs a second provider.
+`src/lib/embeddings.ts` uses Voyage (`voyage-3.5`, 1024 dimensions) because it
+is what Anthropic recommends pairing with Claude and it is multilingual, which
+a German corpus needs.
+
+Set `VOYAGE_API_KEY` to turn retrieval on. Without it:
+
+- `npm run sources:ingest` refuses to run and says why
+- retrieval returns `reason: "no_provider"`, and the answer comes back honestly
+  ungrounded rather than silently unsourced
+
+Both sides of retrieval must use the same model — vectors from different models
+are not comparable, and `source_chunks.embedding` is fixed at 1024 dimensions,
+so switching provider means a migration and a full re-ingest.
+
+### Storage
+
+`source_chunks` holds the chunks with an HNSW index over cosine distance, and
+`match_source_chunks(query_embedding, match_letter_type, match_count,
+min_similarity)` does the search. `url`, `publisher` and `fetched_at` are
+denormalised onto each chunk so a retrieval hit can be cited, with its age,
+without a join.
+
+Two details worth knowing:
+
+- The function sets `search_path = public, extensions`, not `''`. The `<=>`
+  operator cannot be schema-qualified inline, and swapping in
+  `cosine_distance()` would stop the HNSW index being used for the `ORDER BY`.
+- `min_similarity` is what lets the caller tell "nothing relevant" apart from
+  "here is the least bad match" — which is the difference between saying so and
+  bluffing.
+
+Chunking is paragraph-first (`src/lib/chunking.ts`) with overlap, because these
+are legal texts where a sentence cut in half changes what it says. The sentence
+splitter knows `§ 60 Abs. 1` and `z. B.` are not sentence ends.
+
+### At request time
+
+The analyze route runs two passes:
+
+1. **Classify** — a small, cheap call returning `readable`, `letter_type_key`
+   and a German `retrieval_query`. An unreadable scan is caught here, so a bad
+   photo costs one small call instead of a full extraction.
+2. **Analyse** — the retrieved passages are injected as `<source url=...>`
+   blocks and Claude is told to cite them by exact URL in each step.
+
+The route then **discards any citation it did not supply** and recomputes
+`grounded` from what survives (`withVerifiedCitations`). A URL recalled from
+memory renders identically to a retrieved one, so the reader would have no way
+to tell that the official-looking link behind their deadline was invented. That
+guard is tested.
+
+### Saying so when there is nothing
+
+Each action step shows its sources by host, or says "no official source for
+this step". When nothing is grounded at all, the result carries a banner with
+Claude's own sentence explaining the answer is not backed by official guidance.
+
+Verified end to end with no embedding key configured: a German Jobcenter letter
+was classified `buergergeld_mitwirkung`, retrieval reported `no_provider`, and
+the answer came back with `grounded: false`, a German note telling the reader
+to check with the sender, and **zero citations claimed**.
+
+### Staleness
+
+`.github/workflows/sources-monthly.yml` re-checks the pages on the 1st of each
+month, re-embeds only those whose extracted text actually changed (compared by
+SHA-256 in `sources.content_hash`), and opens an issue when a page drifts.
+
+This is not hypothetical: one of these pages is already titled
+"Grundsicherungsgeld" where it used to say "Bürgergeld". A corpus that rots
+produces answers that look sourced and are wrong, which is worse than no
+sources at all.
+
 ## Testing
 
 | Command                    | What it runs                                       |
