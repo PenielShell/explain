@@ -419,7 +419,12 @@ into, so the two cannot drift apart.
 ```bash
 npm run sources:verify    # free, no secrets, run it any time
 npm run sources:ingest    # fetch, chunk, embed, store (costs money)
+npm run sources:probe     # see what retrieval returns, with scores
 ```
+
+The corpus is ingested: **88 chunks across the 10 letter types**. Re-running
+`sources:ingest` only re-embeds pages whose extracted text changed, so it is
+safe to run repeatedly and resumable if it dies halfway.
 
 ### Embeddings need a provider
 
@@ -433,6 +438,12 @@ Set `VOYAGE_API_KEY` to turn retrieval on. Without it:
 - `npm run sources:ingest` refuses to run and says why
 - retrieval returns `reason: "no_provider"`, and the answer comes back honestly
   ungrounded rather than silently unsourced
+
+**Rate limits teach themselves.** Voyage's free tier allows 3 requests per
+minute, which the first ingest ran straight into. Rather than add a config flag
+nobody sets correctly, `embed()` treats the first `429` as a signal: it adopts a
+21-second floor between requests for the rest of the process and honours
+`Retry-After`. Fast on a paid key, patient on a free one, no configuration.
 
 Both sides of retrieval must use the same model — vectors from different models
 are not comparable, and `source_chunks.embedding` is fixed at 1024 dimensions,
@@ -453,7 +464,11 @@ Two details worth knowing:
   `cosine_distance()` would stop the HNSW index being used for the `ORDER BY`.
 - `min_similarity` is what lets the caller tell "nothing relevant" apart from
   "here is the least bad match" — which is the difference between saying so and
-  bluffing.
+  bluffing. It is set to **0.45**, measured rather than guessed: on the real
+  corpus, on-topic German queries score 0.53-0.66 against their own letter
+  type, while an off-topic control ("how do I bake a chocolate cake?") tops out
+  at 0.33. Re-run `npm run sources:probe` and re-check that gap if the corpus
+  changes.
 
 Chunking is paragraph-first (`src/lib/chunking.ts`) with overlap, because these
 are legal texts where a sentence cut in half changes what it says. The sentence
@@ -481,10 +496,20 @@ Each action step shows its sources by host, or says "no official source for
 this step". When nothing is grounded at all, the result carries a banner with
 Claude's own sentence explaining the answer is not backed by official guidance.
 
-Verified end to end with no embedding key configured: a German Jobcenter letter
-was classified `buergergeld_mitwirkung`, retrieval reported `no_provider`, and
-the answer came back with `grounded: false`, a German note telling the reader
-to check with the sender, and **zero citations claimed**.
+Verified end to end, both ways.
+
+**With the corpus live**, the Jobcenter letter was classified
+`buergergeld_mitwirkung`, retrieved 4 chunks from 2 official pages, and came
+back `grounded: true`. Three of five steps cite a real retrieved URL — the
+"submit by the deadline" step cites § 66 SGB I, the consequences-of-
+non-cooperation law the letter actually invokes. The other two steps ("ask for
+more time", "query the unexplained €487.50") carry **no citation**, because no
+official page covers them. That per-step honesty is the point: citations mark
+what is actually supported rather than being sprayed evenly to look rigorous.
+
+**With no embedding key**, the same letter returned `grounded: false`, a German
+note telling the reader to check with the sender, and **zero citations
+claimed**.
 
 ### Staleness
 

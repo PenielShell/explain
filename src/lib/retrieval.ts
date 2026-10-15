@@ -28,7 +28,12 @@ export async function retrieveChunks({
   query,
   letterType,
   limit = 6,
-  minSimilarity = 0.35,
+  // Tuned against the real corpus with `npm run sources:probe`: on-topic
+  // German queries score 0.53-0.66 against their own letter type, while an
+  // off-topic control ("how do I bake a chocolate cake?") tops out at 0.33.
+  // 0.45 sits in that gap - high enough to reject noise, low enough to keep
+  // the weakest real match (0.53). Re-run the probe if the corpus changes.
+  minSimilarity = 0.45,
 }: {
   query: string;
   letterType: string | null;

@@ -18,7 +18,8 @@
     "db:reset": "supabase db reset --local",
     "fixtures:record": "tsx scripts/record-claude-fixtures.ts",
     "sources:verify": "tsx scripts/verify-sources.ts",
-    "sources:ingest": "tsx scripts/ingest-sources.ts"
+    "sources:ingest": "tsx scripts/ingest-sources.ts",
+    "sources:probe": "tsx scripts/probe-retrieval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",
