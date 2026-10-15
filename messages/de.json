@@ -43,5 +43,59 @@
   },
   "Footer": {
     "builtWith": "Gebaut mit Next.js, TypeScript und Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Brief erklären",
+    "subtitle": "Fotografieren Sie den Brief oder laden Sie ein PDF hoch. Wir lesen ihn und sagen Ihnen, was er bedeutet und was zu tun ist.",
+    "takePhoto": "Foto aufnehmen",
+    "chooseFile": "Datei auswählen",
+    "accepted": "JPEG, PNG, WebP oder PDF, bis {megabytes} MB",
+    "selectedFile": "{name} · {size}",
+    "remove": "Entfernen",
+    "analyze": "Diesen Brief erklären",
+    "compressing": "Bild wird vorbereitet…",
+    "uploading": "Wird hochgeladen…",
+    "reading": "Der Brief wird gelesen…",
+    "retrying": "Das Ergebnis war unvollständig. Wir versuchen es noch einmal…",
+    "privacy": "Ihr Brief wird zum Lesen an Claude gesendet. Es wird noch nichts gespeichert."
+  },
+  "UploadError": {
+    "tooLarge": "Diese Datei ist {megabytes} MB oder größer. Bitte bleiben Sie unter dem Limit.",
+    "badType": "Wir können JPEG-, PNG-, WebP- und PDF-Dateien lesen.",
+    "empty": "Diese Datei ist leer.",
+    "decode": "Wir konnten dieses Bild nicht öffnen. Fotografieren Sie es bitte erneut.",
+    "declined": "Wir konnten dieses Dokument nicht verarbeiten.",
+    "invalidResult": "Wir konnten auch beim zweiten Versuch keine klare Antwort lesen.",
+    "rateLimited": "Zurzeit zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
+    "unreachable": "Der Dienst war nicht erreichbar. Prüfen Sie Ihre Verbindung.",
+    "noApiKey": "Der Dienst ist nicht konfiguriert.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "Retake": {
+    "title": "Wir konnten das nicht lesen",
+    "tryAgain": "Neues Foto aufnehmen",
+    "tipsHeading": "Das hilft meistens",
+    "tipFlat": "Legen Sie den Brief flach hin und füllen Sie das Bild aus",
+    "tipLight": "Sorgen Sie für gutes Licht ohne Schatten auf der Seite",
+    "tipFocus": "Halten Sie still, bis der Text scharf aussieht"
+  },
+  "Result": {
+    "summaryHeading": "Was das bedeutet",
+    "senderHeading": "Von",
+    "typeHeading": "Art",
+    "urgencyHeading": "Dringlichkeit",
+    "urgency": "{level, select, none {Nichts zu tun} low {Gering} medium {Bald handeln} high {Jetzt handeln} critical {Dringend} other {Unbekannt}}",
+    "deadlineHeading": "Frist",
+    "noDeadline": "Keine Frist genannt",
+    "daysLeft": "{days, plural, =0 {Heute fällig} one {# Tag übrig} other {# Tage übrig}}",
+    "overdue": "{days, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+    "amountHeading": "Betrag",
+    "referenceHeading": "Aktenzeichen",
+    "actionsHeading": "Was zu tun ist",
+    "actionProgress": "{done} von {total} erledigt",
+    "risksHeading": "Darauf achten",
+    "risk": "{flag, select, deadline_soon {Eine Frist läuft bald ab} money_owed {Es wird Geld gefordert} legal_consequence {Nichtstun hat rechtliche Folgen} benefit_at_risk {Eine Zahlung oder Leistung könnte wegfallen} appeal_window {Sie haben möglicherweise nur begrenzt Zeit zum Widerspruch} personal_data_requested {Es werden persönliche Unterlagen oder Daten verlangt} possible_scam {Einige Angaben wirken ungewöhnlich – prüfen Sie den Absender} other {Genauer ansehen}}",
+    "disclaimer": "Dies ist eine automatische Auswertung Ihres Briefes und keine Rechtsberatung. Sie kann Dinge übersehen oder falsch lesen. Prüfen Sie Wichtiges am Brief selbst und fragen Sie im Zweifel beim Absender oder einer Beratungsstelle nach.",
+    "startOver": "Weiteren Brief erklären"
   }
 }

@@ -312,6 +312,90 @@ Notes on the request itself:
 - `locale` is validated against `src/i18n/routing.ts` and falls back to the
   default locale, so the explanation comes back in the reader's language.
 
+## Reading a letter
+
+`/{locale}/letters/new` is the main flow: photograph a letter or upload a PDF,
+and get back a summary, a highlighted deadline and a checklist.
+
+### Upload
+
+`src/components/letter-upload.tsx`. Two file inputs rather than one: the first
+carries `capture="environment"` so a phone opens the rear camera directly, the
+second is a normal picker for a PDF or an existing photo.
+
+Photos are resized in the browser before upload (`src/lib/compress-image.ts`)
+to 1568px on the long edge as JPEG. Claude downsamples anything larger anyway,
+so sending a 12MB phone photo costs the reader upload time and buys nothing. If
+re-encoding doesn't actually shrink the file, the original is kept. **PDFs are
+passed through untouched** — re-encoding one through a canvas would destroy the
+text layer that makes extraction reliable.
+
+The size limit is 10 MB and is enforced in three places: in the browser before
+compression, again after it (a resized photo is usually far under), and in the
+route. `validateUpload` in `src/lib/letter-analysis.ts` is the single
+implementation all three use, so the limit a reader is told about is the limit
+actually applied.
+
+### Extraction
+
+`POST /api/letters/analyze` sends the image or PDF to `claude-opus-5-5` and
+returns a validated object: sender, letter type, summary, urgency, deadline,
+amount, reference number, action steps and risk flags.
+
+It uses **structured outputs** (`output_config.format` via the SDK's
+`zodOutputFormat`), not a forced tool call. That is not a style preference:
+`tool_choice: {type: "tool"}` returns a 400 on Opus 5.5, so forcing a tool to
+get JSON back is no longer available. One Zod schema in
+`src/lib/letter-analysis.ts` serves as both the schema sent to the API and the
+validator applied to the response.
+
+A response that fails `safeParse` is **retried once**, then reported as an
+error. A refusal is not retried — it would just be refused again.
+
+### "Take another photo", instead of guessing
+
+`readable` and `unreadable_reason` are the first two fields in the schema.
+Field order steers generation order, so an unusable scan is identified before
+the rest of the extraction is written, and the route can bail out before
+inventing a deadline from a blurry photo.
+
+When `readable` is false the route emits an `unreadable` event with a reason
+written in the reader's language, and the UI shows that plus framing tips and a
+button straight back to the camera. **No partial analysis is ever shown**: a
+half-read letter presented as a result is worse than no result, because the
+reader has no way to know which parts were guessed.
+
+### Streaming
+
+The route replies with Server-Sent Events rather than one JSON body:
+
+| Event        | Carries                                                   |
+| ------------ | --------------------------------------------------------- |
+| `status`     | `reading` / `retrying`, so the page can draw immediately  |
+| `summary`    | the summary, a few characters at a time                   |
+| `result`     | the full validated analysis                               |
+| `unreadable` | a reason, when the scan can't be read                     |
+| `error`      | a code the UI maps to a translated message                |
+
+Structured outputs arrive as a single JSON block, so there is normally nothing
+to show until the whole object lands — which is exactly the pause that makes a
+page feel slow. `src/lib/stream-summary.ts` reads the `summary` field out of
+the partially-received JSON as it streams, which is why `summary` sits near the
+front of the schema. It handles chunk boundaries landing mid-escape (`\n` split
+across two chunks, a truncated `\uXXXX`) so a stray backslash is never shown
+and streamed text is always a prefix of the final value, never something that
+has to be retracted.
+
+`EventSource` only speaks GET and we need to POST a file, so
+`src/lib/sse-client.ts` frames the stream by hand.
+
+### What is not built yet
+
+Nothing is persisted. The result lives in React state, so a reload loses it,
+and there is no `/letters/[id]` to share. The `letters`, `deadlines` and
+`sources` tables are already in place for this — wiring the analysis into them
+is the next step, and would turn the result into a real page with a URL.
+
 ## Testing
 
 | Command                    | What it runs                                       |

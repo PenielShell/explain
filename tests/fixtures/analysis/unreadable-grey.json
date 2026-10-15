@@ -1,0 +1,32 @@
+{
+  "slug": "unreadable-grey",
+  "description": "A flat grey image with no text, to exercise the retake path.",
+  "recordedAt": "2026-10-15T08:42:45.516Z",
+  "request": {
+    "locale": "de",
+    "mediaType": "image/png",
+    "file": "unreadable-grey.png"
+  },
+  "model": "claude-opus-5-5",
+  "stopReason": "end_turn",
+  "usage": {
+    "inputTokens": 2130,
+    "outputTokens": 180
+  },
+  "rawText": "{\"readable\":false,\"unreadable_reason\":\"Auf dem Foto ist nur eine einfarbige graue Fläche zu sehen, kein Brief – bitte fotografieren Sie den Brief erneut, vollständig, scharf und bei gutem Licht.\",\"summary\":\"\",\"sender\":null,\"letter_type\":null,\"urgency\":\"none\",\"deadline_date\":null,\"deadline_description\":null,\"amount_value\":null,\"amount_currency\":null,\"reference_number\":null,\"action_steps\":[],\"risk_flags\":[]}",
+  "analysis": {
+    "readable": false,
+    "unreadable_reason": "Auf dem Foto ist nur eine einfarbige graue Fläche zu sehen, kein Brief – bitte fotografieren Sie den Brief erneut, vollständig, scharf und bei gutem Licht.",
+    "summary": "",
+    "sender": null,
+    "letter_type": null,
+    "urgency": "none",
+    "deadline_date": null,
+    "deadline_description": null,
+    "amount_value": null,
+    "amount_currency": null,
+    "reference_number": null,
+    "action_steps": [],
+    "risk_flags": []
+  }
+}

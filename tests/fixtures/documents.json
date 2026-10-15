@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "de-jobcenter-request",
+    "file": "de-jobcenter-request.pdf",
+    "mediaType": "application/pdf",
+    "locale": "de",
+    "description": "Synthetic German authority letter: missing income proof, a deadline, an amount and a reference number.",
+    "expect": "readable"
+  },
+  {
+    "slug": "unreadable-grey",
+    "file": "unreadable-grey.png",
+    "mediaType": "image/png",
+    "locale": "de",
+    "description": "A flat grey image with no text, to exercise the retake path.",
+    "expect": "unreadable"
+  }
+]

@@ -43,5 +43,59 @@
   },
   "Footer": {
     "builtWith": "Built with Next.js, TypeScript and Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Explain a letter",
+    "subtitle": "Take a photo or upload a PDF. We read it and tell you what it means and what to do.",
+    "takePhoto": "Take a photo",
+    "chooseFile": "Choose a file",
+    "accepted": "JPEG, PNG, WebP or PDF, up to {megabytes} MB",
+    "selectedFile": "{name} · {size}",
+    "remove": "Remove",
+    "analyze": "Explain this letter",
+    "compressing": "Preparing the image…",
+    "uploading": "Uploading…",
+    "reading": "Reading the letter…",
+    "retrying": "That did not come back cleanly. Trying once more…",
+    "privacy": "Your letter is sent to Claude to be read. Nothing is stored yet."
+  },
+  "UploadError": {
+    "tooLarge": "That file is {megabytes} MB or larger. Please keep it under the limit.",
+    "badType": "We can read JPEG, PNG, WebP and PDF files.",
+    "empty": "That file is empty.",
+    "decode": "We could not open that image. Try taking the photo again.",
+    "declined": "We could not process this document.",
+    "invalidResult": "We could not read a clear answer, even after trying twice.",
+    "rateLimited": "Too many requests right now. Try again in a moment.",
+    "unreachable": "We could not reach the service. Check your connection.",
+    "noApiKey": "The service is not configured.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "Retake": {
+    "title": "We could not read that",
+    "tryAgain": "Take another photo",
+    "tipsHeading": "What usually helps",
+    "tipFlat": "Lay the letter flat and fill the frame",
+    "tipLight": "Use good light and avoid shadows across the page",
+    "tipFocus": "Hold still until the text looks sharp"
+  },
+  "Result": {
+    "summaryHeading": "What this means",
+    "senderHeading": "From",
+    "typeHeading": "Type",
+    "urgencyHeading": "Urgency",
+    "urgency": "{level, select, none {No action needed} low {Low} medium {Act soon} high {Act now} critical {Urgent} other {Unknown}}",
+    "deadlineHeading": "Deadline",
+    "noDeadline": "No deadline given",
+    "daysLeft": "{days, plural, =0 {Due today} one {# day left} other {# days left}}",
+    "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+    "amountHeading": "Amount",
+    "referenceHeading": "Reference",
+    "actionsHeading": "What to do",
+    "actionProgress": "{done} of {total} done",
+    "risksHeading": "Watch out for",
+    "risk": "{flag, select, deadline_soon {There is a deadline coming up} money_owed {Money is being asked for} legal_consequence {Ignoring this has legal consequences} benefit_at_risk {A payment or benefit could stop} appeal_window {You may have a limited time to object} personal_data_requested {Personal documents or data are requested} possible_scam {Some details look unusual - check the sender} other {Worth a closer look}}",
+    "disclaimer": "This is an automated reading of your letter, not legal advice. It can miss or misread things. Check anything important against the letter itself, and ask the sender or an advice service if you are unsure.",
+    "startOver": "Explain another letter"
   }
 }

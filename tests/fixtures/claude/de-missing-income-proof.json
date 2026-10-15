@@ -1,25 +1,25 @@
 {
   "slug": "de-missing-income-proof",
   "description": "Authority asks for missing income documents, with a deadline and a threat to withdraw the benefit.",
-  "recordedAt": "2026-10-15T07:59:22.958Z",
+  "recordedAt": "2026-10-15T08:41:57.080Z",
   "request": {
     "locale": "de",
     "text": "Sehr geehrte Frau Muster, gemäß § 60 Abs. 1 Satz 1 Nr. 1 SGB I sind Sie verpflichtet, die für die Leistung erheblichen Tatsachen anzugeben. Die von Ihnen eingereichten Unterlagen sind unvollständig. Wir fordern Sie auf, die fehlenden Einkommensnachweise für den Zeitraum 01.01.2026 bis 31.03.2026 bis zum 28.10.2026 nachzureichen. Sollten Sie dieser Aufforderung nicht fristgerecht nachkommen, kann die Leistung gemäß § 66 SGB I ganz oder teilweise entzogen werden. Aktenzeichen: 1234/567890."
   },
   "response": {
     "model": "claude-opus-5-5",
-    "id": "msg_011Cg3fkLi9JP2FwmtXTzNFy",
+    "id": "msg_011Cg3izvxewXVvMcoMT24F5",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "thinking",
         "thinking": "",
-        "signature": "CAQSjQsKEAgSGAI4AUIIdGhpbmtpbmcSDEawJpA04fsud8fcdRoMLqD1gnD7LFugnE4eIjAB8WslMS/s1RoilKBI7JXf/LT0YxAN0XQRojzwdjPRLABIKx2XUe8vb5jXvkWxxL0qqgrFilYgEIXe0tJ3qwKVeHPZebs8WYGDgRmPdC1WvXkFvn59P2xwMyw2QTX4NvcJHXbDhI5nEevwTjqxHhJZ0D0oDU8TZfz8SzFlrPffHlthHt7wjkiWSNkBNg/m46mTSsPXNguhv1hLfkQFfNudmJzfaBCEPFc4lIKPCHqhHse2ffd8TOLgRG2a8iz5aTbEw37tJRTkUDcrXwZbMm/eKvEfyYv8uw/IyZSM/8ZuTK6Vl6gxIGRcgvu840I2uvyK2juLFz5StLfA5VCFQeM8sunOV43VE3ULcOU61KpnvMBJK4JPq7Jv0sUBBf6vWvMgEfSkOEX/pOdKnl8ON2/7KyTkqvkh4IRPqlkdZNhkgbNZd7IrWMtuXIt+K1ST1KeFH9aB2+xPhCwRcbXx/rAxJBiLON5FXeEXoivgxLypj2pLvX3wbVG4HDXNVNVNx0jIMGOofINP5hQzP8UcZxZAX1yHtCMosmyvZ1HQdtbgLS/Qk47rzTyexQkhgbahjk4TY85ZZMlRUlsO1QIg7QA9QNK9WxXjhOzdxZkQZ7gL5V9VKBbkIsy92R02bwMP9pD7t5/4R4MVaHQo9kY3/s7nQIEEz8RfWB6BcllIaMZdCZcIqtZGglwm3iqcv8jOlG7D4ruRd7DsUyvKxCmk62BYbkkdCcJeNCyHYQTA0E+hVY8Vlb1maZ6AKHpearuvb09twMXbKOlKmZOv4Gu717l1UPmvc++MKKgB1PMCsAQC6C13VnQNgrQeRCxrWfvdRtSMOIG81ww6q2hlZsAmyTa8vpvwPQd9xzJpVVdPcMRh/1YKSmar47uoIq0HastLkzAPJX/azWdJoJs0yfNwwVDjxKglNZZCQoAZZO9rfCVKED/Ns7cUUg+P752ZPv+HxNEsas/KC2azCmSQ+A1M8A0KB40ITz5ubn1ge5Bo8qDk3Cn8z3fIYPv6RJPxn6iI49XuooIrzCJMPl9cdjpQt9FsSFeciXU5n69htCCs18i/wgt22bYEFIOpCPyoTdM4Drrex69bQgSitktW2+kNxK6J0slMLY07W6PMd/VKwfmorFv6K0ZQBYjOn4C5B3qmx+NFbJ05ULtnU2dByQXVb4RMRTYNX2YgejOyyOscbv9JOWAnjHzvIFaFC6fQURf4DDg4GumCqc72gcZecAoqN75SAo+eBUQVPh4Bi+oiNnqzZBYtLKFlxMMmNwKZzMd8beaMsFq2yAqdbDl+XHXFuBRvT5+mGowm0SMgI8flmnX8YypRW+VGgJt8p0VWOZzVR7R85Rf3sBvr10WF043Q77HcOZr6JwL0yLIICg+TfK9mvDuvM+7M8cYfWDLPEtXPBuyMQnXicuAN/pdQtGBHSUkQ3GL0NKen1/Xl8IQKQimF2BH/B7eCPW3ahBDCjF4ed2iiuX1gZrKXtL0poS0djQRC/3DlAFU/HO5DJwQ4GWDNGXGJoSsBwyIAa97j1Go+l3r0uPOZy2AtKe+35/goGgTtiLRN0b4+ZoqFIsTmJnnRPIpx8zuxuEZmkSD+sCwZhCBtMWTE4AP0P9NGwgT9FRMsOmWpuE1Giyw7G8Xpte3W8CcYD0nghB1OKdhOdsXIa6GrIrDV1dglha5BB68gpmMXsYZuKrB/4aDbUPGovfVIiyREdhuuWuuoNTJe82eFiW8E86zYafzTKvLw5DHfRWKnEFl+rABytGNVZGmXFzkODDJ1FSd9YYC3sWvvb2unUIpfaq1UDmy8PsvTxumWEWCwV0d//M5uArT0ORDRDBgB"
+        "signature": "CAQSvwUKEAgSGAI4AUIIdGhpbmtpbmcSDH78c9WZhxwnp0LCkBoMnSUkNfQMxAwRpTt4IjBQI8CTIbkV+UXgKtZnI8d/ghhirrRCewQQTetWiMzdCg+5k3kwiALkgg3zhaTfDJUq3ARHZehJbcxQ9AX/y4oh55nWqEI6IWwYJDgMDk0e0ndnOYIX/nogUKsjwwVTIsmij86otwYgshS+pWOVLc6IP4dw6qftpHV0bS1BpI8p/oHxNheppDvv7k7CCd5G2KnksoufzDCpf6Qknqsql1mcDgHp8HDV56je44xapdV0IkQf7b1STrV2R/P1oUjBesZfUQTkbSab6P2M4daQTgu6JLDsAZSNGUQI98CIq87JeyWsecCXG38Uw9gAeBFKSwfZ4T7kzbMzITzqep1ezPtjT91DdudMH1sBQno4RmQA6EC3NCxtWr9/fs7WcV11fYe0RHQqSm8i/w1d1vlVaEcb5zzL5CEx5j0EEQVKZHj/HWP6FDD7voYRRZyDfg4lK0quCi2QBJHN4+w4oVifYLhXbX++mXb4HDWqDrUIbqgeLJpFasu1r/zRuiIzAgsqroyoHknGtGKq8jD7he8YA8iR7wmQDfcMCX6q0A0nUz3/wDyZYuBIodKZMZmVM+vP/xGU4phQnBf+6KZJj8LyM08p2rqntXx/UvWwVhERIfg2mF9mfSzhwq0XdPN4cY0x/TJ49VZnOGwkaGRfsPChc61tSdMs1/KDtrANmgo3G/49NYAmkgN5FOWHqlb7aABS2FU3quiT+GQqdbFYwrmbPQZQjri03lWK0NDCCYEi9cX91vH2uj3HsuV1+aJpb+pOXuWi9FOG7rEhTCSKudkKzsJCYPBI7OMWgOoCf18BtXTlf5hDcDHWu7xKz23EaXr5FNh9XMy4qrf7uEUSGZdAJJLSxt1pRWAeylGLVv9j54Y5GAE="
       },
       {
         "type": "text",
-        "text": "# Erklärung des Briefes\n\n**Was ist das?**\nEin Amt schreibt Ihnen, weil Sie eine Leistung bekommen oder beantragt haben, zum Beispiel Geld vom Amt. Das Amt sagt: **Es fehlen noch Unterlagen.**\n\n**Was bedeutet das für Sie?**\n- Wer Leistungen vom Amt bekommt, muss die nötigen Angaben machen und Nachweise schicken.\n- Bei Ihnen fehlen **Nachweise über Ihr Einkommen** für die Monate **Januar, Februar und März 2026** (01.01.2026 bis 31.03.2026).\n- Diese Nachweise sollen Sie **bis spätestens 28.10.2026** schicken.\n- **Wenn Sie das nicht rechtzeitig tun**, kann das Amt die Leistung ganz oder teilweise streichen. Im Brief steht „kann“. Das ist also möglich, aber nicht automatisch.\n\n**Was ist unklar?**\n- Im Brief steht nicht, **welches Amt** schreibt und **um welche Leistung** es geht.\n- Es steht auch nicht genau, **welche Nachweise** gemeint sind. Das könnten zum Beispiel Lohnabrechnungen sein, aber das sagt der Brief nicht.\n\nWenn Sie nicht sicher sind, was gemeint ist, fragen Sie beim Amt nach.\n\n**Was sollten Sie jetzt tun?**\n1. Suchen Sie Ihre Einkommensnachweise für Januar bis März 2026 heraus.\n2. Schicken Sie diese **vor dem 28.10.2026** an das Amt.\n3. Schreiben Sie immer das **Aktenzeichen 1234/567890** dazu. So weiß das Amt, zu welcher Akte Ihre Unterlagen gehören.\n4. Machen Sie sich Kopien von allem, was Sie schicken. Notieren Sie, wann Sie es geschickt haben.\n5. Wenn Sie die Unterlagen nicht rechtzeitig schaffen oder nicht haben, melden Sie sich **vor der Frist** beim Amt und erklären Sie das.\n\n*Hinweis: Das ist eine Erklärung des Briefes in einfacher Sprache, keine Rechtsberatung.*"
+        "text": "**Was ist das für ein Brief?**\n\nEine Behörde schreibt Ihnen wegen einer Leistung, die Sie bekommen oder beantragt haben. Welche Behörde und welche Leistung das ist, steht in dem Text nicht. Das sehen Sie vermutlich im Briefkopf.\n\n**Was bedeutet das für Sie?**\n\n- Die Behörde sagt: Ihre Unterlagen sind nicht vollständig.\n- Es fehlen **Nachweise über Ihr Einkommen** für die Zeit vom **1. Januar 2026 bis 31. März 2026**. Das können zum Beispiel Lohnabrechnungen sein. Welche Nachweise genau gemeint sind, schreibt die Behörde nicht.\n- Sie müssen diese Nachweise **bis zum 28. Oktober 2026** schicken.\n- Wenn Sie das nicht rechtzeitig tun, **kann** die Behörde Ihnen die Leistung ganz oder zum Teil streichen.\n\n**Was sollten Sie jetzt tun?**\n\n1. Suchen Sie Ihre Einkommensnachweise für Januar, Februar und März 2026 heraus.\n2. Schicken Sie diese **vor dem 28.10.2026** an die Behörde.\n3. Schreiben Sie immer das **Aktenzeichen 1234/567890** dazu, damit Ihre Unterlagen richtig zugeordnet werden.\n4. Behalten Sie Kopien und notieren Sie, wann Sie die Unterlagen abgeschickt oder abgegeben haben.\n5. Wenn Sie nicht wissen, welche Nachweise gemeint sind, oder wenn Sie die Frist nicht schaffen, **rufen Sie die Behörde an oder schreiben Sie ihr**, bevor die Frist abläuft.\n\nHinweis: Das ist eine Erklärung des Briefes, keine Rechtsberatung. Bei Unsicherheit kann Ihnen eine Sozialberatungsstelle helfen."
       }
     ],
     "container": null,
@@ -37,7 +37,7 @@
       "iterations": [
         {
           "input_tokens": 456,
-          "output_tokens": 1151,
+          "output_tokens": 758,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -48,9 +48,9 @@
           "model": null
         }
       ],
-      "output_tokens": 1151,
+      "output_tokens": 758,
       "output_tokens_details": {
-        "thinking_tokens": 333
+        "thinking_tokens": 44
       },
       "service_tier": "standard",
       "inference_geo": "global"

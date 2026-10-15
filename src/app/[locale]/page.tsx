@@ -1,5 +1,6 @@
 import {useTranslations} from "next-intl";
 import LocaleSwitcher from "@/components/locale-switcher";
+import {Link} from "@/i18n/navigation";
 
 const FEATURE_KEYS = ["clarity", "structure", "languages"] as const;
 
@@ -48,12 +49,12 @@ export default function HomePage() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href="#features"
+            <Link
+              href="/letters/new"
               className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
               {t("primaryCta")}
-            </a>
+            </Link>
             <a
               href="#features"
               className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium transition-colors hover:border-black/25 dark:border-white/15 dark:hover:border-white/30"
