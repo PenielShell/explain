@@ -310,6 +310,144 @@ Notes on the request itself:
 - `locale` is validated against `src/i18n/routing.ts` and falls back to the
   default locale, so the explanation comes back in the reader's language.
 
+## Testing
+
+| Command                    | What it runs                                       |
+| -------------------------- | -------------------------------------------------- |
+| `npm test`                 | Vitest: unit + integration                         |
+| `npm run test:unit`        | Unit and component tests only (fast, no services)  |
+| `npm run test:integration` | Route and database tests                           |
+| `npm run test:e2e`         | Playwright in a real browser                       |
+| `npm run typecheck`        | `tsc --noEmit`                                     |
+
+Three layers, each testing what the one below it can't:
+
+- **Unit** (`tests/unit/`, happy-dom) — locale config invariants, message
+  catalogue parity, and the locale switcher component.
+- **Integration** (`tests/integration/`, node) — the `/api/explain` route
+  against recorded Claude responses, and the database schema and RLS policies
+  against a real Postgres.
+- **End-to-end** (`tests/e2e/`, Chromium) — locale negotiation, switching,
+  per-locale number and date formatting, and the translated 404, in a browser.
+
+The catalogue parity test is worth knowing about: it fails the build if a
+locale is missing a key, has a key English doesn't, has a blank message, or
+**renames an ICU argument**. The last one is the nasty case — a translator
+turning `{count}` into `{anzahl}` makes next-intl throw at render time, in that
+one language only.
+
+Two pinned-for-a-reason choices:
+
+- **Vitest is held at 4.x.** Vitest 5's optional `@vitest/browser-playwright`
+  peer makes npm 10.8.2 crash during peer resolution (`Cannot read properties
+  of null (reading 'edgesOut')`), so `npm install` fails outright. Revisit when
+  this repo's npm is newer.
+- **happy-dom, not jsdom.** jsdom 30 pulls an `undici` that calls a zstd API
+  absent from Node 20, and every DOM test dies on import.
+
+### Throwaway test database
+
+The integration tests run against a local Supabase, **which needs Docker**.
+
+```bash
+npm run db:start      # boots the local stack
+npm test              # resets the database, then runs
+npm run db:stop
+```
+
+The schema is rebuilt from `supabase/migrations` before every run, so each run
+starts from the same state and nothing leaks between them. Without Docker the
+database tests **skip** with a note rather than fail, so the rest of the suite
+still runs — that is why a local `npm test` can show tests skipped.
+
+Every reset passes `--local` explicitly. This repo is linked to the production
+Supabase project and `supabase db reset --linked` would wipe it, so the flag is
+a safety belt, not decoration.
+
+### Recorded Claude responses
+
+`tests/fixtures/claude/*.json` holds real API responses for the example letters
+in `tests/fixtures/letters.json`. Tests replay them, so the suite is free,
+deterministic, and needs no API key — CI deliberately runs without one.
+
+Re-record after changing the prompt, the model or the request:
+
+```bash
+npm run fixtures:record                          # all letters
+npm run fixtures:record -- --only de-payment-demand
+```
+
+It prints what the run cost (about $0.06 for all three). The recorder and the
+route both build their request through `src/lib/explain-request.ts`, so a
+fixture always reflects what the app actually sends — otherwise fixtures drift
+into passing tests for a request nobody makes.
+
+The fixtures contain `thinking` blocks as well as `text`, which is what makes
+them useful: there is a test asserting the route never leaks thinking content
+into the explanation it returns.
+
+## Continuous integration
+
+Two workflows in `.github/workflows/`:
+
+- **`test.yml`** — on every pull request and on pushes to `main`. Job
+  *checks* runs lint, typecheck, unit tests and a production build; job
+  *integration* boots Supabase on the runner (Ubuntu runners have Docker) and
+  runs the route and database tests. No `ANTHROPIC_API_KEY` is configured, by
+  design: pull requests must never spend money or depend on a secret.
+- **`e2e.yml`** — on `deployment_status`. Vercel reports each deployment to
+  GitHub, and this runs Playwright against that preview URL, so the browser
+  tests exercise the real preview build instead of a second build of our own.
+
+### Blocking a merge on failing tests
+
+The workflow files alone don't block anything — GitHub needs the checks marked
+required. Not yet configured. With the `gh` CLI:
+
+```bash
+gh api -X PUT repos/PenielShell/explain/branches/main/protection \
+  -H "Accept: application/vnd.github+json" \
+  -F "required_status_checks[strict]=true" \
+  -F "required_status_checks[contexts][]=Lint, types and unit tests" \
+  -F "required_status_checks[contexts][]=Integration tests" \
+  -F "required_pull_request_reviews[required_approving_review_count]=0" \
+  -F "enforce_admins=false" \
+  -F "restrictions=null"
+```
+
+Or in the GitHub UI: Settings → Branches → add a rule for `main`, tick
+"Require status checks to pass before merging", and select those checks. They
+only appear in that list after the workflow has run at least once, so push a
+pull request first.
+
+The check names are the job `name:` values, which is what GitHub displays:
+
+| Check                           | Workflow    |
+| ------------------------------- | ----------- |
+| `Lint, types and unit tests`    | `test.yml`  |
+| `Integration tests`             | `test.yml`  |
+| `Playwright against the preview` | `e2e.yml`  |
+
+Don't make the Playwright check required until preview deployments actually
+report to GitHub — a required check that never reports blocks every merge
+permanently.
+
+### Before CI works
+
+Two things are still needed, both outside the repo:
+
+1. **Push the branch.** `main` on GitHub is still at the scaffold commit, so no
+   workflow has ever run.
+2. **Connect Vercel's Git integration** (`vercel git connect`). Until then
+   GitHub receives no `deployment_status` events and `e2e.yml` never fires.
+   Preview deployments also need `ANTHROPIC_API_KEY`, which is already set for
+   the Preview environment.
+
+If deployment protection is ever re-enabled, previews stop being publicly
+reachable and Playwright will get the Vercel SSO redirect instead of the app.
+The project already holds an automation bypass secret; pass it as the
+`x-vercel-protection-bypass` header from `playwright.config.ts` at that point.
+
 ## Deploying
 
 Live on Vercel as the project `explain` under the `eunice-modupes-projects`

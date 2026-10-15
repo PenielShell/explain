@@ -62,11 +62,13 @@ export default function HomePage() {
             </a>
           </div>
 
-          <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-2 text-sm opacity-60">
-            <dt className="sr-only">{t("stat", {count: 1284})}</dt>
-            <dd>{t("stat", {count: 1284})}</dd>
-            <dd>{t("lastUpdated", {date: LAST_UPDATED})}</dd>
-          </dl>
+          {/* Both lines read as full sentences, so they need no term/definition
+              pairing - a <dl> here meant an sr-only <dt> that duplicated its
+              <dd>, and screen readers announced each stat twice. */}
+          <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-2 text-sm opacity-60">
+            <li>{t("stat", {count: 1284})}</li>
+            <li>{t("lastUpdated", {date: LAST_UPDATED})}</li>
+          </ul>
         </section>
 
         <section id="features" className="border-t border-black/5 py-16 dark:border-white/10">

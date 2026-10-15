@@ -1,22 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import {NextResponse} from "next/server";
-import {routing} from "@/i18n/routing";
+import {
+  MAX_INPUT_CHARS,
+  MODEL,
+  buildExplainRequest,
+  resolveLocale,
+} from "@/lib/explain-request";
 
 // Claude calls can run for a while; the Vercel default would cut this short.
 export const maxDuration = 60;
-
-const MODEL = "claude-opus-5-5";
-const MAX_INPUT_CHARS = 20_000;
-
-const SYSTEM_PROMPT = `You explain official letters from government bodies and
-institutions to people who find them hard to read.
-
-Rules:
-- Use plain language. No jargon, and no legal or bureaucratic phrasing.
-- Do not invent facts, deadlines, amounts or obligations that are not in the text.
-- If the letter is unclear about something important, say so plainly.
-- Keep it short: what this is, what it means for the reader, what to do next.
-- You are not giving legal advice. Do not pretend to.`;
 
 // `new Anthropic()` reads ANTHROPIC_API_KEY from the server environment. The key
 // is never sent to the browser: this module only ever runs on the server, and
@@ -74,30 +66,12 @@ export async function POST(request: Request) {
   }
 
   // Answer in the reader's UI language, defaulting to the app's default locale.
-  const replyLocale =
-    typeof locale === "string" &&
-    (routing.locales as readonly string[]).includes(locale)
-      ? locale
-      : routing.defaultLocale;
+  const replyLocale = resolveLocale(locale);
 
   try {
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 4096,
-      // Opus 5.5 always thinks, so `thinking` is omitted. Its effort default is
-      // `medium`; set explicitly so a future default change can't move it.
-      output_config: {effort: "medium"},
-      // Re-runs the request on a fallback model if a safety classifier declines.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: `Explain this letter. Reply in the language with the BCP 47 tag "${replyLocale}".\n\n---\n${text}`,
-        },
-      ],
-    });
+    const response = await client.beta.messages.create(
+      buildExplainRequest({text, locale: replyLocale}),
+    );
 
     // A classifier can decline the whole chain; check before reading content.
     if (response.stop_reason === "refusal") {

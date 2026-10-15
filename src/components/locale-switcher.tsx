@@ -22,6 +22,8 @@ export default function LocaleSwitcher() {
         disabled={isPending}
         onChange={(event) => {
           const nextLocale = event.target.value as typeof activeLocale;
+          // Re-selecting the active locale would navigate for nothing.
+          if (nextLocale === activeLocale) return;
           startTransition(() => {
             router.replace(pathname, {locale: nextLocale});
           });

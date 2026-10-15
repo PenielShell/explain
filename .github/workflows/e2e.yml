@@ -1,0 +1,47 @@
+name: E2E
+
+# Vercel reports each deployment back to GitHub as a deployment_status event.
+# Waiting for that means the browser tests run against the real preview build
+# rather than a second build of our own.
+#
+# This requires Vercel's Git integration to be connected to the repository.
+# Without it GitHub never receives the event and this workflow never runs.
+on:
+  deployment_status
+
+concurrency:
+  group: e2e-${{ github.event.deployment_status.environment_url }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright against the preview
+    # Only once the deployment is actually live.
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        env:
+          # Setting this makes playwright.config.ts skip its local web server
+          # and point at the deployed preview instead.
+          PLAYWRIGHT_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+        run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
