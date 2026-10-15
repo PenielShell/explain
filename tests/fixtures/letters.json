@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "de-missing-income-proof",
+    "locale": "de",
+    "description": "Authority asks for missing income documents, with a deadline and a threat to withdraw the benefit.",
+    "text": "Sehr geehrte Frau Muster, gemäß § 60 Abs. 1 Satz 1 Nr. 1 SGB I sind Sie verpflichtet, die für die Leistung erheblichen Tatsachen anzugeben. Die von Ihnen eingereichten Unterlagen sind unvollständig. Wir fordern Sie auf, die fehlenden Einkommensnachweise für den Zeitraum 01.01.2026 bis 31.03.2026 bis zum 28.10.2026 nachzureichen. Sollten Sie dieser Aufforderung nicht fristgerecht nachkommen, kann die Leistung gemäß § 66 SGB I ganz oder teilweise entzogen werden. Aktenzeichen: 1234/567890."
+  },
+  {
+    "slug": "de-payment-demand",
+    "locale": "de",
+    "description": "Payment demand with an amount, a due date and a late-payment surcharge.",
+    "text": "Sehr geehrter Herr Beispiel, aufgrund des Bescheides vom 14.09.2026 besteht eine Forderung in Höhe von 487,50 EUR. Der Betrag war am 01.10.2026 zur Zahlung fällig. Bis heute konnten wir keinen Zahlungseingang feststellen. Wir bitten Sie, den offenen Betrag bis zum 05.11.2026 auf das unten genannte Konto zu überweisen. Bei Nichtzahlung erheben wir einen Säumniszuschlag von 1 Prozent des rückständigen Betrages für jeden angefangenen Monat. Kassenzeichen: 99-4471-2."
+  },
+  {
+    "slug": "en-address-proof",
+    "locale": "en",
+    "description": "Short English letter asking for proof of address, with a closure threat.",
+    "text": "Dear Applicant, your application reference AB-99 is incomplete. We require proof of your current address dated within the last three months. Please submit this by 3 November 2026. If we do not receive it by that date your claim will be closed and you will need to apply again."
+  }
+]

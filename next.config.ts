@@ -1,9 +1,11 @@
-import type { NextConfig } from "next";
+import type {NextConfig} from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // `cacheComponents` (and the `partialPrefetching` that builds on it) are
+  // deliberately left off. With them on, an unmatched path under a locale can
+  // only return either a 404 status with an empty body or translated copy with
+  // a 200 status — see the "404 handling" note in the README.
   turbopack: {
     rules: {
       "*.css": {
@@ -14,4 +16,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Points next-intl at `src/i18n/request.ts`
+const withNextIntl = createNextIntlPlugin();
+
+export default withNextIntl(nextConfig);

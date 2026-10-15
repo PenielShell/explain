@@ -1,0 +1,95 @@
+import {expect, test} from "@playwright/test";
+
+test.describe("locale routing", () => {
+  test("sends a visitor with no language preference to English", async ({page}) => {
+    const response = await page.goto("/");
+
+    expect(new URL(page.url()).pathname).toBe("/en");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("heading", {name: "Make hard things easy to read"}),
+    ).toBeVisible();
+  });
+
+  test("serves German directly", async ({page}) => {
+    await page.goto("/de");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(
+      page.getByRole("heading", {name: "Mach Komplexes leicht lesbar"}),
+    ).toBeVisible();
+  });
+
+  test("formats numbers and dates per locale", async ({page}) => {
+    // German groups with a dot and writes the month out differently; this is
+    // the visible proof that ICU formatting is wired up, not just strings.
+    await page.goto("/de");
+    await expect(page.getByText("1.284", {exact: false})).toBeVisible();
+    await expect(page.getByText("13. Oktober 2026")).toBeVisible();
+
+    await page.goto("/en");
+    await expect(page.getByText("1,284", {exact: false})).toBeVisible();
+  });
+
+  test("keeps the reader in place when they switch language", async ({page}) => {
+    await page.goto("/en");
+
+    await page.getByRole("combobox").selectOption("de");
+
+    await page.waitForURL("**/de");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(
+      page.getByRole("heading", {name: "Mach Komplexes leicht lesbar"}),
+    ).toBeVisible();
+  });
+
+  test("offers both languages under their native names", async ({page}) => {
+    await page.goto("/en");
+
+    const options = page.getByRole("combobox").locator("option");
+    await expect(options).toHaveText(["English", "Deutsch"]);
+  });
+});
+
+test.describe("German browser", () => {
+  test.use({locale: "de-DE"});
+
+  test("is negotiated to German from Accept-Language", async ({page}) => {
+    await page.goto("/");
+
+    expect(new URL(page.url()).pathname).toBe("/de");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  });
+});
+
+test.describe("unsupported browser language", () => {
+  test.use({locale: "fr-FR"});
+
+  test("falls back to the default locale", async ({page}) => {
+    await page.goto("/");
+
+    expect(new URL(page.url()).pathname).toBe("/en");
+  });
+});
+
+test.describe("not found", () => {
+  test("returns a translated 404 with the right status and lang", async ({page}) => {
+    const response = await page.goto("/de/does-not-exist");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(
+      page.getByRole("heading", {name: "Seite nicht gefunden"}),
+    ).toBeVisible();
+  });
+
+  test("uses English for an unknown path with no locale", async ({page}) => {
+    const response = await page.goto("/does-not-exist");
+
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", {name: "Page not found"}),
+    ).toBeVisible();
+  });
+});

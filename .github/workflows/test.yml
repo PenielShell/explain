@@ -1,0 +1,69 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to a pull request makes the in-flight run pointless.
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Production build
+        run: npm run build
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Ubuntu runners ship Docker, so the throwaway Postgres runs here even
+      # though a developer without Docker just sees the database tests skip.
+      - name: Start local Supabase
+        run: npx supabase start
+
+      # No ANTHROPIC_API_KEY on purpose. The Claude-backed route is covered by
+      # recorded fixtures, so pull requests never spend money and never depend
+      # on a secret being present.
+      - name: Integration tests
+        run: npm run test:integration
+
+      - name: Supabase logs on failure
+        if: failure()
+        run: npx supabase status || true
+
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup || true

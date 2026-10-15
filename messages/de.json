@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "title": "Explain",
+    "description": "Verwandle komplexe Inhalte in Erklärungen, die jeder versteht."
+  },
+  "Nav": {
+    "skipToContent": "Zum Inhalt springen",
+    "features": "Funktionen",
+    "docs": "Dokumentation"
+  },
+  "HomePage": {
+    "eyebrow": "Jetzt im Early Access",
+    "title": "Mach Komplexes leicht lesbar",
+    "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um – in der Sprache deiner Leser.",
+    "primaryCta": "Jetzt starten",
+    "secondaryCta": "So funktioniert's",
+    "stat": "{count, plural, =0 {Noch keine Erklärungen} one {# Erklärung erstellt} other {# Erklärungen erstellt}}",
+    "lastUpdated": "Zuletzt aktualisiert am {date, date, long}"
+  },
+  "Features": {
+    "heading": "Auf Klarheit ausgelegt",
+    "clarity": {
+      "title": "Klare Sprache",
+      "description": "Fachjargon wird durch Wörter ersetzt, die deine Leser schon kennen – ohne an Präzision zu verlieren."
+    },
+    "structure": {
+      "title": "Echte Struktur",
+      "description": "Aus langen Passagen werden Abschnitte, Zusammenfassungen und Beispiele, die man wirklich überfliegen kann."
+    },
+    "languages": {
+      "title": "Jede Sprache",
+      "description": "Oberfläche und Inhalte reisen mit: Übersetzungen sind ab dem ersten Commit eingerichtet."
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache",
+    "locale": "{locale, select, en {English} de {Deutsch} other {Unbekannt}}"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Diese Seite existiert nicht oder wurde verschoben.",
+    "back": "Zurück zur Startseite"
+  },
+  "Footer": {
+    "builtWith": "Gebaut mit Next.js, TypeScript und Tailwind CSS."
+  }
+}

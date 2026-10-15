@@ -1,0 +1,13 @@
+-- Local-only development fixtures, applied by `supabase db reset`.
+--
+-- Reference data that production needs lives in migrations instead — see
+-- 20261014090200_seed_countries.sql.
+--
+-- `letters`, `deadlines` and `users` all hang off auth.users, so seeding them
+-- means creating an auth user first. Left empty until there is a sign-in flow.
+--
+-- `sources` is curated content and can be seeded safely. Shape, for reference:
+--
+-- insert into public.sources (country_code, title, publisher, url, citation, kind, language)
+-- values ('DE', '<title>', '<issuing body>', '<url>', '§ 60 SGB I', 'law', 'de'),
+--        ('EU', '<title>', 'EUR-Lex',        '<url>', '<celex id>',  'regulation', 'en');
