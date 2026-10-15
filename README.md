@@ -5,6 +5,8 @@ translations wired in from the first commit via [`next-intl`](https://next-intl.
 
 ## Getting started
 
+Needs **Node 22 or newer** (`.nvmrc` pins it; `nvm use` picks it up).
+
 ```bash
 npm install
 npm run dev
@@ -371,6 +373,19 @@ still runs — that is why a local `npm test` can show tests skipped.
 Every reset passes `--local` explicitly. This repo is linked to the production
 Supabase project and `supabase db reset --linked` would wipe it, so the flag is
 a safety belt, not decoration.
+
+**Node 22 is a hard requirement for these tests.** `supabase-js` builds a
+RealtimeClient the moment you call `createClient`, and that looks for a global
+`WebSocket` — which Node only exposes from v22. On Node 20 every database test
+dies with "Node.js detected but native WebSocket not found" before it reaches
+an assertion. Node 20 also went end-of-life in April 2026, so the floor is 22
+regardless.
+
+A missing prerequisite — no Docker, or too old a Node — makes these tests
+**skip locally** but **fail in CI**. That asymmetry is deliberate: a developer
+without Docker should still be able to run the rest of the suite, but a green
+CI run that quietly skipped every database test reports confidence nobody
+earned. The failure names exactly what is missing.
 
 ### Recorded Claude responses
 

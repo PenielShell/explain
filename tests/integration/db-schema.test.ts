@@ -1,12 +1,24 @@
 import {createClient, type SupabaseClient} from "@supabase/supabase-js";
 import {beforeAll, describe, expect, it} from "vitest";
-import {getSupabaseTestEnv} from "../support/supabase";
+import {databasePrerequisites, isCI} from "../support/prerequisites";
 
-const env = getSupabaseTestEnv();
+const {env, missing} = databasePrerequisites();
 
-// Skips rather than fails when the local stack isn't up (e.g. no Docker). CI
-// starts the stack, so these always run there.
-const describeDb = env ? describe : describe.skip;
+// Skips rather than fails when a prerequisite is absent, so a developer without
+// Docker can still run the rest of the suite.
+const describeDb = missing.length === 0 ? describe : describe.skip;
+
+// ...but in CI a silent skip would mean a green run that tested no database at
+// all, so say so loudly instead.
+if (missing.length > 0 && isCI) {
+  describe("database test prerequisites", () => {
+    it("are present in CI", () => {
+      expect.fail(
+        `The database tests cannot run in CI:\n- ${missing.join("\n- ")}`,
+      );
+    });
+  });
+}
 
 const PASSWORD = "test-password-123456";
 const suffix = Date.now();
