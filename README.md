@@ -318,7 +318,7 @@ Notes on the request itself:
 | `npm run test:unit`        | Unit and component tests only (fast, no services)  |
 | `npm run test:integration` | Route and database tests                           |
 | `npm run test:e2e`         | Playwright in a real browser                       |
-| `npm run typecheck`        | `tsc --noEmit`                                     |
+| `npm run typecheck`        | `next typegen` then `tsc --noEmit`                 |
 
 Three layers, each testing what the one below it can't:
 
@@ -335,6 +335,14 @@ locale is missing a key, has a key English doesn't, has a blank message, or
 **renames an ICU argument**. The last one is the nasty case — a translator
 turning `{count}` into `{anzahl}` makes next-intl throw at render time, in that
 one language only.
+
+`typecheck` runs `next typegen` first, and needs to. `src/app/[locale]/layout.tsx`
+is typed with `LayoutProps<"/[locale]">`, a **generated** global that Next
+writes into `.next/types/` — so a bare `tsc --noEmit` fails with
+`TS2304: Cannot find name 'LayoutProps'` on any checkout that hasn't been built
+yet. That passes locally off a stale `.next/` and then fails in CI. `next
+typegen` generates those types without a full build, which keeps the route-type
+safety and makes the script work on a fresh clone.
 
 Two pinned-for-a-reason choices:
 
