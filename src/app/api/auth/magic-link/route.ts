@@ -50,12 +50,29 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    // Rate limiting is the common case on Supabase's built-in mailer.
-    const rateLimited = /rate|limit|seconds/i.test(error.message);
+    // Supabase's built-in mailer allows only 2 emails per hour, and sends
+    // solely to members of the Supabase organisation. Both show up here, and
+    // both mean "configure custom SMTP" rather than "try again shortly" - so
+    // the email case gets its own code and its own honest message.
+    const emailLimited = /email rate limit/i.test(error.message);
+    const rateLimited = emailLimited || /rate|limit|seconds/i.test(error.message);
+
+    if (rateLimited) {
+      console.warn(
+        `[auth] magic link not sent: ${error.message}. ` +
+          "If this is the built-in Supabase mailer, configure custom SMTP: " +
+          "it allows 2 emails per hour and only delivers to organisation members.",
+      );
+    }
+
     return Response.json(
       {
         error: error.message,
-        code: rateLimited ? "rate_limited" : "send_failed",
+        code: emailLimited
+          ? "email_rate_limited"
+          : rateLimited
+            ? "rate_limited"
+            : "send_failed",
       },
       {status: rateLimited ? 429 : 502},
     );

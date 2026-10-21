@@ -157,11 +157,12 @@
   },
   "AuthError": {
     "badEmail": "That doesn't look like an email address.",
-    "rateLimited": "Too many requests. Wait a minute and try again.",
+    "rateLimited": "Too many requests just now. Please try again in a moment.",
     "sendFailed": "We couldn't send the link. Please try again.",
     "link": "That link didn't work. It may have expired — request a new one.",
     "saveFailed": "We couldn't save the letter. Please try again.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "emailRateLimited": "We can only send a few sign in emails an hour at the moment, and that limit has been reached. Please try again later. Your letter is kept on this device in the meantime."
   },
   "Archive": {
     "title": "My letters",

@@ -157,11 +157,12 @@
   },
   "AuthError": {
     "badEmail": "Das sieht nicht wie eine E-Mail-Adresse aus.",
-    "rateLimited": "Zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es erneut.",
+    "rateLimited": "Gerade zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
     "sendFailed": "Wir konnten den Link nicht senden. Bitte versuchen Sie es erneut.",
     "link": "Dieser Link hat nicht funktioniert. Er ist möglicherweise abgelaufen – fordern Sie einen neuen an.",
     "saveFailed": "Wir konnten den Brief nicht speichern. Bitte versuchen Sie es erneut.",
-    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "emailRateLimited": "Wir können zurzeit nur wenige Anmeldemails pro Stunde versenden, und dieses Limit ist erreicht. Bitte versuchen Sie es später noch einmal. Ihr Brief bleibt so lange auf diesem Gerät gespeichert."
   },
   "Archive": {
     "title": "Meine Briefe",

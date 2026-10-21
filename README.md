@@ -733,6 +733,22 @@ what they would be saving.
 
 ### Magic-link sign-in
 
+> **Custom SMTP is required before anyone but you can sign in.**
+>
+> Supabase's built-in mailer allows **2 emails per hour** and **delivers only
+> to members of your Supabase organisation**. Any other address silently never
+> receives the link. Supabase documents it as best-effort and not for
+> production.
+>
+> Symptom: "We can only send a few sign in emails an hour…" on the save and
+> sign-in forms, and `email rate limit exceeded` in the server log.
+>
+> Fix: Supabase dashboard → Authentication → SMTP Settings, pointed at a real
+> provider. Resend works and is the same account the deadline reminders need,
+> so one setup covers both: host `smtp.resend.com`, port 465, username
+> `resend`, password your API key. Then raise the limit under Authentication →
+> Rate Limits, which defaults to 30/hour on custom SMTP.
+
 `POST /api/auth/magic-link` emails a link; `/auth/confirm` exchanges the token
 and sets the session. There is no password, so there is no password to leak.
 

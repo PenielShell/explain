@@ -9,7 +9,15 @@ type State =
   | {name: "offer"}
   | {name: "sending"}
   | {name: "sent"; email: string}
-  | {name: "error"; key: "badEmail" | "rateLimited" | "sendFailed" | "generic"}
+  | {
+      name: "error";
+      key:
+        | "badEmail"
+        | "emailRateLimited"
+        | "rateLimited"
+        | "sendFailed"
+        | "generic";
+    }
   | {name: "dismissed"};
 
 /**
@@ -58,8 +66,10 @@ export default function SaveLetter({
       const key =
         failure.code === "bad_email"
           ? "badEmail"
-          : failure.code === "rate_limited"
-            ? "rateLimited"
+          : failure.code === "email_rate_limited"
+            ? "emailRateLimited"
+            : failure.code === "rate_limited"
+              ? "rateLimited"
             : failure.code === "send_failed"
               ? "sendFailed"
               : "generic";

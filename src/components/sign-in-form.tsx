@@ -19,7 +19,15 @@ export default function SignInForm({
     | {name: "idle"}
     | {name: "sending"}
     | {name: "sent"}
-    | {name: "error"; key: "badEmail" | "rateLimited" | "sendFailed" | "generic"}
+    | {
+        name: "error";
+        key:
+          | "badEmail"
+          | "emailRateLimited"
+          | "rateLimited"
+          | "sendFailed"
+          | "generic";
+      }
   >({name: "idle"});
 
   async function send(event: React.FormEvent) {
@@ -44,8 +52,10 @@ export default function SignInForm({
         key:
           failure.code === "bad_email"
             ? "badEmail"
-            : failure.code === "rate_limited"
-              ? "rateLimited"
+            : failure.code === "email_rate_limited"
+              ? "emailRateLimited"
+              : failure.code === "rate_limited"
+                ? "rateLimited"
               : failure.code === "send_failed"
                 ? "sendFailed"
                 : "generic",
