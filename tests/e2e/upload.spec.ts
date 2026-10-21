@@ -98,6 +98,35 @@ test.describe("upload page", () => {
     await expect(page.locator('main [role="alert"]')).toContainText("10 MB");
   });
 
+  test("offers a way back to the start page", async ({page}) => {
+    await page.goto("/en/letters/new");
+
+    await page.getByRole("link", {name: "Back to start"}).click();
+
+    await expect(page).toHaveURL(/\/en$/);
+    await expect(
+      page.getByRole("heading", {name: "Make hard things easy to read"}),
+    ).toBeVisible();
+  });
+
+  test("the way back keeps the reader's language", async ({page}) => {
+    await page.goto("/de/letters/new");
+
+    await page.getByRole("link", {name: "Zurück zum Start"}).click();
+
+    await expect(page).toHaveURL(/\/de$/);
+  });
+
+  test("get started and back makes a round trip", async ({page}) => {
+    // The actual journey the button exists for.
+    await page.goto("/en");
+    await page.getByRole("link", {name: "Get started"}).click();
+    await expect(page).toHaveURL(/\/en\/letters\/new$/);
+
+    await page.getByRole("link", {name: "Back to start"}).click();
+    await expect(page).toHaveURL(/\/en$/);
+  });
+
   test("is reachable from the home page call to action", async ({page}) => {
     await page.goto("/en");
 

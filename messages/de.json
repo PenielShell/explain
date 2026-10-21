@@ -87,7 +87,8 @@
     "retrying": "Das Ergebnis war unvollständig. Wir versuchen es noch einmal…",
     "privacy": "Ihr Brief wird zum Lesen an Claude gesendet. Es wird noch nichts gespeichert.",
     "classifying": "Wir ermitteln, um welche Art von Brief es sich handelt…",
-    "retrieving": "Offizielle Informationen werden gesucht…"
+    "retrieving": "Offizielle Informationen werden gesucht…",
+    "back": "Zurück zum Start"
   },
   "UploadError": {
     "tooLarge": "Diese Datei ist {megabytes} MB oder größer. Bitte bleiben Sie unter dem Limit.",

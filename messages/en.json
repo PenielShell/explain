@@ -87,7 +87,8 @@
     "retrying": "That did not come back cleanly. Trying once more…",
     "privacy": "Your letter is sent to Claude to be read. Nothing is stored yet.",
     "classifying": "Working out what kind of letter this is…",
-    "retrieving": "Looking up official guidance…"
+    "retrieving": "Looking up official guidance…",
+    "back": "Back to start"
   },
   "UploadError": {
     "tooLarge": "That file is {megabytes} MB or larger. Please keep it under the limit.",
