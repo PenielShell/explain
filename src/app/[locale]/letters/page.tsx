@@ -10,6 +10,7 @@ import {createServerSupabase, getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
+
 export async function generateMetadata({
   params,
 }: {
@@ -20,7 +21,13 @@ export async function generateMetadata({
     locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
     namespace: "Archive",
   });
-  return {title: t("title")};
+  return {
+    title: t("title"),
+    // Behind a login, so it must never be indexed. robots.txt disallows it
+    // too; this is the belt to that braces, since a disallowed URL can still
+    // be indexed from an external link.
+    robots: {index: false, follow: false},
+  };
 }
 
 export default async function ArchivePage({

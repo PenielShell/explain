@@ -1,9 +1,15 @@
-import type {Metadata} from "next";
+import type {Metadata, Viewport} from "next";
 import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
 import {routing} from "@/i18n/routing";
+import {
+  SITE_NAME,
+  SITE_ORIGIN,
+  canonicalUrl,
+  languageAlternates,
+} from "@/lib/site";
 import "../globals.css";
 
 // A letter press, not a UI. Garamond for the body because it is what printed
@@ -29,6 +35,18 @@ const handwriting = Caveat({
   display: "swap",
 });
 
+/**
+ * Mobile browser chrome is painted with the desk colour, so the app does not
+ * end in a strip of unrelated white above the status bar.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    {media: "(prefers-color-scheme: light)", color: "#35291f"},
+    {media: "(prefers-color-scheme: dark)", color: "#1a1410"},
+  ],
+  colorScheme: "light dark",
+};
+
 // Pre-renders every locale at build time
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
@@ -40,14 +58,49 @@ export async function generateMetadata({
   params: Promise<{locale: string}>;
 }): Promise<Metadata> {
   const {locale} = await params;
-  const t = await getTranslations({
-    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
-    namespace: "Metadata",
-  });
+  const resolved = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+
+  const t = await getTranslations({locale: resolved, namespace: "Metadata"});
+  const home = await getTranslations({locale: resolved, namespace: "HomePage"});
+
+  const title = t("title");
+  const description = t("description");
 
   return {
-    title: t("title"),
-    description: t("description"),
+    // Makes every relative URL below absolute, which Open Graph requires.
+    metadataBase: new URL(SITE_ORIGIN),
+    // Inner pages set only their own name; the suffix is applied here once.
+    title: {default: `${title}: ${home("title")}`, template: `%s · ${title}`},
+    description,
+    applicationName: SITE_NAME,
+    alternates: {
+      canonical: canonicalUrl(resolved),
+      languages: languageAlternates(),
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: `${title}: ${home("title")}`,
+      description,
+      url: canonicalUrl(resolved),
+      locale: resolved === "de" ? "de_DE" : "en_US",
+      alternateLocale: routing.locales
+        .filter((other) => other !== resolved)
+        .map((other) => (other === "de" ? "de_DE" : "en_US")),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title}: ${home("title")}`,
+      description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {index: true, follow: true, "max-image-preview": "large"},
+    },
+    formatDetection: {telephone: false, address: false, email: false},
   };
 }
 
@@ -70,6 +123,37 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+
+        {/* Describes the app to search engines in their own vocabulary. Kept
+            here rather than on the page so every route inherits it. */}
+        <script
+          type="application/ld+json"
+          // The payload is built from our own translations, not user input.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_ORIGIN}/#website`,
+                  url: SITE_ORIGIN,
+                  name: SITE_NAME,
+                  inLanguage: locale,
+                },
+                {
+                  "@type": "WebApplication",
+                  "@id": `${SITE_ORIGIN}/#app`,
+                  name: SITE_NAME,
+                  url: canonicalUrl(locale),
+                  applicationCategory: "UtilitiesApplication",
+                  operatingSystem: "Any",
+                  inLanguage: routing.locales,
+                  offers: {"@type": "Offer", price: "0", priceCurrency: "EUR"},
+                },
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   );

@@ -2,7 +2,18 @@ import {useTranslations} from "next-intl";
 import LocaleSwitcher from "@/components/locale-switcher";
 import {Link} from "@/i18n/navigation";
 
-const FEATURE_KEYS = ["clarity", "structure", "languages"] as const;
+const FEATURE_KEYS = [
+  "photo",
+  "clarity",
+  "structure",
+  "deadlines",
+  "sources",
+  "drafts",
+  "archive",
+  "questions",
+  "languages",
+  "privacy",
+] as const;
 
 // A fixed date rather than `new Date()`: the page is statically rendered, so
 // the formatted output has to be deterministic at build time.
@@ -86,12 +97,15 @@ export default function HomePage() {
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-paper/70">
             {tFeatures("heading")}
           </h2>
-          <ul className="mt-5 grid gap-5 sm:grid-cols-3">
+          {/* Index cards in a tray. The slight, alternating tilt is capped so
+              ten cards never read as a mess, and is dropped entirely on narrow
+              screens where rotation would push a card off the edge. */}
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_KEYS.map((key, index) => (
               <li
                 key={key}
-                className="sheet rounded-sm px-5 py-6"
-                style={{rotate: `${(index - 1) * 0.4}deg`}}
+                className="sheet rounded-sm px-5 py-6 sm:rotate-(--tilt)"
+                style={{"--tilt": `${((index % 3) - 1) * 0.35}deg`} as React.CSSProperties}
               >
                 <h3 className="letterhead text-[0.7rem]">
                   {tFeatures(`${key}.title`)}

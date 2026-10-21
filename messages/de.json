@@ -11,17 +11,17 @@
   "HomePage": {
     "eyebrow": "Jetzt im Early Access",
     "title": "Mach Komplexes leicht lesbar",
-    "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um – in der Sprache deiner Leser.",
+    "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um. In der Sprache deiner Leser.",
     "primaryCta": "Jetzt starten",
     "secondaryCta": "So funktioniert's",
     "stat": "{count, plural, =0 {Noch keine Erklärungen} one {# Erklärung erstellt} other {# Erklärungen erstellt}}",
     "lastUpdated": "Zuletzt aktualisiert am {date, date, long}"
   },
   "Features": {
-    "heading": "Auf Klarheit ausgelegt",
+    "heading": "Was die App kann",
     "clarity": {
       "title": "Klare Sprache",
-      "description": "Fachjargon wird durch Wörter ersetzt, die deine Leser schon kennen – ohne an Präzision zu verlieren."
+      "description": "Fachjargon wird durch Wörter ersetzt, die deine Leser schon kennen, ohne an Präzision zu verlieren."
     },
     "structure": {
       "title": "Echte Struktur",
@@ -29,7 +29,35 @@
     },
     "languages": {
       "title": "Jede Sprache",
-      "description": "Oberfläche und Inhalte reisen mit: Übersetzungen sind ab dem ersten Commit eingerichtet."
+      "description": "Oberfläche und Inhalte reisen mit. Übersetzungen sind ab dem ersten Commit eingerichtet."
+    },
+    "photo": {
+      "title": "Foto oder PDF",
+      "description": "Fotografieren Sie den Brief mit dem Handy oder laden Sie ein PDF hoch. Wir lesen ihn und sagen Ihnen, was er bedeutet."
+    },
+    "deadlines": {
+      "title": "Fristerinnerungen",
+      "description": "Wir finden das Datum, stellen es rot nach oben und erinnern Sie 7 Tage und 2 Tage vorher per Mail."
+    },
+    "sources": {
+      "title": "Offizielle Quellen",
+      "description": "Jeder Schritt nennt die offizielle Seite, aus der er stammt. Gibt es keine, sagen wir das, statt zu raten."
+    },
+    "drafts": {
+      "title": "Antwortentwürfe",
+      "description": "Ein neutraler Antwortbrief für Sie, daneben eine Übersetzung, damit Sie vor dem Absenden prüfen können."
+    },
+    "archive": {
+      "title": "Ihr Archiv",
+      "description": "Jeder gespeicherte Brief wird nach Absender sortiert und ist durchsuchbar, bis hin zu den Wörtern im Brief."
+    },
+    "questions": {
+      "title": "Nachfragen",
+      "description": "Fragen Sie alles zu einem gespeicherten Brief. Antworten kommen nur aus diesem Brief und offiziellen Informationen."
+    },
+    "privacy": {
+      "title": "Jederzeit löschbar",
+      "description": "Löschen Sie einen Brief oder Ihr ganzes Konto, wann Sie wollen. Es wird nichts zurückbehalten und keine Kopie gespeichert."
     }
   },
   "LocaleSwitcher": {

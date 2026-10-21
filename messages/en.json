@@ -11,14 +11,14 @@
   "HomePage": {
     "eyebrow": "Now in early access",
     "title": "Make hard things easy to read",
-    "subtitle": "Explain rewrites dense material into clear, structured explanations — in your reader's language.",
+    "subtitle": "Explain rewrites dense material into clear, structured explanations. In your reader's language.",
     "primaryCta": "Get started",
     "secondaryCta": "See how it works",
     "stat": "{count, plural, =0 {No explanations yet} one {# explanation generated} other {# explanations generated}}",
     "lastUpdated": "Last updated {date, date, long}"
   },
   "Features": {
-    "heading": "Built for clarity",
+    "heading": "What it does",
     "clarity": {
       "title": "Plain language",
       "description": "Jargon is replaced with words your reader already knows, without losing precision."
@@ -29,7 +29,35 @@
     },
     "languages": {
       "title": "Every locale",
-      "description": "The interface and your content both travel — translations are wired in from the first commit."
+      "description": "The interface and your content both travel. Translations are wired in from the first commit."
+    },
+    "photo": {
+      "title": "Photo or PDF",
+      "description": "Photograph the letter on your phone or upload a PDF. We read it and tell you what it means."
+    },
+    "deadlines": {
+      "title": "Deadline reminders",
+      "description": "We find the date, put it at the top in red, and email you 7 days and 2 days before it falls due."
+    },
+    "sources": {
+      "title": "Official sources",
+      "description": "Each step cites the official page it came from. When nothing official covers it, we say so instead of guessing."
+    },
+    "drafts": {
+      "title": "Reply drafts",
+      "description": "A neutral reply written for you, shown beside a translation so you can check it before sending."
+    },
+    "archive": {
+      "title": "Your archive",
+      "description": "Every letter you save is grouped by sender and searchable, down to the words printed on it."
+    },
+    "questions": {
+      "title": "Follow up questions",
+      "description": "Ask anything about a letter you have saved. Answers come from that letter and official guidance only."
+    },
+    "privacy": {
+      "title": "Yours to delete",
+      "description": "Delete a letter or your whole account at any time. Nothing is kept back and there is no copy."
     }
   },
   "LocaleSwitcher": {

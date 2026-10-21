@@ -5,6 +5,12 @@ import {getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
+// Behind a login, so it must never be indexed. robots.txt disallows it too;
+// this is the belt to that braces, since a disallowed URL can still be indexed
+// from an external link.
+export const metadata = {robots: {index: false, follow: false}};
+
+
 export default async function SignInPage({
   params,
   searchParams,

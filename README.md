@@ -522,6 +522,44 @@ This is not hypothetical: one of these pages is already titled
 produces answers that look sourced and are wrong, which is worse than no
 sources at all.
 
+## SEO
+
+Everything hangs off one canonical origin (`APP_ORIGIN`, falling back to
+Vercel's production URL). Without a fixed value every preview deployment would
+advertise itself as canonical and compete with production.
+
+- **`hreflang` alternates on every page and every sitemap entry**, including
+  `x-default`. This is the part of multilingual SEO most sites get wrong:
+  without it `/en` and `/de` are read as duplicate pages competing with each
+  other, rather than two versions of one page.
+- **Canonical URLs** per locale, and `og:locale` plus `og:locale:alternate`.
+- **`app/sitemap.ts`** lists only pages a signed-out reader can reach, each
+  declaring its siblings.
+- **`app/robots.ts`** disallows `/api/`, `/auth/` and every private path in
+  every locale. A crawler following a magic link would burn it.
+- **Private pages also carry `noindex, nofollow`** in their metadata. A
+  `Disallow` rule stops crawling, not indexing: a URL linked from elsewhere can
+  still appear in results without it.
+- **JSON-LD** (`WebSite` + `WebApplication`) built from our own translations.
+- **A generated Open Graph image** (`opengraph-image.tsx`), drawn as a letter
+  on a desk and translated per locale, so a shared link looks like the product
+  and cannot drift from the copy.
+- **`theme-color`** paints mobile browser chrome the colour of the desk.
+
+## Responsive
+
+`tests/e2e/responsive.spec.ts` measures `scrollWidth` against `clientWidth` on
+five pages at **320, 360, 390, 414, 768, 1024, 1280 and 1536** and names the
+offending element when it fails.
+
+Horizontal overflow is the defect that makes a page feel broken on a phone and
+is invisible on a desktop, and this theme invites it: the sheets are rotated,
+and German compounds are long. The feature cards only take their tilt from the
+`sm` breakpoint up, because a rotated card at 320px pushes its own corner past
+the viewport.
+
+Tap targets on the phone are asserted at 44px or taller.
+
 ## The look
 
 The app is a desk with paper on it. Two surfaces only — the desk (dark, matte)
