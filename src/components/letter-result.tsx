@@ -71,7 +71,7 @@ export default function LetterResult({
   }
 
   return (
-    <article className="sheet sheet-ruled rounded-sm px-6 py-8 sm:px-10 sm:py-12">
+    <article className="sheet sheet-ruled settle rounded-sm px-6 py-8 sm:px-10 sm:py-12">
       {/* Letterhead: who wrote, what it is, what it refers to. */}
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -87,7 +87,9 @@ export default function LetterResult({
           ) : null}
         </div>
 
-        <span className={`stamp shrink-0 text-[0.65rem] ${URGENCY_STAMP[analysis.urgency]}`}>
+        <span
+          className={`stamp stamp-press shrink-0 text-[0.65rem] ${URGENCY_STAMP[analysis.urgency]}`}
+        >
           {t("urgency", {level: analysis.urgency})}
         </span>
       </header>

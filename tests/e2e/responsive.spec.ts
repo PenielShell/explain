@@ -73,6 +73,13 @@ test("tap targets on the phone are big enough to hit", async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto("/en/letters/new");
 
+  // Measure the resting state: the entrance animation scales the sheet very
+  // slightly, and a target sitting exactly on the minimum would read as
+  // failing for one frame.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== "running"),
+  );
+
   for (const name of ["Take a photo", "Choose a file"]) {
     const box = await page.getByRole("button", {name}).boundingBox();
     // 44px is the long-standing minimum for a reliable touch target.

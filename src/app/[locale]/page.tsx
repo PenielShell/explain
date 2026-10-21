@@ -58,8 +58,8 @@ export default function HomePage() {
 
       <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-6 pb-16">
         {/* The headline letter, lying very slightly askew as paper does. */}
-        <article className="sheet rotate-[-0.35deg] rounded-sm px-7 py-10 sm:px-14 sm:py-16">
-          <p className="stamp text-[0.65rem]">{t("eyebrow")}</p>
+        <article className="sheet settle rotate-[-0.35deg] rounded-sm px-7 py-10 sm:px-14 sm:py-16">
+          <p className="stamp stamp-press text-[0.65rem]">{t("eyebrow")}</p>
 
           <h1 className="mt-6 max-w-2xl text-4xl/[1.1] font-medium tracking-tight text-balance sm:text-6xl/[1.05]">
             {t("title")}
@@ -72,13 +72,13 @@ export default function HomePage() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href="/letters/new"
-              className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp hover:border-stamp"
+              className="press border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp hover:border-stamp"
             >
               {t("primaryCta")}
             </Link>
             <a
               href="#features"
-              className="border-b border-ink-faint pb-0.5 font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:border-stamp hover:text-stamp"
+              className="underline-draw pb-0.5 font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:text-stamp"
             >
               {t("secondaryCta")}
             </a>
@@ -104,8 +104,13 @@ export default function HomePage() {
             {FEATURE_KEYS.map((key, index) => (
               <li
                 key={key}
-                className="sheet rounded-sm px-5 py-6 sm:rotate-(--tilt)"
-                style={{"--tilt": `${((index % 3) - 1) * 0.35}deg`} as React.CSSProperties}
+                className="sheet reveal lift rounded-sm px-5 py-6 sm:rotate-(--tilt)"
+                style={
+                  {
+                    "--tilt": `${((index % 3) - 1) * 0.35}deg`,
+                    "--i": index % 3,
+                  } as React.CSSProperties
+                }
               >
                 <h3 className="letterhead text-[0.7rem]">
                   {tFeatures(`${key}.title`)}

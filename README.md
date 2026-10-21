@@ -588,6 +588,40 @@ written in the margin, and a handwritten signature at the foot.
 The reader arrived holding a piece of paper they could not read. Handing the
 answer back on a piece of paper keeps the two things visibly related.
 
+### Motion
+
+All of it is CSS. No animation library, nothing to hydrate, every effect on the
+compositor.
+
+Paper has weight, so it settles rather than bounces: the easing decelerates
+with no overshoot, and nothing springs. Sheets fade and settle into place with
+a stagger, the stamp lands last and hardest, buttons press down like a stamp
+onto paper, underlines draw left to right, and the streamed summary carries an
+ink caret so a pause between chunks reads as someone still writing rather than
+as a stall.
+
+Two modern techniques do the work:
+
+- **Scroll-driven animations** (`animation-timeline: view()`) reveal cards as
+  you reach them, with no observer and no JavaScript. Behind `@supports`, and
+  `animation-fill-mode: both` means anything already past the range is simply
+  visible.
+- **`@starting-style` with `transition-behavior: allow-discrete`** gives the
+  dialog a real open *and close* transition, on an element that toggles
+  `display`. That used to be impossible without JavaScript holding it in the
+  DOM.
+
+React View Transitions were considered and rejected: Next 16.4 exposes no
+`viewTransition` flag and React 19.3 stable has no `unstable_ViewTransition`,
+so it would mean moving the whole app onto React's experimental channel.
+
+**Motion never costs legibility**, and `tests/e2e/motion.spec.ts` enforces it.
+A scroll-driven reveal fails in one specific, nasty way: an element animating
+from `opacity: 0` is stranded invisible if its timeline never advances. The
+tests assert that everything ends up painted whether it is above the fold,
+below it, or the reader asked for less motion, and that the rules are actually
+wired rather than merely declared, so a typo in a class name is caught.
+
 ### The pen
 
 The cursor is a dip pen, nib at the lower left, with the hotspot where the ink

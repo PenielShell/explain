@@ -101,7 +101,7 @@ export default async function ArchivePage({
       ) : (
         <div className="mt-10 flex flex-col gap-8">
           {groups.map((group) => (
-            <section key={group.sender} className="sheet rounded-sm px-6 py-5">
+            <section key={group.sender} className="sheet reveal rounded-sm px-6 py-5">
               <div className="flex items-baseline justify-between gap-3 border-b border-ink-faint/30 pb-2">
                 <h2 className="letterhead truncate text-[0.75rem]">
                   {group.sender}

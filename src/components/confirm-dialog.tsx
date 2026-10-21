@@ -140,7 +140,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="border-2 border-ink/60 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
+            className="press border-2 border-ink/60 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {t("cancel")}
           </button>
@@ -148,7 +148,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onConfirm}
             disabled={busy || !armed}
-            className="border-2 border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:opacity-90 disabled:border-ink-faint/40 disabled:bg-transparent disabled:text-ink-faint"
+            className="press border-2 border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:opacity-90 disabled:border-ink-faint/40 disabled:bg-transparent disabled:text-ink-faint"
           >
             {busy ? t("working") : confirmLabel}
           </button>

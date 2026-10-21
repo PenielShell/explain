@@ -193,7 +193,7 @@ export default function LetterUpload() {
   }
 
   return (
-    <div className="sheet rounded-sm px-6 py-9 sm:px-10 sm:py-12">
+    <div className="sheet settle rounded-sm px-6 py-9 sm:px-10 sm:py-12">
       <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
         {t("title")}
       </h1>
@@ -234,14 +234,14 @@ export default function LetterUpload() {
             <button
               type="button"
               onClick={() => cameraInput.current?.click()}
-              className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
+              className="press border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
             >
               {t("takePhoto")}
             </button>
             <button
               type="button"
               onClick={() => fileInput.current?.click()}
-              className="border-2 border-ink/70 px-6 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-stamp hover:text-stamp"
+              className="press border-2 border-ink/70 px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-stamp hover:text-stamp"
             >
               {t("chooseFile")}
             </button>
@@ -338,7 +338,11 @@ function WorkingPanel({phase, summary}: {phase: Phase; summary: string}) {
       {/* The streamed summary, so there is something to read long before the
           structured result is finished. */}
       {summary ? (
-        <p className="mt-4 text-lg/relaxed whitespace-pre-line">{summary}</p>
+        /* `writing` draws a caret after the text, so the pause between
+           chunks reads as someone still writing rather than as a stall. */
+        <p className="writing mt-4 text-lg/relaxed whitespace-pre-line">
+          {summary}
+        </p>
       ) : (
         /* Empty ruled lines, waiting to be written on. */
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
