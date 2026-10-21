@@ -23,13 +23,17 @@ export default async function SignInPage({
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">
-        {t("signInTitle")}
-      </h1>
-      <p className="mt-3 text-sm/relaxed opacity-70">{t("signInPrompt")}</p>
+      <div className="sheet rounded-sm px-7 py-9">
+        <h1 className="text-3xl font-medium tracking-tight">
+          {t("signInTitle")}
+        </h1>
+        <p className="mt-3 text-base/relaxed text-ink-soft">
+          {t("signInPrompt")}
+        </p>
 
-      <div className="mt-8">
-        <SignInForm next={next ?? "/letters"} linkError={error === "link"} />
+        <div className="mt-8">
+          <SignInForm next={next ?? "/letters"} linkError={error === "link"} />
+        </div>
       </div>
     </main>
   );

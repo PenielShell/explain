@@ -1,19 +1,32 @@
 import type {Metadata} from "next";
-import {Geist, Geist_Mono} from "next/font/google";
+import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
 import {routing} from "@/i18n/routing";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// A letter press, not a UI. Garamond for the body because it is what printed
+// correspondence actually looked like; Courier Prime for anything that would
+// have been typed or stamped - reference numbers, letterheads, urgency stamps;
+// Caveat for the few marks a person would have made by hand.
+const bodySerif = EB_Garamond({
+  variable: "--font-serif-body",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const typewriter = Courier_Prime({
+  variable: "--font-typewriter",
+  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const handwriting = Caveat({
+  variable: "--font-handwriting",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 // Pre-renders every locale at build time
@@ -53,7 +66,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bodySerif.variable} ${typewriter.variable} ${handwriting.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

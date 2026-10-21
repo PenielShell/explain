@@ -18,72 +18,85 @@ export default function HomePage() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:text-paper"
       >
         {tNav("skipToContent")}
       </a>
 
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-6">
-        <span className="text-base font-semibold tracking-tight">Explain</span>
-        <nav className="flex items-center gap-5 text-sm">
-          <a className="hidden opacity-70 transition-opacity hover:opacity-100 sm:block" href="#features">
+      {/* The masthead sits on the desk, not on the paper. */}
+      <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 py-6">
+        <span className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
+          Explain
+        </span>
+        <nav className="flex items-center gap-5">
+          <a
+            className="hidden font-mono text-xs uppercase tracking-wider text-paper/60 transition-colors hover:text-paper sm:block"
+            href="#features"
+          >
             {tNav("features")}
           </a>
-          <a className="hidden opacity-70 transition-opacity hover:opacity-100 sm:block" href="#features">
+          <a
+            className="hidden font-mono text-xs uppercase tracking-wider text-paper/60 transition-colors hover:text-paper sm:block"
+            href="#features"
+          >
             {tNav("docs")}
           </a>
           <LocaleSwitcher />
         </nav>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6">
-        <section className="py-16 sm:py-24">
-          <p className="mb-5 inline-flex rounded-full border border-black/10 px-3 py-1 text-xs font-medium tracking-wide uppercase opacity-70 dark:border-white/15">
-            {t("eyebrow")}
-          </p>
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+      <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-6 pb-16">
+        {/* The headline letter, lying very slightly askew as paper does. */}
+        <article className="sheet rotate-[-0.35deg] rounded-sm px-7 py-10 sm:px-14 sm:py-16">
+          <p className="stamp text-[0.65rem]">{t("eyebrow")}</p>
+
+          <h1 className="mt-6 max-w-2xl text-4xl/[1.1] font-medium tracking-tight text-balance sm:text-6xl/[1.05]">
             {t("title")}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg/relaxed opacity-70 sm:text-xl/relaxed">
+
+          <p className="mt-6 max-w-xl text-lg/relaxed text-ink-soft sm:text-xl/relaxed">
             {t("subtitle")}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href="/letters/new"
-              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp hover:border-stamp"
             >
               {t("primaryCta")}
             </Link>
             <a
               href="#features"
-              className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium transition-colors hover:border-black/25 dark:border-white/15 dark:hover:border-white/30"
+              className="border-b border-ink-faint pb-0.5 font-mono text-xs uppercase tracking-widest text-ink-soft transition-colors hover:border-stamp hover:text-stamp"
             >
               {t("secondaryCta")}
             </a>
           </div>
 
-          {/* Both lines read as full sentences, so they need no term/definition
-              pairing - a <dl> here meant an sr-only <dt> that duplicated its
-              <dd>, and screen readers announced each stat twice. */}
-          <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-2 text-sm opacity-60">
+          <hr className="ink-rule mt-12" />
+
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-1 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
             <li>{t("stat", {count: 1284})}</li>
             <li>{t("lastUpdated", {date: LAST_UPDATED})}</li>
           </ul>
-        </section>
+        </article>
 
-        <section id="features" className="border-t border-black/5 py-16 dark:border-white/10">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        {/* Features as three filing cards. */}
+        <section id="features" className="mt-10">
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-paper/70">
             {tFeatures("heading")}
           </h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
-            {FEATURE_KEYS.map((key) => (
+          <ul className="mt-5 grid gap-5 sm:grid-cols-3">
+            {FEATURE_KEYS.map((key, index) => (
               <li
                 key={key}
-                className="rounded-2xl border border-black/5 p-6 dark:border-white/10"
+                className="sheet rounded-sm px-5 py-6"
+                style={{rotate: `${(index - 1) * 0.4}deg`}}
               >
-                <h3 className="text-base font-semibold">{tFeatures(`${key}.title`)}</h3>
-                <p className="mt-2 text-sm/relaxed opacity-70">
+                <h3 className="letterhead text-[0.7rem]">
+                  {tFeatures(`${key}.title`)}
+                </h3>
+                <p className="mt-2.5 text-base/relaxed text-ink-soft">
                   {tFeatures(`${key}.description`)}
                 </p>
               </li>
@@ -92,8 +105,10 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="mx-auto w-full max-w-5xl px-6 py-10 text-sm opacity-60">
-        {tFooter("builtWith")}
+      <footer className="mx-auto w-full max-w-4xl px-6 pb-10">
+        <p className="font-mono text-[0.65rem] uppercase tracking-wider text-paper/50">
+          {tFooter("builtWith")}
+        </p>
       </footer>
     </>
   );

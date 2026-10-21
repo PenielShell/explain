@@ -193,13 +193,13 @@ export default function LetterUpload() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-xl text-lg/relaxed opacity-70">{t("subtitle")}</p>
-      </div>
+    <div className="sheet rounded-sm px-6 py-9 sm:px-10 sm:py-12">
+      <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+        {t("title")}
+      </h1>
+      <p className="mt-3 max-w-xl text-lg/relaxed text-ink-soft">
+        {t("subtitle")}
+      </p>
 
       {/* Two inputs: `capture` opens the camera on a phone, the other is a
           normal file picker so a PDF or an existing photo also works. */}
@@ -222,30 +222,38 @@ export default function LetterUpload() {
       {state.name === "working" ? (
         <WorkingPanel phase={state.phase} summary={state.summary} />
       ) : (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col gap-4">
+          {/* An envelope: the flap is drawn with a border, so the affordance
+              reads as "put the letter in here". */}
+          <div className="relative overflow-hidden border-2 border-dashed border-ink-faint/45 px-6 pt-14 pb-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-12 border-b-2 border-dashed border-ink-faint/35 [clip-path:polygon(0_0,100%_0,50%_100%)] bg-paper-shade/50"
+            />
+            <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => cameraInput.current?.click()}
-              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
             >
               {t("takePhoto")}
             </button>
             <button
               type="button"
               onClick={() => fileInput.current?.click()}
-              className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium transition-colors hover:border-black/25 dark:border-white/15 dark:hover:border-white/30"
+              className="border-2 border-ink/70 px-6 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-stamp hover:text-stamp"
             >
               {t("chooseFile")}
             </button>
           </div>
 
-          <p className="text-xs opacity-50">
-            {t("accepted", {megabytes: MAX_MEGABYTES})}
-          </p>
+            <p className="mt-5 text-center font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
+              {t("accepted", {megabytes: MAX_MEGABYTES})}
+            </p>
+          </div>
 
           {state.name === "ready" ? (
-            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-black/10 p-4 dark:border-white/15">
+            <div className="flex flex-wrap items-center gap-3 border-y border-ink-faint/30 py-4">
               <p className="min-w-0 flex-1 truncate text-sm">
                 {t("selectedFile", {
                   name: state.file.name,
@@ -255,14 +263,14 @@ export default function LetterUpload() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-sm underline underline-offset-4 opacity-60 hover:opacity-100"
+                className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
               >
                 {t("remove")}
               </button>
               <button
                 type="button"
                 onClick={() => analyze(state.file)}
-                className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                className="border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
               >
                 {t("analyze")}
               </button>
@@ -272,13 +280,13 @@ export default function LetterUpload() {
           {state.name === "retake" ? (
             <div
               role="status"
-              className="rounded-xl border-2 border-amber-500/50 p-5"
+              className="border-2 border-dashed border-stamp/45 p-5"
             >
               <p className="font-medium">{tRetake("title")}</p>
               {state.reason ? (
                 <p className="mt-1.5 text-sm opacity-80">{state.reason}</p>
               ) : null}
-              <p className="mt-4 text-xs font-medium tracking-wide uppercase opacity-50">
+              <p className="mt-4 letterhead text-[0.7rem]">
                 {tRetake("tipsHeading")}
               </p>
               <ul className="mt-2 flex flex-col gap-1 text-sm opacity-80">
@@ -289,7 +297,7 @@ export default function LetterUpload() {
               <button
                 type="button"
                 onClick={() => cameraInput.current?.click()}
-                className="mt-5 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                className="mt-5 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
               >
                 {tRetake("tryAgain")}
               </button>
@@ -297,7 +305,7 @@ export default function LetterUpload() {
           ) : null}
 
           {state.name === "error" ? (
-            <div role="alert" className="rounded-xl border-2 border-red-500/50 p-5">
+            <div role="alert" className="border-2 border-stamp/50 p-5">
               <p className="text-sm">
                 {tError(state.messageKey, {megabytes: MAX_MEGABYTES})}
               </p>
@@ -306,7 +314,7 @@ export default function LetterUpload() {
         </div>
       )}
 
-      <p className="text-xs opacity-50">{t("privacy")}</p>
+      <p className="mt-8 font-mono text-[0.65rem] text-ink-faint">{t("privacy")}</p>
     </div>
   );
 }
@@ -315,11 +323,14 @@ function WorkingPanel({phase, summary}: {phase: Phase; summary: string}) {
   const t = useTranslations("Upload");
 
   return (
-    <div className="rounded-2xl border border-black/10 p-6 dark:border-white/15">
-      <p className="flex items-center gap-2 text-sm opacity-70" aria-live="polite">
+    <div className="mt-8 border-y border-ink-faint/30 py-6">
+      <p
+        className="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-wider text-ink-faint"
+        aria-live="polite"
+      >
         <span
           aria-hidden="true"
-          className="size-2 animate-pulse rounded-full bg-current"
+          className="size-1.5 animate-pulse rounded-full bg-stamp"
         />
         {t(phase)}
       </p>
@@ -329,10 +340,11 @@ function WorkingPanel({phase, summary}: {phase: Phase; summary: string}) {
       {summary ? (
         <p className="mt-4 text-lg/relaxed whitespace-pre-line">{summary}</p>
       ) : (
-        <div className="mt-4 flex flex-col gap-2" aria-hidden="true">
-          <div className="h-4 w-full animate-pulse rounded bg-current opacity-10" />
-          <div className="h-4 w-5/6 animate-pulse rounded bg-current opacity-10" />
-          <div className="h-4 w-4/6 animate-pulse rounded bg-current opacity-10" />
+        /* Empty ruled lines, waiting to be written on. */
+        <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
+          <div className="h-px w-full bg-rule" />
+          <div className="h-px w-full bg-rule" />
+          <div className="h-px w-4/6 bg-rule" />
         </div>
       )}
     </div>

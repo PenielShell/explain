@@ -96,10 +96,10 @@ function ConfirmDialogPanel({
         // the panel stops at the panel.
         if (event.target === dialogRef.current && !busy) onCancel();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-black/10 bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/50 dark:border-white/15"
+      className="sheet m-auto w-[calc(100%-2rem)] max-w-md rotate-[-0.5deg] rounded-sm p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-[1px]"
     >
       <div className="p-6">
-        <h2 id={titleId} className="text-lg font-semibold tracking-tight">
+        <h2 id={titleId} className="text-2xl font-medium tracking-tight">
           {title}
         </h2>
         <p id={bodyId} className="mt-3 text-sm/relaxed opacity-75">
@@ -108,7 +108,7 @@ function ConfirmDialogPanel({
 
         {requireWord ? (
           <label className="mt-5 flex flex-col gap-1.5">
-            <span className="text-xs font-medium opacity-60">
+            <span className="letterhead text-[0.7rem]">
               {t("typeToConfirm", {word: requireWord})}
             </span>
             <input
@@ -118,7 +118,7 @@ function ConfirmDialogPanel({
               autoComplete="off"
               autoCapitalize="characters"
               spellCheck={false}
-              className="rounded-xl border border-black/15 bg-transparent px-4 py-2.5 text-sm tracking-wide focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:border-white/20"
+              className="border-0 border-b-2 border-ink-faint/50 bg-transparent px-1 py-2 font-mono text-lg uppercase tracking-[0.3em] focus-visible:border-stamp focus-visible:outline-none"
             />
           </label>
         ) : null}
@@ -126,7 +126,7 @@ function ConfirmDialogPanel({
         {error ? (
           <p
             role="alert"
-            className="mt-4 rounded-xl border border-red-500/40 px-4 py-3 text-sm text-red-700 dark:text-red-400"
+            className="mt-4 border-2 border-dashed border-stamp/50 px-4 py-3 text-base text-stamp"
           >
             {error}
           </p>
@@ -140,7 +140,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium transition-colors hover:border-black/30 disabled:opacity-50 dark:border-white/20 dark:hover:border-white/35"
+            className="border-2 border-ink/60 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {t("cancel")}
           </button>
@@ -148,7 +148,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onConfirm}
             disabled={busy || !armed}
-            className="rounded-full bg-red-700 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="border-2 border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:opacity-90 disabled:border-ink-faint/40 disabled:bg-transparent disabled:text-ink-faint"
           >
             {busy ? t("working") : confirmLabel}
           </button>

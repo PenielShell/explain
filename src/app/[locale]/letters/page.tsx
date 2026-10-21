@@ -44,10 +44,12 @@ export default async function ArchivePage({
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
+          {t("title")}
+        </h1>
         <Link
           href="/letters/new"
-          className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          className="border-2 border-paper/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper/80 transition-colors hover:border-paper hover:text-paper"
         >
           {t("explainOne")}
         </Link>
@@ -66,19 +68,19 @@ export default async function ArchivePage({
             name="q"
             defaultValue={q ?? ""}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:border-white/15"
+            className="w-full border-0 border-b-2 border-paper/30 bg-transparent px-1 py-2 text-base text-paper placeholder:text-paper/40 focus-visible:border-paper focus-visible:outline-none"
           />
         </label>
         <button
           type="submit"
-          className="rounded-xl border border-black/10 px-5 py-2.5 text-sm font-medium transition-colors hover:border-black/25 dark:border-white/15"
+          className="border-2 border-paper/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper/80 transition-colors hover:border-paper hover:text-paper"
         >
           {t("search")}
         </button>
         {q ? (
           <Link
             href="/letters"
-            className="self-center text-sm underline underline-offset-4 opacity-60 hover:opacity-100"
+            className="self-center font-mono text-xs uppercase tracking-wider text-paper/60 underline decoration-dotted underline-offset-4 hover:text-paper"
           >
             {t("clear")}
           </Link>
@@ -86,16 +88,18 @@ export default async function ArchivePage({
       </form>
 
       {groups.length === 0 ? (
-        <p className="mt-10 opacity-60">
+        <p className="mt-10 font-mono text-sm text-paper/60">
           {q ? t("emptySearch", {query: q}) : t("empty")}
         </p>
       ) : (
         <div className="mt-10 flex flex-col gap-8">
           {groups.map((group) => (
-            <section key={group.sender}>
-              <div className="flex items-baseline justify-between gap-3 border-b border-black/5 pb-2 dark:border-white/10">
-                <h2 className="truncate font-semibold">{group.sender}</h2>
-                <span className="shrink-0 text-xs opacity-50">
+            <section key={group.sender} className="sheet rounded-sm px-6 py-5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-ink-faint/30 pb-2">
+                <h2 className="letterhead truncate text-[0.75rem]">
+                  {group.sender}
+                </h2>
+                <span className="shrink-0 font-mono text-[0.65rem] text-ink-faint">
                   {t("letterCount", {count: group.letters.length})}
                 </span>
               </div>
@@ -107,12 +111,12 @@ export default async function ArchivePage({
                     <li key={letter.id}>
                       <Link
                         href={`/letters/${letter.id}`}
-                        className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-black/5 px-4 py-3 transition-colors hover:border-black/20 dark:border-white/10 dark:hover:border-white/25"
+                        className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-dotted border-ink-faint/40 py-2.5 transition-colors hover:border-stamp hover:text-stamp"
                       >
-                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                        <span className="min-w-0 flex-1 truncate text-base">
                           {letter.title ?? letter.reference_code ?? t("open")}
                         </span>
-                        <span className="shrink-0 text-xs opacity-60">
+                        <span className="shrink-0 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
                           {due
                             ? t("dueOn", {date: new Date(`${due}T00:00:00Z`)})
                             : t("noDeadline")}

@@ -38,7 +38,7 @@ export default async function LetterPage({
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
       <Link
         href="/letters"
-        className="text-sm underline underline-offset-4 opacity-60 hover:opacity-100"
+        className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
       >
         {t("back")}
       </Link>
@@ -47,7 +47,7 @@ export default async function LetterPage({
         {letter.analysis ? (
           <LetterResult analysis={letter.analysis} />
         ) : (
-          <p className="opacity-60">{letter.explanation}</p>
+          <p className="sheet rounded-sm p-6 text-base/relaxed">{letter.explanation}</p>
         )}
 
         <LetterChat
@@ -63,7 +63,7 @@ export default async function LetterPage({
 
         <ReplyDraft letterId={letter.id} />
 
-        <div className="border-t border-black/5 pt-6 dark:border-white/10">
+        <div className="ink-rule mt-2 pt-6 border-t">
           <DeleteLetterButton letterId={letter.id} />
         </div>
       </div>

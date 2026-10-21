@@ -44,7 +44,7 @@ export default function DeleteLetterButton({letterId}: {letterId: string}) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-sm text-red-700 underline underline-offset-4 hover:opacity-80 dark:text-red-400"
+        className="font-mono text-xs uppercase tracking-wider text-stamp-soft underline decoration-dotted underline-offset-4 transition-colors hover:text-paper"
       >
         {t("delete")}
       </button>

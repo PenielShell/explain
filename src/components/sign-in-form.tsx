@@ -69,13 +69,13 @@ export default function SignInForm({
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
       {linkError ? (
-        <p role="alert" className="rounded-xl border-2 border-amber-500/50 p-4 text-sm">
+        <p role="alert" className="border-2 border-dashed border-stamp/45 p-4 text-sm">
           {tError("link")}
         </p>
       ) : null}
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium opacity-60">{t("emailLabel")}</span>
+        <span className="letterhead text-[0.7rem]">{t("emailLabel")}</span>
         <input
           type="email"
           required
@@ -83,20 +83,20 @@ export default function SignInForm({
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder={t("emailPlaceholder")}
-          className="rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:border-white/15"
+          className="border-0 border-b-2 border-ink-faint/40 bg-transparent px-1 py-2 text-base focus-visible:border-stamp focus-visible:outline-none"
         />
       </label>
 
       <button
         type="submit"
         disabled={state.name === "sending"}
-        className="self-start rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:opacity-50"
+        className="self-start border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
       >
         {state.name === "sending" ? t("sending") : t("sendLink")}
       </button>
 
       {state.name === "error" ? (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="text-base text-stamp">
           {tError(state.key)}
         </p>
       ) : null}

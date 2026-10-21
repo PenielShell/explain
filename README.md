@@ -522,6 +522,62 @@ This is not hypothetical: one of these pages is already titled
 produces answers that look sourced and are wrong, which is worse than no
 sources at all.
 
+## The look
+
+The app is a desk with paper on it. Two surfaces only — the desk (dark, matte)
+and the sheet (warm, aged) — and everything else is ink on the sheet.
+
+- **Type.** EB Garamond for the body, because that is what printed
+  correspondence actually looked like; Courier Prime for anything that would
+  have been typed or stamped (letterheads, reference numbers, urgency,
+  deadlines); Caveat for the few marks a person would make by hand.
+- **Colour.** Warm and slightly desaturated. Pure black on pure white reads as
+  a screen, not as paper. Red is reserved for the stamp — urgency, deadlines
+  and destructive actions — so it keeps its meaning.
+- **Texture** is CSS gradients only: a warm bloom at the top of each sheet,
+  foxing in the corners, a fine fibre grain, ruled lines behind the text. No
+  image requests, nothing to lay out late.
+- **Dark mode dims the paper rather than inverting it.** A letter is paper in
+  any light, and an "inverted dark letter" stops reading as one.
+
+### The explanation is a letter
+
+`LetterResult` is a sheet: letterhead for the sender, typewriter for the
+reference and amount, the summary set on ruled lines, the deadline stamped in
+red as the loudest mark on the page, the actions as a numbered checklist, risks
+written in the margin, and a handwritten signature at the foot.
+
+The reader arrived holding a piece of paper they could not read. Handing the
+answer back on a piece of paper keeps the two things visibly related.
+
+### The pen
+
+The cursor is a dip pen, nib at the lower left, with the hotspot where the ink
+would land. It inks red over anything actionable, so the affordance survives.
+
+Two deliberate exceptions, because a theme should not cost usability:
+
+- **Text fields keep the I-beam.** A pen hovering over a text field hides the
+  insertion point, which is exactly when you need to see it.
+- **Every rule has a real fallback** (`auto`, `pointer`, `text`). Safari has
+  historically been unreliable with SVG cursors, and a page you cannot point at
+  is worse than a page without a themed cursor.
+
+Keyboard focus is still drawn, in stamp red — a pen is a pointing device, and
+the theme must not swallow where you are.
+
+### Verified by looking
+
+The redesign was checked by rendering the real pages in a browser and reading
+the screenshots, which caught three things no test would have: the upload page
+lost its sheet entirely and sat as dark ink on a dark desk (a silent no-op in a
+find-and-replace), the delete link was dark red on the dark desk, and the
+dialog's Cancel button had kept its old rounded serif styling while its sibling
+had not.
+
+All copy, roles and accessible names were left untouched, so the existing 150
+tests and 32 browser specs still mean what they did before.
+
 ## Accounts, archive and reminders
 
 Nothing is saved until a reader asks for it. The upload flow works signed out;

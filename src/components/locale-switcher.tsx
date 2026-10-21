@@ -17,7 +17,7 @@ export default function LocaleSwitcher() {
     <label className="relative inline-flex items-center">
       <span className="sr-only">{t("label")}</span>
       <select
-        className="cursor-pointer appearance-none rounded-full border border-black/10 bg-transparent py-1.5 pr-8 pl-3 text-sm font-medium transition-colors hover:border-black/25 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none disabled:opacity-50 dark:border-white/15 dark:hover:border-white/30"
+        className="appearance-none border-b border-paper/30 bg-transparent py-1 pr-6 pl-0 font-mono text-xs uppercase tracking-wider text-paper/80 transition-colors hover:border-paper/70 hover:text-paper focus-visible:outline-none disabled:opacity-50"
         value={activeLocale}
         disabled={isPending}
         onChange={(event) => {
@@ -30,7 +30,7 @@ export default function LocaleSwitcher() {
         }}
       >
         {routing.locales.map((locale) => (
-          <option key={locale} value={locale}>
+          <option key={locale} value={locale} className="bg-paper text-ink">
             {t("locale", {locale})}
           </option>
         ))}
@@ -39,7 +39,7 @@ export default function LocaleSwitcher() {
         aria-hidden="true"
         viewBox="0 0 20 20"
         fill="none"
-        className="pointer-events-none absolute right-2.5 h-4 w-4 opacity-60"
+        className="pointer-events-none absolute right-0 h-3.5 w-3.5 text-paper/70"
       >
         <path
           d="M6 8l4 4 4-4"

@@ -4,15 +4,29 @@ import {useMemo, useState} from "react";
 import {useFormatter, useTranslations} from "next-intl";
 import type {LetterAnalysis, Urgency} from "@/lib/letter-analysis";
 
-// Urgency drives the one piece of colour on the page, so it has to carry
-// meaning rather than decoration. Text is always paired with the colour.
-const URGENCY_STYLES: Record<Urgency, string> = {
-  none: "border-black/10 text-foreground/60 dark:border-white/15",
-  low: "border-black/10 text-foreground/70 dark:border-white/15",
-  medium: "border-amber-500/40 text-amber-700 dark:text-amber-400",
-  high: "border-orange-500/50 text-orange-700 dark:text-orange-400",
-  critical: "border-red-500/50 text-red-700 dark:text-red-400",
+/**
+ * The explanation, presented as a letter.
+ *
+ * The reader arrived holding a piece of paper they could not read. Handing the
+ * answer back on a sheet of paper - letterhead, ruled lines, a stamped
+ * deadline - keeps the two things visibly related, and makes the one thing
+ * that matters most look like what it is: a date stamped on a document.
+ */
+
+/** Urgency is a rubber stamp. Colour carries no meaning on its own. */
+const URGENCY_STAMP: Record<Urgency, string> = {
+  none: "text-ink-faint",
+  low: "text-ink-faint",
+  medium: "text-stamp-soft",
+  high: "text-stamp",
+  critical: "text-stamp stamp-strong",
 };
+
+function daysBetween(from: Date, to: Date): number {
+  const startOfDay = (date: Date) =>
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  return Math.round((startOfDay(to) - startOfDay(from)) / 86_400_000);
+}
 
 /** Links are labelled by host: a reader recognises the authority, not a slug. */
 function hostOf(url: string): string {
@@ -21,12 +35,6 @@ function hostOf(url: string): string {
   } catch {
     return url;
   }
-}
-
-function daysBetween(from: Date, to: Date): number {
-  const startOfDay = (date: Date) =>
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-  return Math.round((startOfDay(to) - startOfDay(from)) / 86_400_000);
 }
 
 export default function LetterResult({
@@ -51,6 +59,7 @@ export default function LetterResult({
   }, [analysis.deadline_date]);
 
   const summary = summaryOverride ?? analysis.summary;
+  const urgent = deadline !== null && deadline.days <= 7;
 
   function toggle(index: number) {
     setDone((current) => {
@@ -62,82 +71,86 @@ export default function LetterResult({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Summary card */}
-      <section className="rounded-2xl border border-black/10 p-6 dark:border-white/15">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            {analysis.sender ? (
-              <p className="truncate text-base font-semibold">{analysis.sender}</p>
-            ) : null}
-            {analysis.letter_type ? (
-              <p className="mt-0.5 text-sm opacity-60">{analysis.letter_type}</p>
-            ) : null}
-          </div>
-          <span
-            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${
-              URGENCY_STYLES[analysis.urgency]
-            }`}
-          >
-            {t("urgency", {level: analysis.urgency})}
-          </span>
+    <article className="sheet sheet-ruled rounded-sm px-6 py-8 sm:px-10 sm:py-12">
+      {/* Letterhead: who wrote, what it is, what it refers to. */}
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          {analysis.sender ? (
+            <p className="letterhead text-sm/snug break-words">
+              {analysis.sender}
+            </p>
+          ) : null}
+          {analysis.letter_type ? (
+            <p className="mt-1 text-xl/snug font-medium tracking-tight sm:text-2xl">
+              {analysis.letter_type}
+            </p>
+          ) : null}
         </div>
 
-        <h2 className="mt-6 text-xs font-medium tracking-wide uppercase opacity-50">
-          {t("summaryHeading")}
-        </h2>
-        <p className="mt-2 text-lg/relaxed whitespace-pre-line">{summary}</p>
+        <span className={`stamp shrink-0 text-[0.65rem] ${URGENCY_STAMP[analysis.urgency]}`}>
+          {t("urgency", {level: analysis.urgency})}
+        </span>
+      </header>
 
-        {analysis.amount_value !== null || analysis.reference_number ? (
-          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-t border-black/5 pt-5 text-sm dark:border-white/10">
-            {analysis.amount_value !== null ? (
-              <div>
-                <dt className="opacity-50">{t("amountHeading")}</dt>
-                <dd className="mt-0.5 font-medium">
-                  {analysis.amount_currency
-                    ? format.number(analysis.amount_value, {
-                        style: "currency",
-                        currency: analysis.amount_currency,
-                      })
-                    : format.number(analysis.amount_value)}
-                </dd>
-              </div>
-            ) : null}
-            {analysis.reference_number ? (
-              <div>
-                <dt className="opacity-50">{t("referenceHeading")}</dt>
-                <dd className="mt-0.5 font-mono font-medium">
-                  {analysis.reference_number}
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-        ) : null}
+      {analysis.amount_value !== null || analysis.reference_number ? (
+        <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs">
+          {analysis.reference_number ? (
+            <div className="flex gap-2">
+              <dt className="text-ink-faint uppercase">{t("referenceHeading")}</dt>
+              <dd className="font-bold">{analysis.reference_number}</dd>
+            </div>
+          ) : null}
+          {analysis.amount_value !== null ? (
+            <div className="flex gap-2">
+              <dt className="text-ink-faint uppercase">{t("amountHeading")}</dt>
+              <dd className="font-bold">
+                {analysis.amount_currency
+                  ? format.number(analysis.amount_value, {
+                      style: "currency",
+                      currency: analysis.amount_currency,
+                    })
+                  : format.number(analysis.amount_value)}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
+
+      <hr className="ink-rule mt-5" />
+
+      {/* The body of the letter. */}
+      <section className="mt-6">
+        <h2 className="letterhead text-[0.7rem]">{t("summaryHeading")}</h2>
+        <p className="mt-3 text-lg/[1.75rem] whitespace-pre-line sm:text-xl/[1.75rem]">
+          {summary}
+        </p>
       </section>
 
-      {/* Deadline, deliberately the loudest thing on the page */}
+      {/* The deadline, stamped on. The loudest mark on the page by design -
+          it is the one thing a reader must not miss. */}
       <section
-        className={`rounded-2xl border-2 p-6 ${
-          deadline && deadline.days <= 7
-            ? "border-red-500/50"
-            : "border-black/10 dark:border-white/15"
+        className={`mt-8 flex flex-col items-start gap-1 border-y-2 py-5 ${
+          urgent ? "border-stamp/50" : "border-ink-faint/30"
         }`}
       >
-        <h2 className="text-xs font-medium tracking-wide uppercase opacity-50">
-          {t("deadlineHeading")}
-        </h2>
+        <h2 className="letterhead text-[0.7rem]">{t("deadlineHeading")}</h2>
+
         {deadline ? (
           <>
-            <p className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p
+              className={`mt-1 font-mono text-2xl font-bold tracking-tight sm:text-3xl ${
+                urgent ? "text-stamp" : ""
+              }`}
+            >
               {format.dateTime(deadline.date, {dateStyle: "long"})}
             </p>
             <p
-              className={`mt-1 text-sm font-medium ${
+              className={`font-mono text-xs uppercase tracking-wider ${
                 deadline.days < 0
-                  ? "text-red-700 dark:text-red-400"
-                  : deadline.days <= 7
-                    ? "text-orange-700 dark:text-orange-400"
-                    : "opacity-60"
+                  ? "text-stamp font-bold"
+                  : urgent
+                    ? "text-stamp"
+                    : "text-ink-faint"
               }`}
             >
               {deadline.days < 0
@@ -145,90 +158,95 @@ export default function LetterResult({
                 : t("daysLeft", {days: deadline.days})}
             </p>
             {analysis.deadline_description ? (
-              <p className="mt-3 text-sm opacity-70">
+              <p className="mt-2 text-base/relaxed text-ink-soft">
                 {analysis.deadline_description}
               </p>
             ) : null}
           </>
         ) : (
-          <p className="mt-2 text-lg opacity-60">{t("noDeadline")}</p>
+          <p className="mt-1 text-lg text-ink-faint italic">{t("noDeadline")}</p>
         )}
       </section>
 
-      {/* Action checklist */}
+      {/* Action checklist, ticked off by hand. */}
       {analysis.action_steps.length > 0 ? (
-        <section className="rounded-2xl border border-black/10 p-6 dark:border-white/15">
+        <section className="mt-8">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-xs font-medium tracking-wide uppercase opacity-50">
-              {t("actionsHeading")}
-            </h2>
-            <p className="text-xs opacity-50" aria-live="polite">
+            <h2 className="letterhead text-[0.7rem]">{t("actionsHeading")}</h2>
+            <p className="font-mono text-[0.65rem] text-ink-faint" aria-live="polite">
               {t("actionProgress", {
                 done: done.size,
                 total: analysis.action_steps.length,
               })}
             </p>
           </div>
-          <ul className="mt-4 flex flex-col gap-4">
-            {analysis.action_steps.map((step, index) => (
-              <li key={index}>
-                <label className="flex cursor-pointer items-start gap-3">
-                  <input
-                    type="checkbox"
-                    className="mt-1 size-4 shrink-0 cursor-pointer accent-current"
-                    checked={done.has(index)}
-                    onChange={() => toggle(index)}
-                  />
-                  <span
-                    className={`text-sm/relaxed ${
-                      done.has(index) ? "line-through opacity-50" : ""
-                    }`}
-                  >
-                    {step.step}
-                  </span>
-                </label>
 
-                {/* Where this step comes from. A step with no official source
-                    says so, rather than borrowing authority from its
-                    neighbours. */}
-                {step.citations.length > 0 ? (
-                  <ul className="mt-1.5 ml-7 flex flex-col gap-1">
-                    {step.citations.map((url) => (
-                      <li key={url} className="text-xs">
-                        <a
-                          href={url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline underline-offset-2 opacity-60 hover:opacity-100"
-                        >
-                          {hostOf(url)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-1.5 ml-7 text-xs opacity-40">
-                    {t("stepUnsourced")}
-                  </p>
-                )}
+          <ol className="mt-4 flex flex-col gap-4">
+            {analysis.action_steps.map((step, index) => (
+              <li key={index} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 font-mono text-sm text-ink-faint tabular-nums"
+                >
+                  {index + 1}.
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <label className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      className="mt-1.5 size-3.5 shrink-0 accent-[var(--stamp)]"
+                      checked={done.has(index)}
+                      onChange={() => toggle(index)}
+                    />
+                    <span
+                      className={`text-base/relaxed ${
+                        done.has(index)
+                          ? "text-ink-faint line-through decoration-stamp/60"
+                          : ""
+                      }`}
+                    >
+                      {step.step}
+                    </span>
+                  </label>
+
+                  {/* Where this step comes from. A step with no official source
+                      says so, rather than borrowing authority from its
+                      neighbours. */}
+                  {step.citations.length > 0 ? (
+                    <ul className="mt-1.5 ml-6.5 flex flex-col gap-0.5">
+                      {step.citations.map((url) => (
+                        <li key={url} className="font-mono text-[0.65rem]">
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-ink-faint underline decoration-dotted underline-offset-2 hover:text-stamp"
+                          >
+                            {hostOf(url)}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-1.5 ml-6.5 font-mono text-[0.65rem] text-ink-faint/70 italic">
+                      {t("stepUnsourced")}
+                    </p>
+                  )}
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       ) : null}
 
-      {/* Risk flags */}
+      {/* Risk flags, written in the margin. */}
       {analysis.risk_flags.length > 0 ? (
-        <section className="rounded-2xl border border-black/10 p-6 dark:border-white/15">
-          <h2 className="text-xs font-medium tracking-wide uppercase opacity-50">
-            {t("risksHeading")}
-          </h2>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
+        <section className="mt-8 border-l-2 border-stamp/40 pl-4">
+          <h2 className="letterhead text-[0.7rem]">{t("risksHeading")}</h2>
+          <ul className="mt-2 flex flex-col gap-1.5">
             {analysis.risk_flags.map((flag) => (
-              <li key={flag} className="flex gap-2">
-                <span aria-hidden="true" className="opacity-40">
-                  —
-                </span>
+              <li key={flag} className="text-base/relaxed text-ink-soft">
                 {t("risk", {flag})}
               </li>
             ))}
@@ -239,25 +257,37 @@ export default function LetterResult({
       {/* Said plainly rather than left for the reader to infer from absent
           links: nothing official backs these steps. */}
       {!analysis.grounded ? (
-        <section className="rounded-2xl border-2 border-amber-500/50 p-6">
-          <h2 className="text-sm font-semibold">{t("noSourcesTitle")}</h2>
-          <p className="mt-2 text-sm/relaxed opacity-80">
+        <section className="mt-8 border-2 border-dashed border-stamp/40 p-5">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-stamp">
+            {t("noSourcesTitle")}
+          </h2>
+          <p className="mt-2 text-base/relaxed text-ink-soft">
             {analysis.sources_note ?? t("noSourcesFallback")}
           </p>
         </section>
       ) : null}
 
-      <p className="text-xs/relaxed opacity-50">{t("disclaimer")}</p>
+      <hr className="ink-rule mt-10" />
+
+      <footer className="mt-4 flex flex-wrap items-end justify-between gap-4">
+        <p className="max-w-prose font-mono text-[0.65rem]/relaxed text-ink-faint">
+          {t("disclaimer")}
+        </p>
+        {/* A signature, where one would be. */}
+        <p aria-hidden="true" className="handwritten shrink-0 text-2xl opacity-60">
+          Explain
+        </p>
+      </footer>
 
       {onStartOver ? (
         <button
           type="button"
           onClick={onStartOver}
-          className="self-start rounded-full border border-black/10 px-6 py-3 text-sm font-medium transition-colors hover:border-black/25 dark:border-white/15 dark:hover:border-white/30"
+          className="mt-8 border-b border-ink-faint/50 pb-0.5 font-mono text-xs uppercase tracking-wider text-ink-soft transition-colors hover:border-stamp hover:text-stamp"
         >
           {t("startOver")}
         </button>
       ) : null}
-    </div>
+    </article>
   );
 }
