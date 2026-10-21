@@ -843,6 +843,13 @@ anyone whose deadline is **7 or 2 days** away.
 Needs `RESEND_API_KEY` and `REMINDER_FROM`. Supabase's built-in mailer only
 sends auth emails.
 
+**Check `usingTestSender` in the job's output.** While `REMINDER_FROM` is
+`onboarding@resend.dev`, Resend delivers only to the address on your own Resend
+account and rejects every other recipient. From the outside that is
+indistinguishable from "no reminders were due", so the job reports it
+explicitly. Verify a domain in Resend and point `REMINDER_FROM` at it before
+anyone but you relies on a reminder.
+
 ### Deleting things for real
 
 `DELETE /api/letters/[id]` and `DELETE /api/account`. No soft-delete flag, no

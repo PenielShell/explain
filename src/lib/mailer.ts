@@ -17,6 +17,18 @@ export function isMailerConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.REMINDER_FROM);
 }
 
+/**
+ * True while the sender is Resend's shared test domain.
+ *
+ * `onboarding@resend.dev` only delivers to the address on your own Resend
+ * account; every other recipient is rejected. That looks identical to "no
+ * reminders are due" from the outside, so the scheduled job reports it rather
+ * than leaving it to be discovered when a reader misses a deadline.
+ */
+export function isUsingTestSender(): boolean {
+  return (process.env.REMINDER_FROM ?? "").trim().endsWith("@resend.dev");
+}
+
 export async function sendEmail({
   to,
   subject,

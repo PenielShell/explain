@@ -1,5 +1,10 @@
 import {createAdminClient} from "@/lib/supabase-admin";
-import {isMailerConfigured, renderReminder, sendEmail} from "@/lib/mailer";
+import {
+  isMailerConfigured,
+  isUsingTestSender,
+  renderReminder,
+  sendEmail,
+} from "@/lib/mailer";
 
 /** Reminders go out this many days before a deadline. */
 const LEAD_DAYS = [7, 2];
@@ -55,6 +60,10 @@ export async function GET(request: Request) {
     failed: 0,
     wouldSend: 0,
     mailerConfigured: isMailerConfigured(),
+    // Surfaced because a test sender silently reaches nobody but the account
+    // owner, which is indistinguishable from working until someone misses a
+    // deadline.
+    usingTestSender: isUsingTestSender(),
     details: [] as Array<{deadline: string; days: number; outcome: string}>,
   };
 
