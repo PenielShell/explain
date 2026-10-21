@@ -537,9 +537,18 @@ Two things worth knowing:
 
 - **The reply is identical whether or not the address has an account.** Saying
   "no such user" would turn this into a way to find out who is registered.
-- **`/auth/confirm` sits outside the `[locale]` segment.** The link is built by
-  Supabase and lives in an email, so it must not depend on a locale prefix; the
-  locale travels as a query parameter.
+- **`/auth/confirm` sits outside the `[locale]` segment**, and `/auth` is
+  excluded from the proxy matcher. The link is built by Supabase and lives in
+  an email, so it must not depend on a locale prefix. Without that exclusion,
+  `localePrefix: "always"` redirects `/auth/confirm` to `/en/auth/confirm` —
+  which does not exist — and **every sign-in link 404s**. There is an E2E
+  regression test for it.
+- **The callback accepts both link shapes.** `@supabase/ssr` uses PKCE by
+  default, so links arrive as `?code=...` to exchange with
+  `exchangeCodeForSession`. Dashboard-generated links and some email template
+  configurations instead send `?token_hash=...&type=...` for `verifyOtp`. The
+  route handles either, because which one you get depends on configuration you
+  may not control.
 
 Sessions are refreshed in `src/proxy.ts`, which also does the i18n routing. The
 refreshed cookies are copied onto the response next-intl produced — that

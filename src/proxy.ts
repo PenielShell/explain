@@ -59,7 +59,12 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Match all pathnames except for
-  // - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
+  // - … if they start with `/api`, `/auth`, `/trpc`, `/_next` or `/_vercel`
   // - … the ones containing a dot (e.g. `favicon.ico`)
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  //
+  // `/auth` is excluded because the magic-link callback lives there and must
+  // not be locale-prefixed. With `localePrefix: "always"`, next-intl would
+  // redirect /auth/confirm to /en/auth/confirm - a route that does not exist -
+  // and every sign-in link would 404.
+  matcher: "/((?!api|auth|trpc|_next|_vercel|.*\\..*).*)",
 };

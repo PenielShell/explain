@@ -7,11 +7,22 @@ import {routing} from "@/i18n/routing";
  * Where the magic link lands.
  *
  * Deliberately outside the `[locale]` segment: the link is built by Supabase
- * and lives in an email, so it must not depend on the locale prefix. The
- * locale travels as a query parameter instead.
+ * and lives in an email, so it must not depend on a locale prefix. The locale
+ * travels as a query parameter instead. `src/proxy.ts` excludes `/auth` from
+ * the i18n middleware for the same reason - without that exclusion every link
+ * gets redirected to `/en/auth/confirm` and 404s.
+ *
+ * Handles both link shapes Supabase can send:
+ *
+ * - `?code=...` - the PKCE flow, which is what `@supabase/ssr` uses by
+ *   default. Exchanged for a session using the verifier cookie set when the
+ *   link was requested.
+ * - `?token_hash=...&type=...` - the older OTP flow, still produced by
+ *   dashboard-generated links and by some email template configurations.
  */
 export async function GET(request: NextRequest) {
   const {searchParams, origin} = new URL(request.url);
+  const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type");
   const localeParam = searchParams.get("locale");
@@ -23,19 +34,19 @@ export async function GET(request: NextRequest) {
     ? localeParam
     : routing.defaultLocale;
 
+  // Only same-site paths, so the link can't be turned into an open redirect.
   const destination = next?.startsWith("/") ? next : "/letters";
-  const failure = `${origin}/${locale}/sign-in?error=link`;
+  const failure = (reason: string) =>
+    NextResponse.redirect(`${origin}/${locale}/sign-in?error=${reason}`);
 
-  if (!tokenHash || type !== "email") {
-    return NextResponse.redirect(failure);
-  }
+  if (!code && !tokenHash) return failure("link");
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) return NextResponse.redirect(failure);
+  if (!url || !key) return failure("config");
 
-  // Redirect first, then hand the client to the cookie writer, so the session
-  // cookies land on the response the browser actually follows.
+  // Build the redirect first, so the session cookies land on the response the
+  // browser actually follows.
   const response = NextResponse.redirect(`${origin}/${locale}${destination}`);
   const cookieStore = await cookies();
 
@@ -52,12 +63,17 @@ export async function GET(request: NextRequest) {
     },
   });
 
-  const {error} = await supabase.auth.verifyOtp({
-    type: "email",
-    token_hash: tokenHash,
-  });
+  const {error} = code
+    ? await supabase.auth.exchangeCodeForSession(code)
+    : await supabase.auth.verifyOtp({
+        type: (type as "email" | "magiclink" | "recovery") ?? "email",
+        token_hash: tokenHash!,
+      });
 
-  if (error) return NextResponse.redirect(failure);
+  if (error) {
+    console.error("[auth] could not establish a session:", error.message);
+    return failure("link");
+  }
 
   return response;
 }

@@ -93,3 +93,51 @@ test.describe("not found", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("auth callback", () => {
+  // Regression: the magic-link callback lives outside the [locale] segment, so
+  // with localePrefix "always" next-intl redirected /auth/confirm to
+  // /en/auth/confirm - a route that does not exist - and every sign-in link
+  // 404'd. `/auth` is excluded from the proxy matcher to prevent that.
+  test("is not locale-prefixed by the proxy", async ({request}) => {
+    const response = await request.get(
+      "/auth/confirm?code=not-a-real-code&locale=en&next=%2Fletters",
+      {maxRedirects: 0},
+    );
+
+    // It must reach the route and be handled, not bounced to a locale path.
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).not.toContain("/auth/confirm");
+    expect(response.headers().location).toContain("/en/sign-in");
+  });
+
+  test("never 404s, whatever the link carries", async ({request}) => {
+    for (const query of [
+      "",
+      "?code=bad",
+      "?token_hash=bad&type=email",
+      "?locale=de",
+    ]) {
+      const response = await request.get(`/auth/confirm${query}`, {
+        maxRedirects: 0,
+      });
+      expect(response.status(), query).not.toBe(404);
+    }
+  });
+
+  test("sends a failed link back in its own locale", async ({request}) => {
+    const response = await request.get("/auth/confirm?code=bad&locale=de", {
+      maxRedirects: 0,
+    });
+
+    expect(response.headers().location).toContain("/de/sign-in");
+  });
+
+  test("a signed-out visitor is sent to sign in, not shown an empty archive", async ({
+    page,
+  }) => {
+    await page.goto("/en/letters");
+
+    await expect(page).toHaveURL(/\/en\/sign-in/);
+  });
+});
