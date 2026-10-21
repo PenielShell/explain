@@ -1,5 +1,6 @@
 import {useTranslations} from "next-intl";
 import LocaleSwitcher from "@/components/locale-switcher";
+import Logo from "@/components/logo";
 import {Link} from "@/i18n/navigation";
 
 const FEATURE_KEYS = [
@@ -36,8 +37,11 @@ export default function HomePage() {
 
       {/* The masthead sits on the desk, not on the paper. */}
       <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 py-6">
-        <span className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
-          Explain
+        <span className="flex items-center gap-2.5">
+          <Logo className="size-6 shrink-0" />
+          <span className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
+            Explain
+          </span>
         </span>
         <nav className="flex items-center gap-5">
           <a

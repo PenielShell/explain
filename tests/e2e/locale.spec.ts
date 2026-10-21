@@ -94,6 +94,41 @@ test.describe("not found", () => {
   });
 });
 
+test.describe("metadata routes", () => {
+  // Regression: these are requested by browsers without anyone visiting a
+  // page, so a break here is invisible in the UI. `/icon.svg` survived the
+  // proxy because of the "contains a dot" rule; `/apple-icon` has no
+  // extension, so it was being redirected to /en/apple-icon and 404ing.
+  test("are served, not locale-prefixed", async ({request}) => {
+    for (const path of ["/icon.svg", "/apple-icon", "/robots.txt", "/sitemap.xml"]) {
+      const response = await request.get(path, {maxRedirects: 0});
+      expect(response.status(), path).toBe(200);
+    }
+  });
+
+  test("the icon is an svg and the apple icon is a png", async ({request}) => {
+    expect((await request.get("/icon.svg")).headers()["content-type"]).toContain(
+      "image/svg+xml",
+    );
+    expect((await request.get("/apple-icon")).headers()["content-type"]).toContain(
+      "image/png",
+    );
+  });
+
+  test("the page points at both icons", async ({page}) => {
+    await page.goto("/en");
+
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      /icon\.svg/,
+    );
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      "href",
+      /apple-icon/,
+    );
+  });
+});
+
 test.describe("auth callback", () => {
   // Regression: the magic-link callback lives outside the [locale] segment, so
   // with localePrefix "always" next-intl redirected /auth/confirm to

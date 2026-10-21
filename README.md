@@ -588,6 +588,26 @@ written in the margin, and a handwritten signature at the foot.
 The reader arrived holding a piece of paper they could not read. Handing the
 answer back on a piece of paper keeps the two things visibly related.
 
+### The mark
+
+A sheet with its corner turned, an ink E, and the stamp rule. It is built from
+geometry rather than set in a typeface, because a real serif E collapses to
+mush at 16px, which is where a favicon actually lives. Edges land on or near
+whole pixels at 16 and 32.
+
+`src/app/icon.svg` is the favicon and carries its own
+`prefers-color-scheme` rule, so the sheet dims against dark browser chrome
+exactly as the app's paper does. `src/app/apple-icon.tsx` renders the same mark
+as a PNG for iOS, drawn with boxes so it needs no font and cannot drift into a
+near miss. `src/components/logo.tsx` puts it in the masthead.
+
+**`/apple-icon` needed an explicit proxy exclusion.** The matcher skips
+anything containing a dot, which covers `/icon.svg`, `/robots.txt` and
+`/sitemap.xml` - but `/apple-icon` has no extension, so it was redirected to
+`/en/apple-icon` and 404'd. Browsers fetch these without visiting a page, so
+nothing in the UI would ever have shown it was broken. There are regression
+tests for all four.
+
 ### Motion
 
 All of it is CSS. No animation library, nothing to hydrate, every effect on the

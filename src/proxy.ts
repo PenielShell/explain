@@ -60,11 +60,19 @@ export default async function proxy(request: NextRequest) {
 export const config = {
   // Match all pathnames except for
   // - … if they start with `/api`, `/auth`, `/trpc`, `/_next` or `/_vercel`
-  // - … the ones containing a dot (e.g. `favicon.ico`)
+  // - … Next's extensionless metadata routes (`/apple-icon`, `/icon`, …)
+  // - … the ones containing a dot (e.g. `robots.txt`)
   //
   // `/auth` is excluded because the magic-link callback lives there and must
   // not be locale-prefixed. With `localePrefix: "always"`, next-intl would
   // redirect /auth/confirm to /en/auth/confirm - a route that does not exist -
   // and every sign-in link would 404.
-  matcher: "/((?!api|auth|trpc|_next|_vercel|.*\\..*).*)",
+  //
+  // The metadata routes need naming explicitly because the dot rule does not
+  // save them: `/icon.svg` has an extension, but `/apple-icon` does not, so it
+  // was being redirected to `/en/apple-icon` and 404ing. Browsers request
+  // these without ever visiting a page, so nothing in the UI would have shown
+  // it was broken.
+  matcher:
+    "/((?!api|auth|trpc|_next|_vercel|icon|apple-icon|manifest|.*\\..*).*)",
 };
