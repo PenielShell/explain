@@ -629,6 +629,26 @@ sends auth emails.
 `DELETE /api/letters/[id]` and `DELETE /api/account`. No soft-delete flag, no
 retention copy — the rows are gone.
 
+Both go through `src/components/confirm-dialog.tsx`, built on the native
+`<dialog>` element. `showModal()` already provides focus trapping, Esc to
+dismiss, inertness of the page behind and top-layer stacking; hand-rolling
+those is where accessible modals usually go wrong.
+
+The safety details are deliberate and tested:
+
+- **Cancel takes focus on open**, and is first in the DOM, so Enter cannot
+  delete anything and a screen reader reaches the safe choice first.
+- **Both buttons disable while the request is in flight**, and Esc and backdrop
+  clicks are ignored, so a half-finished delete can't be fired twice or
+  abandoned mid-flight.
+- **Errors appear inside the dialog** rather than closing it, so the reader is
+  never left wondering whether it worked.
+- **The panel mounts only while open**, so a previously typed confirmation word
+  can never carry over to the next time.
+- **Type-to-confirm is only on account deletion**, not on a single letter. One
+  letter is a click; every letter you have saved is typed. The word is matched
+  case-insensitively and trimmed — it is a speed bump, not a spelling test.
+
 Deleting the auth user cascades through `public.users` to letters, deadlines,
 chat messages, source links and pending reminders; every foreign key in that
 chain is `ON DELETE CASCADE`. Account deletion asks the reader to type the
@@ -640,6 +660,12 @@ confirmation word, because it takes every letter they have saved with it.
 above and deletes everything it made. **29 checks pass**, including that a
 second user cannot read, delete or post to the first user's letter, and that
 deleting a letter takes its deadline, messages and reminders with it.
+
+The delete dialog is covered twice over: component tests for the logic, and a
+real-browser spec that asserts `:modal` matches (proving `showModal()` rather
+than a non-blocking `show()`) and then actually deletes an account through the
+UI and confirms the archive becomes unreachable. That spec mints its own
+session via the service role, so it skips where that secret is absent.
 
 That script earned its keep immediately: it found that **every chat message
 insert would have failed**. PostgREST normalises the column list across a bulk

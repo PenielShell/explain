@@ -153,7 +153,6 @@
     "back": "All letters",
     "savedOn": "Saved {date, date, medium}",
     "delete": "Delete this letter",
-    "deleteConfirm": "Delete this letter and everything with it? This cannot be undone.",
     "deleting": "Deleting…",
     "chatTitle": "Ask about this letter",
     "chatPrompt": "Questions are answered from this letter and official guidance only.",
@@ -174,7 +173,10 @@
     "draftRefusedTitle": "We won't draft this",
     "placeholdersNote": "Fill in the parts in [square brackets] before sending.",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "deleteTitle": "Delete this letter?",
+    "deleteBody": "This removes the letter, its deadline and any reminders, and every question you asked about it. It cannot be undone and we keep no copy.",
+    "deleteCta": "Delete letter"
   },
   "ReplyType": {
     "submit_documents": "Send documents they asked for",
@@ -192,6 +194,12 @@
     "deleteWord": "DELETE",
     "delete": "Delete my account permanently",
     "deleting": "Deleting…",
-    "deleted": "Your account and all your letters have been deleted."
+    "deleted": "Your account and all your letters have been deleted.",
+    "deleteDialogTitle": "Delete your account?"
+  },
+  "Dialog": {
+    "cancel": "Cancel",
+    "working": "Deleting…",
+    "typeToConfirm": "Type {word} to confirm"
   }
 }

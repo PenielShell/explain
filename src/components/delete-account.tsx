@@ -3,6 +3,7 @@
 import {useState} from "react";
 import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
+import ConfirmDialog from "./confirm-dialog";
 
 export default function DeleteAccount() {
   const t = useTranslations("Account");
@@ -10,33 +11,31 @@ export default function DeleteAccount() {
   const router = useRouter();
   const locale = useLocale();
 
-  const [typed, setTyped] = useState("");
+  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-
-  const confirmWord = t("deleteWord");
-  const armed = typed.trim().toUpperCase() === confirmWord.toUpperCase();
 
   async function remove() {
     setBusy(true);
-    setError(false);
+    setError(null);
 
     try {
       const response = await fetch("/api/account", {method: "DELETE"});
 
       if (!response.ok) {
-        setError(true);
+        setError(tError("generic"));
         return;
       }
 
       setDone(true);
+      setOpen(false);
       router.push(`/${locale}`);
       // The account no longer exists, so every server render cached for it is
       // stale; refresh discards them.
       router.refresh();
     } catch {
-      setError(true);
+      setError(tError("generic"));
     } finally {
       setBusy(false);
     }
@@ -55,34 +54,30 @@ export default function DeleteAccount() {
       <h2 className="text-base font-semibold">{t("deleteTitle")}</h2>
       <p className="mt-2 text-sm/relaxed opacity-80">{t("deleteWarning")}</p>
 
-      {/* Typing the word, not just a click: this deletes every letter they
-          saved and there is no copy to restore from. */}
-      <label className="mt-5 flex flex-col gap-1.5">
-        <span className="text-xs font-medium opacity-60">
-          {t("deleteConfirm")}
-        </span>
-        <input
-          value={typed}
-          onChange={(event) => setTyped(event.target.value)}
-          autoComplete="off"
-          className="max-w-50 rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:border-white/15"
-        />
-      </label>
-
       <button
         type="button"
-        onClick={remove}
-        disabled={!armed || busy}
-        className="mt-4 rounded-full bg-red-700 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-40"
+        onClick={() => setOpen(true)}
+        className="mt-5 rounded-full bg-red-700 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
       >
-        {busy ? t("deleting") : t("delete")}
+        {t("delete")}
       </button>
 
-      {error ? (
-        <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-400">
-          {tError("generic")}
-        </p>
-      ) : null}
+      {/* Type-to-confirm here, not on the single-letter delete: this one takes
+          every letter the reader has saved with it. */}
+      <ConfirmDialog
+        open={open}
+        title={t("deleteDialogTitle")}
+        body={t("deleteWarning")}
+        confirmLabel={t("delete")}
+        requireWord={t("deleteWord")}
+        busy={busy}
+        error={error}
+        onConfirm={remove}
+        onCancel={() => {
+          setOpen(false);
+          setError(null);
+        }}
+      />
     </section>
   );
 }

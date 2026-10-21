@@ -153,7 +153,6 @@
     "back": "Alle Briefe",
     "savedOn": "Gespeichert {date, date, medium}",
     "delete": "Diesen Brief löschen",
-    "deleteConfirm": "Diesen Brief und alles dazu löschen? Das kann nicht rückgängig gemacht werden.",
     "deleting": "Wird gelöscht…",
     "chatTitle": "Zu diesem Brief fragen",
     "chatPrompt": "Fragen werden nur aus diesem Brief und offiziellen Informationen beantwortet.",
@@ -174,7 +173,10 @@
     "draftRefusedTitle": "Das entwerfen wir nicht",
     "placeholdersNote": "Füllen Sie die Teile in [eckigen Klammern] aus, bevor Sie absenden.",
     "copy": "Kopieren",
-    "copied": "Kopiert"
+    "copied": "Kopiert",
+    "deleteTitle": "Diesen Brief löschen?",
+    "deleteBody": "Damit werden der Brief, seine Frist und alle Erinnerungen sowie alle Fragen dazu entfernt. Das kann nicht rückgängig gemacht werden und wir behalten keine Kopie.",
+    "deleteCta": "Brief löschen"
   },
   "ReplyType": {
     "submit_documents": "Angeforderte Unterlagen einsenden",
@@ -192,6 +194,12 @@
     "deleteWord": "LÖSCHEN",
     "delete": "Mein Konto endgültig löschen",
     "deleting": "Wird gelöscht…",
-    "deleted": "Ihr Konto und alle Ihre Briefe wurden gelöscht."
+    "deleted": "Ihr Konto und alle Ihre Briefe wurden gelöscht.",
+    "deleteDialogTitle": "Konto wirklich löschen?"
+  },
+  "Dialog": {
+    "cancel": "Abbrechen",
+    "working": "Wird gelöscht…",
+    "typeToConfirm": "Tippen Sie {word} zur Bestätigung"
   }
 }

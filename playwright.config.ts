@@ -1,4 +1,9 @@
+import {config as loadEnv} from "dotenv";
 import {defineConfig, devices} from "@playwright/test";
+
+// The delete-dialog spec mints a session via the service role, which lives in
+// .env. Specs skip themselves when it is absent, so CI is unaffected.
+loadEnv();
 
 // In CI we point at a deployed Vercel preview; locally we build and serve.
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
