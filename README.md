@@ -1062,7 +1062,17 @@ The project already holds an automation bypass secret; pass it as the
 ## Deploying
 
 Live on Vercel as the project `explain` under the `eunice-modupes-projects`
-scope. Zero config — the proxy, per-locale static pages and image optimisation
+scope.
+
+**`.vercelignore` excludes `.env`, and that matters.** `vercel deploy` does not
+exclude dotenv files on its own, and Next.js loads `.env` at runtime — so
+without it every local secret ships inside the deployment, readable by anyone
+who can view the deployment source and impossible to rotate from the dashboard.
+Every secret now lives in Vercel's encrypted environment store instead. If a
+server feature works locally but 503s in production, the variable is missing
+from Vercel rather than from `.env`.
+
+Zero config — the proxy, per-locale static pages and image optimisation
 are all detected automatically.
 
 ```bash

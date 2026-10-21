@@ -1,0 +1,12 @@
+# Secrets belong in Vercel's encrypted environment store, not in the deployment
+# bundle. `vercel deploy` does not exclude dotenv files on its own, and Next.js
+# loads .env at runtime, so without this every local secret ships with the
+# build, is readable by anyone who can view the deployment source, and cannot
+# be rotated from the dashboard.
+.env
+.env.*
+!.env.example
+
+# Local test output.
+test-results
+playwright-report
