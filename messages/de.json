@@ -230,5 +230,14 @@
     "cancel": "Abbrechen",
     "working": "Wird gelöscht…",
     "typeToConfirm": "Tippen Sie {word} zur Bestätigung"
+  },
+  "Legal": {
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "disclaimer": "Haftungsausschluss",
+    "updated": "Stand: {date, date, long}",
+    "incompleteTitle": "Diese Seite ist noch nicht vollständig",
+    "incompleteBody": "Die nach § 5 DDG erforderlichen Anbieterangaben wurden noch nicht eingetragen. Solange das so ist, erfüllt diese Seite die Impressumspflicht nicht und wird von Suchmaschinen ausgeschlossen. Bearbeiten Sie src/lib/legal/operator.ts.",
+    "incompleteFields": "Es fehlen noch: {fields}"
   }
 }

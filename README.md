@@ -522,6 +522,61 @@ This is not hypothetical: one of these pages is already titled
 produces answers that look sourced and are wrong, which is worse than no
 sources at all.
 
+## Legal pages
+
+Three documents at `/{locale}/impressum`, `/{locale}/datenschutz` and
+`/{locale}/haftungsausschluss`, in German and English. **The German is the
+authoritative version**; the English is a convenience translation.
+
+They are linked from a footer in the layout rather than on one route, because
+§ 5 DDG requires the imprint to be "leicht erkennbar, unmittelbar erreichbar
+und ständig verfügbar" — reachable from whatever page the reader is on.
+
+### You must fill in the operator details
+
+`src/lib/legal/operator.ts` ships with placeholders, and **the imprint is not
+valid until they are replaced**. Nothing about your identity can be generated:
+an imprint with invented details is worse than a visibly unfinished one,
+because nobody goes back to fix it.
+
+Until the required fields are filled in:
+
+- the page shows a warning naming exactly which fields are missing, and
+- it serves `noindex, nofollow`, so an incomplete imprint is not indexed.
+
+Both flip automatically once the details are real. A private individual needs
+name, address and email; a GmbH or UG must also give its legal form, managing
+directors, and register and registration number.
+
+### What was checked rather than copied
+
+- **The law changed.** The TMG was repealed on 14 May 2024 and replaced by the
+  DDG. Most imprint templates still cite "§ 5 TMG", which is both wrong and a
+  known Abmahnung risk. These cite **§ 5 DDG**, and §§ 7-10 DDG for liability.
+  A test fails if the string "TMG" reappears.
+- **The privacy policy describes what the code actually does**, not a generic
+  template. Every processor named is one the app really calls, and a test
+  fails if one is missing.
+- **The embedding provider is disclosed.** It is easy to miss that retrieval
+  sends a query *derived from your letter*, and your follow-up questions, to
+  Voyage. The letter itself is not sent there, and the policy says exactly
+  that.
+- **Letters can contain Art. 9 data.** A benefits or health letter is special
+  category data, so the policy relies on explicit consent under Art. 9(2)(a),
+  given by uploading, withdrawable by deleting.
+- **No cookie banner is claimed to be unnecessary by hand-waving.** The only
+  cookies are the auth session, which is exempt under § 25(2)(2) TDDDG as
+  strictly necessary for a service the reader expressly requested. There is no
+  analytics.
+
+### Still needs a lawyer
+
+This is drafting, not legal advice, and two things in particular need
+confirming before launch: that **Art. 28 data processing agreements** are in
+place with each processor named, and which **transfer mechanism** actually
+applies to each US recipient. The text asserts Art. 46 safeguards; whether that
+is accurate for your contracts is a question only you can answer.
+
 ## SEO
 
 Everything hangs off one canonical origin (`APP_ORIGIN`, falling back to

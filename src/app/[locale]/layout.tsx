@@ -3,6 +3,7 @@ import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
+import SiteFooter from "@/components/site-footer";
 import {routing} from "@/i18n/routing";
 import {
   SITE_NAME,
@@ -122,7 +123,10 @@ export default async function LocaleLayout({
       className={`${bodySerif.variable} ${typewriter.variable} ${handwriting.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <SiteFooter />
+        </NextIntlClientProvider>
 
         {/* Describes the app to search engines in their own vocabulary. Kept
             here rather than on the page so every route inherits it. */}

@@ -24,7 +24,6 @@ export default function HomePage() {
   const t = useTranslations("HomePage");
   const tNav = useTranslations("Nav");
   const tFeatures = useTranslations("Features");
-  const tFooter = useTranslations("Footer");
 
   return (
     <>
@@ -128,11 +127,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="mx-auto w-full max-w-4xl px-6 pb-10">
-        <p className="font-mono text-[0.65rem] uppercase tracking-wider text-paper/50">
-          {tFooter("builtWith")}
-        </p>
-      </footer>
     </>
   );
 }

@@ -230,5 +230,14 @@
     "cancel": "Cancel",
     "working": "Deleting…",
     "typeToConfirm": "Type {word} to confirm"
+  },
+  "Legal": {
+    "impressum": "Imprint",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "updated": "Last updated {date, date, long}",
+    "incompleteTitle": "This page is not finished",
+    "incompleteBody": "The operator details required by § 5 DDG have not been filled in yet. Until they are, this page does not meet the German imprint requirement and is excluded from search engines. Edit src/lib/legal/operator.ts.",
+    "incompleteFields": "Still missing: {fields}"
   }
 }
