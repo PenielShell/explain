@@ -828,8 +828,25 @@ what they are about to send). Anything that needs filling in is left as a
 
 ### Deadline reminders
 
-`vercel.json` runs `/api/cron/deadline-reminders` daily at 07:00 UTC, emailing
-anyone whose deadline is **7 or 2 days** away.
+**There is no button.** `vercel.json` runs
+`/api/cron/deadline-reminders` daily at 07:00 UTC; Vercel registers that
+schedule from the most recent *production* deployment, and you can see it under
+Settings → Cron Jobs. To exercise it on demand:
+
+```bash
+npm run reminders:run            # against localhost
+npm run reminders:run -- --prod  # against APP_ORIGIN
+```
+
+**Lead times are thresholds, not exact dates.** The job looks at every open
+deadline from today to seven days out, works out how many days are actually
+left, and places it in the 2-day bucket if it is two days or closer, otherwise
+the 7-day bucket. Each bucket fires once per deadline.
+
+That matters: matching `due_on` exactly to today+7 meant a reminder was lost
+for good if the job missed a day, and a letter saved *inside* the window never
+got one at all — which is exactly the letter whose deadline is most urgent. The
+email states the real number of days left, not the bucket.
 
 - Vercel Cron signs its requests with `CRON_SECRET`. Without that variable the
   endpoint refuses to run at all, rather than letting anyone trigger a mailout.

@@ -20,7 +20,8 @@
     "sources:verify": "tsx scripts/verify-sources.ts",
     "sources:ingest": "tsx scripts/ingest-sources.ts",
     "sources:probe": "tsx scripts/probe-retrieval.ts",
-    "verify:accounts": "tsx scripts/verify-account-flows.ts"
+    "verify:accounts": "tsx scripts/verify-account-flows.ts",
+    "reminders:run": "tsx scripts/run-reminders.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",
