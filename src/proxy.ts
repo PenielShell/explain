@@ -27,6 +27,35 @@ export default async function proxy(request: NextRequest) {
   // still in the query string and no session - the link appears to do
   // nothing. Forward it to the callback so it works regardless.
   const params = request.nextUrl.searchParams;
+
+  // Supabase can reject a link itself, before the app is ever involved. It
+  // then appends the reason to the Site URL rather than to the callback, so
+  // the reader lands on the start page carrying
+  // ?error=access_denied&error_code=otp_expired - a normal-looking page with
+  // no hint that anything went wrong, and the only explanation sitting in the
+  // address bar.
+  //
+  // `error_description` is required alongside a bare `error` so this cannot
+  // catch the app's own `/sign-in?error=link` and loop.
+  const errorCode = params.get("error_code");
+  const errorDescription = params.get("error_description");
+  if (errorCode || (params.has("error") && errorDescription)) {
+    const target = request.nextUrl.clone();
+    target.search = "";
+
+    // `otp_expired` is Supabase's name for it; the description is checked too
+    // because the codes have been renamed before now.
+    const isExpired =
+      errorCode === "otp_expired" || /expired/i.test(errorDescription ?? "");
+
+    target.pathname = isExpired
+      ? `/${locale}/link-expired`
+      : `/${locale}/sign-in`;
+    if (!isExpired) target.searchParams.set("error", "link");
+
+    return NextResponse.redirect(target);
+  }
+
   if (params.has("code") || params.has("token_hash")) {
     const callback = request.nextUrl.clone();
     callback.pathname = "/auth/confirm";

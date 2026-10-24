@@ -136,3 +136,60 @@ test.describe("an expired sign-in link", () => {
     );
   });
 });
+
+test.describe("a link Supabase rejected itself", () => {
+  // Supabase can refuse a link before the app sees it, and then appends the
+  // reason to the Site URL. This is the exact URL a real expired link
+  // produced, hash fragment and all.
+  const EXPIRED =
+    "?error=access_denied&error_code=otp_expired" +
+    "&error_description=Email+link+is+invalid+or+has+expired";
+
+  test("reaches the expired page rather than the start page", async ({page}) => {
+    await page.goto(`/en${EXPIRED}`);
+
+    await page.waitForURL(/\/en\/link-expired/);
+    await expect(page.getByRole("heading", {name: /expired/i})).toBeVisible();
+  });
+
+  test("drops the error parameters from the address", async ({page}) => {
+    await page.goto(`/en${EXPIRED}`);
+    await page.waitForURL(/\/en\/link-expired/);
+
+    // They explained nothing to the reader and should not be carried along.
+    expect(page.url()).not.toContain("error_code");
+    expect(page.url()).not.toContain("access_denied");
+  });
+
+  test("keeps the reader's language", async ({page}) => {
+    await page.goto(`/de${EXPIRED}`);
+
+    await page.waitForURL(/\/de\/link-expired/);
+    await expect(page.getByRole("heading", {name: /abgelaufen/i})).toBeVisible();
+  });
+
+  test("works on the unprefixed path too", async ({page}) => {
+    await page.goto(`/${EXPIRED}`);
+
+    await page.waitForURL(/\/link-expired/);
+  });
+
+  test("sends a non-expiry rejection to the sign-in form", async ({page}) => {
+    await page.goto(
+      "/en?error=server_error&error_code=unexpected_failure" +
+        "&error_description=Database+error+granting+user",
+    );
+
+    await page.waitForURL(/\/en\/sign-in/);
+    expect(page.url()).toContain("error=link");
+  });
+
+  test("leaves the app's own sign-in error alone", async ({page}) => {
+    // `/sign-in?error=link` is ours. Catching it here would loop forever.
+    await page.goto("/en/sign-in?error=link");
+
+    // Scoped to main: Next's route announcer is also role="alert".
+    await expect(page.locator('main [role="alert"]')).toBeVisible();
+    expect(page.url()).toContain("/en/sign-in?error=link");
+  });
+});
