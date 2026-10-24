@@ -89,10 +89,9 @@ export default function HomePage() {
 
           <hr className="ink-rule mt-12" />
 
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-1 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
-            <li>{t("stat", {count: 1284})}</li>
-            <li>{t("lastUpdated", {date: LAST_UPDATED})}</li>
-          </ul>
+          <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
+            {t("lastUpdated", {date: LAST_UPDATED})}
+          </p>
         </article>
 
         {/* Features as three filing cards. */}

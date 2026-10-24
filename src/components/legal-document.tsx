@@ -34,7 +34,11 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
             {t("incompleteBody")}
           </p>
           <p className="mt-2 font-mono text-[0.7rem] text-ink-faint">
-            {t("incompleteFields", {fields: missing.join(", ")})}
+            {t("incompleteFields", {
+              fields: missing
+                .map((field) => t(`field.${field}`))
+                .join(", "),
+            })}
           </p>
         </section>
       ) : null}

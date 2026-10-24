@@ -21,15 +21,14 @@ test.describe("locale routing", () => {
     ).toBeVisible();
   });
 
-  test("formats numbers and dates per locale", async ({page}) => {
-    // German groups with a dot and writes the month out differently; this is
-    // the visible proof that ICU formatting is wired up, not just strings.
+  test("formats dates per locale", async ({page}) => {
+    // The same instant, written as each locale writes it: visible proof that
+    // ICU formatting is wired up, not just that the strings differ.
     await page.goto("/de");
-    await expect(page.getByText("1.284", {exact: false})).toBeVisible();
     await expect(page.getByText("13. Oktober 2026")).toBeVisible();
 
     await page.goto("/en");
-    await expect(page.getByText("1,284", {exact: false})).toBeVisible();
+    await expect(page.getByText("October 13, 2026")).toBeVisible();
   });
 
   test("keeps the reader in place when they switch language", async ({page}) => {

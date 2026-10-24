@@ -1,4 +1,4 @@
-import {expect, test} from "@playwright/test";
+import {expect, test, type Page} from "@playwright/test";
 
 /**
  * § 5 DDG requires the imprint to be easily recognisable, directly reachable
@@ -83,5 +83,103 @@ test.describe("legal pages", () => {
 
     expect(body).toContain("keine Rechtsberatung");
     expect(body).toContain("Rechtsdienstleistungsgesetz");
+  });
+});
+
+test.describe("no specimen data", () => {
+  // "Remove every dummy data": nothing on a legal page may look like a real
+  // detail when it isn't. An invented address is worse than a visible gap,
+  // because it reads as finished.
+  const FORBIDDEN = [
+    "TODO",
+    "Lorem",
+    "ipsum",
+    "example.com",
+    "Max Mustermann",
+    "Musterstraße",
+    "Musterstadt",
+    "12345 Musterstadt",
+    "ihre-domain",
+    "your-domain",
+    "XXX",
+  ];
+
+  for (const path of ["/de/impressum", "/de/datenschutz", "/de/haftungsausschluss",
+                      "/en/impressum", "/en/datenschutz", "/en/haftungsausschluss"]) {
+    test(`${path} carries none`, async ({page}) => {
+      await page.goto(path);
+      const body = await page.locator("main").innerText();
+
+      for (const token of FORBIDDEN) {
+        expect(body, `${path} contains "${token}"`).not.toContain(token);
+      }
+    });
+  }
+});
+
+test.describe("German standard", () => {
+  /**
+   * Section headings are styled `text-transform: uppercase`, and `innerText`
+   * returns text as rendered - so these compare case-insensitively. Whether a
+   * heading is shouted is a design decision; whether it is present is not.
+   */
+  async function text(page: Page, path: string): Promise<string> {
+    await page.goto(path);
+    return (await page.locator("main").innerText()).toLowerCase();
+  }
+
+  function expectAll(body: string, path: string, phrases: string[]) {
+    for (const phrase of phrases) {
+      expect(body, `${path} is missing: ${phrase}`).toContain(
+        phrase.toLowerCase(),
+      );
+    }
+  }
+
+  test("the imprint covers what § 5 DDG asks for", async ({page}) => {
+    const body = await text(page, "/de/impressum");
+
+    expectAll(body, "/de/impressum", [
+      "Angaben gemäß § 5 DDG",
+      "Diensteanbieter",
+      "Kontakt",
+      // § 36 VSBG expects a declaration either way, not silence.
+      "VSBG",
+      "Online-Streitbeilegung",
+    ]);
+  });
+
+  test("the privacy policy covers the sections a German reviewer expects", async ({
+    page,
+  }) => {
+    const body = await text(page, "/de/datenschutz");
+
+    expectAll(body, "/de/datenschutz", [
+      "Verantwortlicher",
+      "Server-Logfiles",
+      "Besondere Kategorien",
+      "Rechtsgrundlagen",
+      "Auftragsverarbeiter",
+      "Drittländer",
+      "Speicherdauer",
+      "Cookies",
+      "Verschlüsselung",
+      "Ihre Rechte",
+      "Beschwerderecht",
+      "Automatisierte Entscheidungsfindung",
+      "Minderjährige",
+      "Änderungen",
+    ]);
+  });
+
+  test("the disclaimer covers liability, links and copyright", async ({page}) => {
+    const body = await text(page, "/de/haftungsausschluss");
+
+    expectAll(body, "/de/haftungsausschluss", [
+      "Haftung für Inhalte",
+      "Haftung für Links",
+      "Urheberrecht",
+      "§ 7 Abs. 1 DDG",
+    ]);
   });
 });
