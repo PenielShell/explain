@@ -2,6 +2,7 @@
 
 import {useState} from "react";
 import {useLocale, useTranslations} from "next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 import type {LetterAnalysis} from "@/lib/letter-analysis";
 import {storePendingLetter} from "@/lib/pending-letter";
 
@@ -87,7 +88,10 @@ export default function SaveLetter({
       >
         <h2 className="text-base font-semibold">{t("sent")}</h2>
         <p className="mt-2 text-base/relaxed text-ink-soft">
-          {t("sentDetail", {email: state.email})}
+          {t("sentDetail", {
+            email: state.email,
+            minutes: MAGIC_LINK_TTL_MINUTES,
+          })}
         </p>
       </section>
     );

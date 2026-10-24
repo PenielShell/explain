@@ -2,6 +2,7 @@
 
 import {useState} from "react";
 import {useLocale, useTranslations} from "next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 
 export default function SignInForm({
   next,
@@ -71,7 +72,7 @@ export default function SignInForm({
         role="status"
         className="rounded-xl border-2 border-black/10 p-5 text-sm/relaxed dark:border-white/15"
       >
-        {t("sentDetail", {email})}
+        {t("sentDetail", {email, minutes: MAGIC_LINK_TTL_MINUTES})}
       </p>
     );
   }
