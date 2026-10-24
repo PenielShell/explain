@@ -146,7 +146,7 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "signInTitle": "Sign in",
-    "signInPrompt": "Enter your email and we'll send you a link. No password to remember.",
+    "signInPrompt": "Sign in to see your saved letters. Use a password, or have a link emailed to you.",
     "signedIn": "Signed in",
     "savedTitle": "Letter saved",
     "savedDetail": "It's in your archive.",
@@ -161,7 +161,15 @@
     "link": "That link didn't work. It may have expired — request a new one.",
     "saveFailed": "We couldn't save the letter. Please try again.",
     "generic": "Something went wrong. Please try again.",
-    "emailRateLimited": "We can only send a few sign in emails an hour at the moment, and that limit has been reached. Please try again later. Your letter is kept on this device in the meantime."
+    "emailRateLimited": "We can only send a few sign in emails an hour at the moment, and that limit has been reached. Please try again later. Your letter is kept on this device in the meantime.",
+    "invalidCredentials": "That email address and password do not match an account.",
+    "emailNotConfirmed": "Your account is not confirmed yet. Open the confirmation link we emailed you, or ask for a new sign-in link.",
+    "passwordTooShort": "That password is too short.",
+    "passwordTooLong": "That password is too long. Passwords are limited to 72 bytes.",
+    "passwordTooCommon": "That password is too easy to guess. Please choose another.",
+    "passwordRejected": "That password was rejected. Please choose another.",
+    "signUpFailed": "We couldn't create the account. Please try again.",
+    "noAuth": "Accounts are not available at the moment."
   },
   "Archive": {
     "title": "My letters",
@@ -255,5 +263,22 @@
     "requestNew": "Send me a new link",
     "backHome": "Back to the start",
     "tip": "Open the new link on the same device you requested it from."
+  },
+  "Password": {
+    "methodLabel": "How to sign in",
+    "methodPassword": "With a password",
+    "methodLink": "With an email link",
+    "modeLabel": "Sign in or create an account",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "emailLabel": "Your email address",
+    "passwordLabel": "Your password",
+    "passwordHint": "At least {count} characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signInAction": "Sign in",
+    "createAccount": "Create account",
+    "working": "One moment…",
+    "confirmSent": "Almost there. We sent a confirmation link to {email}. Open it and your account is ready — then you can sign in with your password."
   }
 }

@@ -146,7 +146,7 @@
     "signIn": "Anmelden",
     "signOut": "Abmelden",
     "signInTitle": "Anmelden",
-    "signInPrompt": "Geben Sie Ihre E-Mail-Adresse ein, wir senden Ihnen einen Link. Kein Passwort nötig.",
+    "signInPrompt": "Melden Sie sich an, um Ihre gespeicherten Briefe zu sehen. Mit Passwort oder mit einem Link per E-Mail.",
     "signedIn": "Angemeldet",
     "savedTitle": "Brief gespeichert",
     "savedDetail": "Er liegt in Ihrem Archiv.",
@@ -161,7 +161,15 @@
     "link": "Dieser Link hat nicht funktioniert. Er ist möglicherweise abgelaufen – fordern Sie einen neuen an.",
     "saveFailed": "Wir konnten den Brief nicht speichern. Bitte versuchen Sie es erneut.",
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    "emailRateLimited": "Wir können zurzeit nur wenige Anmeldemails pro Stunde versenden, und dieses Limit ist erreicht. Bitte versuchen Sie es später noch einmal. Ihr Brief bleibt so lange auf diesem Gerät gespeichert."
+    "emailRateLimited": "Wir können zurzeit nur wenige Anmeldemails pro Stunde versenden, und dieses Limit ist erreicht. Bitte versuchen Sie es später noch einmal. Ihr Brief bleibt so lange auf diesem Gerät gespeichert.",
+    "invalidCredentials": "Diese E-Mail-Adresse und dieses Passwort passen zu keinem Konto.",
+    "emailNotConfirmed": "Ihr Konto ist noch nicht bestätigt. Öffnen Sie den Bestätigungslink aus unserer E-Mail oder lassen Sie sich einen neuen Anmeldelink schicken.",
+    "passwordTooShort": "Dieses Passwort ist zu kurz.",
+    "passwordTooLong": "Dieses Passwort ist zu lang. Passwörter dürfen höchstens 72 Byte haben.",
+    "passwordTooCommon": "Dieses Passwort ist zu leicht zu erraten. Bitte wählen Sie ein anderes.",
+    "passwordRejected": "Dieses Passwort wurde abgelehnt. Bitte wählen Sie ein anderes.",
+    "signUpFailed": "Das Konto konnte nicht angelegt werden. Bitte versuchen Sie es erneut.",
+    "noAuth": "Konten sind im Moment nicht verfügbar."
   },
   "Archive": {
     "title": "Meine Briefe",
@@ -255,5 +263,22 @@
     "requestNew": "Neuen Link senden",
     "backHome": "Zurück zum Anfang",
     "tip": "Öffnen Sie den neuen Link auf dem Gerät, von dem Sie ihn angefordert haben."
+  },
+  "Password": {
+    "methodLabel": "Wie möchten Sie sich anmelden?",
+    "methodPassword": "Mit Passwort",
+    "methodLink": "Mit E-Mail-Link",
+    "modeLabel": "Anmelden oder Konto anlegen",
+    "signIn": "Anmelden",
+    "signUp": "Konto anlegen",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "passwordLabel": "Ihr Passwort",
+    "passwordHint": "Mindestens {count} Zeichen.",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "signInAction": "Anmelden",
+    "createAccount": "Konto anlegen",
+    "working": "Einen Moment…",
+    "confirmSent": "Fast fertig. Wir haben einen Bestätigungslink an {email} geschickt. Öffnen Sie ihn, dann ist Ihr Konto bereit — danach können Sie sich mit Ihrem Passwort anmelden."
   }
 }

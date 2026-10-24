@@ -1,6 +1,6 @@
 import {getTranslations} from "next-intl/server";
 import {redirect} from "next/navigation";
-import SignInForm from "@/components/sign-in-form";
+import AuthPanel from "@/components/auth-panel";
 import {getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +38,7 @@ export default async function SignInPage({
         </p>
 
         <div className="mt-8">
-          <SignInForm next={next ?? "/letters"} linkError={error === "link"} />
+          <AuthPanel next={next ?? "/letters"} linkError={error === "link"} />
         </div>
       </div>
     </main>
