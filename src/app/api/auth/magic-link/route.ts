@@ -1,3 +1,4 @@
+import {SENT_AT_PARAM} from "@/lib/auth-links";
 import {createServerSupabase, isAuthConfigured} from "@/lib/supabase-server";
 import {routing} from "@/i18n/routing";
 
@@ -45,7 +46,9 @@ export async function POST(request: Request) {
   const {error} = await supabase.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: `${origin}/auth/confirm?locale=${locale}&next=${encodeURIComponent(next)}`,
+      // The send time rides along so the callback can tell an expired link
+      // from a broken one and say which. See `src/lib/auth-links.ts`.
+      emailRedirectTo: `${origin}/auth/confirm?locale=${locale}&next=${encodeURIComponent(next)}&${SENT_AT_PARAM}=${Date.now()}`,
     },
   });
 

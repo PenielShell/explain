@@ -1,6 +1,7 @@
 import {createServerClient} from "@supabase/ssr";
 import {cookies} from "next/headers";
 import {NextResponse, type NextRequest} from "next/server";
+import {SENT_AT_PARAM, isLinkExpired} from "@/lib/auth-links";
 import {routing} from "@/i18n/routing";
 
 /**
@@ -39,7 +40,19 @@ export async function GET(request: NextRequest) {
   const failure = (reason: string) =>
     NextResponse.redirect(`${origin}/${locale}/sign-in?error=${reason}`);
 
+  // Its own page, not an error on the sign-in form: "your link ran out" is a
+  // different thing from "that link was broken", and the reader can only act
+  // on the first if we say so.
+  const expired = () =>
+    NextResponse.redirect(
+      `${origin}/${locale}/link-expired?next=${encodeURIComponent(destination)}`,
+    );
+
   if (!code && !tokenHash) return failure("link");
+
+  // Checked before the exchange, so a stale link costs nothing and gets a
+  // definite answer rather than Supabase's "invalid or has expired".
+  if (isLinkExpired(searchParams.get(SENT_AT_PARAM))) return expired();
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
@@ -72,6 +85,13 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     console.error("[auth] could not establish a session:", error.message);
+
+    // Supabase says "Email link is invalid or has expired" for both, so a
+    // link that got past the stamp check and still fails this way is treated
+    // as expired: it is far the likelier of the two, and the page offers a
+    // fresh link either way.
+    if (/expired/i.test(error.message)) return expired();
+
     return failure("link");
   }
 

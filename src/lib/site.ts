@@ -16,7 +16,12 @@ export const SITE_ORIGIN =
 export const SITE_NAME = "Explain";
 
 /** Pages behind a login, which must never be indexed. */
-export const PRIVATE_PATHS = ["/letters", "/account", "/sign-in"];
+export const PRIVATE_PATHS = [
+  "/letters",
+  "/account",
+  "/sign-in",
+  "/link-expired",
+];
 
 /**
  * `hreflang` alternates for one path.

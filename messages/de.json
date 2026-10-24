@@ -142,7 +142,7 @@
     "sendLink": "Link per E-Mail senden",
     "sending": "Wird gesendet…",
     "sent": "Prüfen Sie Ihre E-Mails",
-    "sentDetail": "Wir haben einen Anmeldelink an {email} gesendet. Öffnen Sie ihn auf diesem Gerät, dann wird Ihr Brief gespeichert.",
+    "sentDetail": "Wir haben einen Anmeldelink an {email} geschickt. Öffnen Sie ihn innerhalb von {minutes} Minuten auf diesem Gerät, dann wird Ihr Brief gespeichert.",
     "signIn": "Anmelden",
     "signOut": "Abmelden",
     "signInTitle": "Anmelden",
@@ -246,5 +246,14 @@
       "city": "Ort",
       "email": "E-Mail-Adresse"
     }
+  },
+  "LinkExpired": {
+    "eyebrow": "Link abgelaufen",
+    "title": "Dieser Anmeldelink ist abgelaufen",
+    "body": "Anmeldelinks sind {minutes} Minuten gültig. Der Link, den Sie gerade geöffnet haben, gilt deshalb nicht mehr. Das passiert auch, wenn der Link schon einmal benutzt wurde.",
+    "reassurance": "Es ist nichts verloren. Fordern Sie einen neuen Link an; er bringt Sie dorthin, wohin dieser Link geführt hätte.",
+    "requestNew": "Neuen Link senden",
+    "backHome": "Zurück zum Anfang",
+    "tip": "Öffnen Sie den neuen Link auf dem Gerät, von dem Sie ihn angefordert haben."
   }
 }

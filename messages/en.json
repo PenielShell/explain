@@ -142,7 +142,7 @@
     "sendLink": "Email me a link",
     "sending": "Sending…",
     "sent": "Check your email",
-    "sentDetail": "We sent a sign-in link to {email}. Open it on this device and your letter will be saved.",
+    "sentDetail": "We sent a sign-in link to {email}. Open it within {minutes} minutes on this device and your letter will be saved.",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "signInTitle": "Sign in",
@@ -246,5 +246,14 @@
       "city": "city",
       "email": "email address"
     }
+  },
+  "LinkExpired": {
+    "eyebrow": "Link expired",
+    "title": "That sign-in link has expired",
+    "body": "Sign-in links last {minutes} minutes, so the one you just opened is no longer valid. This also happens if the link has already been used once.",
+    "reassurance": "Nothing is lost. Request a new link and it will take you where this one was going.",
+    "requestNew": "Send me a new link",
+    "backHome": "Back to the start",
+    "tip": "Open the new link on the same device you requested it from."
   }
 }

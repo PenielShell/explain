@@ -1,7 +1,7 @@
 import {createServerClient} from "@supabase/ssr";
 import {hasLocale} from "next-intl";
 import createMiddleware from "next-intl/middleware";
-import type {NextRequest} from "next/server";
+import {NextResponse, type NextRequest} from "next/server";
 import {routing} from "./i18n/routing";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -20,6 +20,23 @@ export default async function proxy(request: NextRequest) {
     : routing.defaultLocale;
 
   request.headers.set("x-app-locale", locale);
+
+  // A sign-in link can arrive on the wrong path. Supabase falls back to the
+  // project's Site URL whenever `emailRedirectTo` is not in its allowed
+  // redirect list, which drops the reader on the start page with the code
+  // still in the query string and no session - the link appears to do
+  // nothing. Forward it to the callback so it works regardless.
+  const params = request.nextUrl.searchParams;
+  if (params.has("code") || params.has("token_hash")) {
+    const callback = request.nextUrl.clone();
+    callback.pathname = "/auth/confirm";
+    // The callback needs a locale; the one in the path is the best guess when
+    // Supabase dropped the original query string.
+    if (!callback.searchParams.has("locale")) {
+      callback.searchParams.set("locale", locale);
+    }
+    return NextResponse.redirect(callback);
+  }
 
   const response = handleI18nRouting(request);
 
