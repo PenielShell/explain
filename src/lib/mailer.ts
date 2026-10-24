@@ -26,7 +26,12 @@ export function isMailerConfigured(): boolean {
  * than leaving it to be discovered when a reader misses a deadline.
  */
 export function isUsingTestSender(): boolean {
-  return (process.env.REMINDER_FROM ?? "").trim().endsWith("@resend.dev");
+  // REMINDER_FROM may be a bare address or the `Name <addr>` form, so match
+  // the address itself. Checking the whole string would miss
+  // `Explain <onboarding@resend.dev>` and silence the warning.
+  const from = (process.env.REMINDER_FROM ?? "").trim();
+  const address = from.match(/<([^>]+)>/)?.[1] ?? from;
+  return address.trim().toLowerCase().endsWith("@resend.dev");
 }
 
 export async function sendEmail({

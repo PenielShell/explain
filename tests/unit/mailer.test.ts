@@ -26,6 +26,18 @@ describe("isUsingTestSender", () => {
     expect(isUsingTestSender()).toBe(true);
   });
 
+  it("sees through the `Name <addr>` form", () => {
+    // The warning has to survive a display name, or wrapping the test address
+    // in one would silently turn it off.
+    process.env.REMINDER_FROM = "Explain <onboarding@resend.dev>";
+    expect(isUsingTestSender()).toBe(true);
+  });
+
+  it("accepts a verified sender written the same way", () => {
+    process.env.REMINDER_FROM = "Explain <reminders@mail.iexplain.xyz>";
+    expect(isUsingTestSender()).toBe(false);
+  });
+
   it("accepts a real sending domain", () => {
     process.env.REMINDER_FROM = "reminders@explain.de";
     expect(isUsingTestSender()).toBe(false);
