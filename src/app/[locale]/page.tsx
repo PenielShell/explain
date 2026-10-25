@@ -24,6 +24,7 @@ export default function HomePage() {
   const t = useTranslations("HomePage");
   const tNav = useTranslations("Nav");
   const tFeatures = useTranslations("Features");
+  const tAuth = useTranslations("Auth");
 
   return (
     <>
@@ -35,14 +36,14 @@ export default function HomePage() {
       </a>
 
       {/* The masthead sits on the desk, not on the paper. */}
-      <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 py-6">
+      <header className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-6">
         <span className="flex items-center gap-2.5">
           <Logo className="size-6 shrink-0" />
           <span className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
             Explain
           </span>
         </span>
-        <nav className="flex items-center gap-5">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5">
           <a
             className="hidden font-mono text-xs uppercase tracking-wider text-paper/60 transition-colors hover:text-paper sm:block"
             href="#features"
@@ -55,6 +56,14 @@ export default function HomePage() {
           >
             {tNav("docs")}
           </a>
+          {/* A returning reader needs this before they need anything else on
+              the page, so it sits in the masthead rather than below. */}
+          <Link
+            className="font-mono text-xs uppercase tracking-wider text-paper/80 underline decoration-dotted underline-offset-4 transition-colors hover:text-paper"
+            href="/sign-in"
+          >
+            {tAuth("signIn")}
+          </Link>
           <LocaleSwitcher />
         </nav>
       </header>
@@ -86,6 +95,19 @@ export default function HomePage() {
               {t("secondaryCta")}
             </a>
           </div>
+
+          {/* An email and a password, so getting back to a saved letter does
+              not depend on an emailed link arriving and still being valid. */}
+          <p className="mt-6 text-base/relaxed text-ink-soft">
+            <Link
+              href={{pathname: "/sign-in", query: {mode: "signup"}}}
+              className="underline decoration-dotted underline-offset-4 transition-colors hover:text-stamp"
+            >
+              {t("createAccount")}
+            </Link>
+            {" — "}
+            {t("accountWhy")}
+          </p>
 
           <hr className="ink-rule mt-12" />
 

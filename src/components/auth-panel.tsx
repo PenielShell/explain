@@ -19,15 +19,20 @@ type Method = "password" | "link";
 export default function AuthPanel({
   next,
   linkError,
+  startInSignUp,
 }: {
   next: string;
   linkError?: boolean;
+  startInSignUp?: boolean;
 }) {
   const t = useTranslations("Password");
 
   // A reader sent here by a failed link is here because of a link, so that is
-  // the method to start on.
-  const [method, setMethod] = useState<Method>(linkError ? "link" : "password");
+  // the method to start on - unless they came to open an account, which is a
+  // password by definition.
+  const [method, setMethod] = useState<Method>(
+    linkError && !startInSignUp ? "link" : "password",
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -54,7 +59,7 @@ export default function AuthPanel({
       </div>
 
       {method === "password" ? (
-        <PasswordForm next={next} />
+        <PasswordForm next={next} startInSignUp={startInSignUp} />
       ) : (
         <SignInForm next={next} linkError={linkError} />
       )}

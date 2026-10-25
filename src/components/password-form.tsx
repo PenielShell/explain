@@ -27,13 +27,19 @@ type ErrorKey =
  * common - one ends by telling you to go and read your email, the other by
  * navigating.
  */
-export default function PasswordForm({next}: {next: string}) {
+export default function PasswordForm({
+  next,
+  startInSignUp,
+}: {
+  next: string;
+  startInSignUp?: boolean;
+}) {
   const t = useTranslations("Password");
   const tError = useTranslations("AuthError");
   const locale = useLocale();
   const router = useRouter();
 
-  const [mode, setMode] = useState<Mode>("signIn");
+  const [mode, setMode] = useState<Mode>(startInSignUp ? "signUp" : "signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [reveal, setReveal] = useState(false);

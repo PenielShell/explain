@@ -14,7 +14,9 @@
     "subtitle": "Explain réécrit les textes denses en explications claires et structurées. Dans la langue de votre lecteur.",
     "primaryCta": "Commencer",
     "secondaryCta": "Voir comment ça marche",
-    "lastUpdated": "Dernière mise à jour : {date, date, long}"
+    "lastUpdated": "Dernière mise à jour : {date, date, long}",
+    "createAccount": "Créer un compte",
+    "accountWhy": "Vous avez déjà enregistré des courriers ? Connectez-vous pour les relire."
   },
   "Features": {
     "heading": "Ce que fait Explain",

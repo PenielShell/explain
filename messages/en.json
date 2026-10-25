@@ -14,7 +14,9 @@
     "subtitle": "Explain rewrites dense material into clear, structured explanations. In your reader's language.",
     "primaryCta": "Get started",
     "secondaryCta": "See how it works",
-    "lastUpdated": "Last updated {date, date, long}"
+    "lastUpdated": "Last updated {date, date, long}",
+    "createAccount": "Create an account",
+    "accountWhy": "Already saved letters? Sign in to read them again."
   },
   "Features": {
     "heading": "What it does",

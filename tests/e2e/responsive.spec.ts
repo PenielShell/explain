@@ -9,7 +9,19 @@ import {expect, test} from "@playwright/test";
  * reports which element is responsible so the failure is actionable.
  */
 const WIDTHS = [320, 360, 390, 414, 768, 1024, 1280, 1536];
-const PAGES = ["/en", "/de", "/en/letters/new", "/de/letters/new", "/en/sign-in"];
+// Every locale's home page, because the masthead holds translated labels and
+// the longest of them decides whether the row fits: "Iniciar sesión" is more
+// than twice "Sign in". Checking only English would pass while Spanish broke.
+const PAGES = [
+  "/en",
+  "/de",
+  "/es",
+  "/fr",
+  "/en/letters/new",
+  "/de/letters/new",
+  "/en/sign-in",
+  "/es/sign-in",
+];
 
 test("no page scrolls sideways at any width", async ({page}) => {
   const problems: string[] = [];

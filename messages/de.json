@@ -14,7 +14,9 @@
     "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um. In der Sprache deiner Leser.",
     "primaryCta": "Jetzt starten",
     "secondaryCta": "So funktioniert's",
-    "lastUpdated": "Zuletzt aktualisiert am {date, date, long}"
+    "lastUpdated": "Zuletzt aktualisiert am {date, date, long}",
+    "createAccount": "Konto anlegen",
+    "accountWhy": "Schon Briefe gespeichert? Melden Sie sich an, um sie wieder zu lesen."
   },
   "Features": {
     "heading": "Was die App kann",

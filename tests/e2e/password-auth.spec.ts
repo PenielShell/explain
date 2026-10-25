@@ -251,3 +251,71 @@ test.describe("in German", () => {
     );
   });
 });
+
+test.describe("reaching an account from the start page", () => {
+  test("the start page offers sign-in and account creation", async ({page}) => {
+    await page.goto("/en");
+
+    await expect(page.getByRole("link", {name: /^sign in$/i})).toBeVisible();
+    await expect(
+      page.getByRole("link", {name: /create an account/i}),
+    ).toBeVisible();
+  });
+
+  test("create an account lands on the account form, not sign-in", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    await page.getByRole("link", {name: /create an account/i}).click();
+
+    await page.waitForURL(/\/en\/sign-in\?mode=signup/);
+    // The promise the link made: the form open on it is account creation.
+    await expect(
+      page.getByRole("button", {name: /create account/i}).last(),
+    ).toBeVisible();
+    await expect(page.getByLabel(/password/i)).toHaveAttribute(
+      "autocomplete",
+      "new-password",
+    );
+  });
+
+  test("sign in from the masthead reaches the password form", async ({page}) => {
+    await page.goto("/en");
+
+    await page.getByRole("link", {name: /^sign in$/i}).click();
+
+    await page.waitForURL(/\/en\/sign-in/);
+    await expect(page.getByLabel(/password/i)).toHaveAttribute(
+      "autocomplete",
+      "current-password",
+    );
+  });
+
+  test("the signup link keeps the reader's language", async ({page}) => {
+    await page.goto("/de");
+
+    await page.getByRole("link", {name: /konto anlegen/i}).click();
+
+    await page.waitForURL(/\/de\/sign-in\?mode=signup/);
+    await expect(page.getByLabel("Ihr Passwort")).toBeVisible();
+  });
+
+  test("a failed link still opens the link form, not signup", async ({page}) => {
+    // ?mode=signup is absent here, so the failed-link case keeps precedence.
+    await page.goto("/en/sign-in?error=link");
+
+    await expect(page.getByLabel(/password/i)).toHaveCount(0);
+  });
+
+  test("but signup wins when both are present", async ({page}) => {
+    // Someone who asked to open an account should get that form even if they
+    // arrived via a link that had already expired.
+    await page.goto("/en/sign-in?error=link&mode=signup");
+
+    await expect(page.getByLabel(/password/i)).toHaveAttribute(
+      "autocomplete",
+      "new-password",
+    );
+  });
+});

@@ -14,7 +14,9 @@
     "subtitle": "Explain reescribe textos densos y los convierte en explicaciones claras y ordenadas. En el idioma de quien lee.",
     "primaryCta": "Empezar",
     "secondaryCta": "Ver cómo funciona",
-    "lastUpdated": "Última actualización: {date, date, long}"
+    "lastUpdated": "Última actualización: {date, date, long}",
+    "createAccount": "Crear una cuenta",
+    "accountWhy": "¿Ya has guardado cartas? Inicia sesión para volver a leerlas."
   },
   "Features": {
     "heading": "Qué hace",

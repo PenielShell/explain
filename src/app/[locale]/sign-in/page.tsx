@@ -16,10 +16,10 @@ export default async function SignInPage({
   searchParams,
 }: {
   params: Promise<{locale: string}>;
-  searchParams: Promise<{next?: string; error?: string}>;
+  searchParams: Promise<{next?: string; error?: string; mode?: string}>;
 }) {
   const {locale} = await params;
-  const {next, error} = await searchParams;
+  const {next, error, mode} = await searchParams;
 
   // Already signed in: nothing to do here.
   const user = await getCurrentUser();
@@ -38,7 +38,13 @@ export default async function SignInPage({
         </p>
 
         <div className="mt-8">
-          <AuthPanel next={next ?? "/letters"} linkError={error === "link"} />
+          <AuthPanel
+            next={next ?? "/letters"}
+            linkError={error === "link"}
+            // `?mode=signup` arrives from the start page, so that link opens
+            // on the form it promised rather than on sign-in.
+            startInSignUp={mode === "signup"}
+          />
         </div>
       </div>
     </main>
