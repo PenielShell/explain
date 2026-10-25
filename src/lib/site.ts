@@ -15,6 +15,31 @@ export const SITE_ORIGIN =
 
 export const SITE_NAME = "Explain";
 
+/**
+ * Open Graph wants a language_TERRITORY tag, which a bare locale code is not.
+ *
+ * A locale with no entry falls back to the default locale's tag rather than to
+ * a guess, so adding a language without adding it here is visible as the wrong
+ * label rather than as a malformed one.
+ */
+const OG_LOCALES: Record<string, string> = {
+  en: "en_US",
+  de: "de_DE",
+  es: "es_ES",
+  fr: "fr_FR",
+};
+
+export function openGraphLocale(locale: string): string {
+  return OG_LOCALES[locale] ?? OG_LOCALES[routing.defaultLocale];
+}
+
+/** The other locales' Open Graph tags, for `alternateLocale`. */
+export function openGraphAlternates(locale: string): string[] {
+  return routing.locales
+    .filter((other) => other !== locale)
+    .map((other) => openGraphLocale(other));
+}
+
 /** Pages behind a login, which must never be indexed. */
 export const PRIVATE_PATHS = [
   "/letters",

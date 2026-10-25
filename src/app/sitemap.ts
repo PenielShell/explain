@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.8,
       // Every entry declares its siblings, so the locales are understood as
-      // one page in two languages rather than two competing pages.
+      // one page in several languages rather than as competing pages.
       alternates: {languages: languageAlternates(path)},
     })),
   );

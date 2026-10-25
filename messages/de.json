@@ -61,7 +61,7 @@
   },
   "LocaleSwitcher": {
     "label": "Sprache",
-    "locale": "{locale, select, en {English} de {Deutsch} other {Unbekannt}}"
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Unbekannt}}"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",

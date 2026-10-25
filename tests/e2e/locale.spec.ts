@@ -43,11 +43,19 @@ test.describe("locale routing", () => {
     ).toBeVisible();
   });
 
-  test("offers both languages under their native names", async ({page}) => {
+  test("offers every language under its native name", async ({page}) => {
     await page.goto("/en");
 
     const options = page.getByRole("combobox").locator("option");
-    await expect(options).toHaveText(["English", "Deutsch"]);
+
+    // Endonyms, so a reader recognises their language while the UI is still
+    // in one they do not read.
+    await expect(options).toHaveText([
+      "English",
+      "Deutsch",
+      "Español",
+      "Français",
+    ]);
   });
 });
 
@@ -63,7 +71,9 @@ test.describe("German browser", () => {
 });
 
 test.describe("unsupported browser language", () => {
-  test.use({locale: "fr-FR"});
+  // Must be a language the app does not serve. This said fr-FR until French
+  // was added, at which point it was asserting the opposite of its name.
+  test.use({locale: "ja-JP"});
 
   test("falls back to the default locale", async ({page}) => {
     await page.goto("/");

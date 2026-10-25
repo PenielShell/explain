@@ -1,6 +1,8 @@
 import {describe, expect, it} from "vitest";
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
+import es from "../../messages/es.json";
+import fr from "../../messages/fr.json";
 
 /**
  * Structural checks on the two message catalogues.
@@ -63,7 +65,20 @@ function placeholders(message: string): Set<string> {
 }
 
 const english = flatten(en as Tree);
-const german = flatten(de as Tree);
+
+/**
+ * Every translation, checked against English.
+ *
+ * Adding a language means adding it here. Comparing only two catalogues let a
+ * third drift unnoticed, which is exactly the failure these tests exist for.
+ */
+const translations = {
+  de: flatten(de as Tree),
+  es: flatten(es as Tree),
+  fr: flatten(fr as Tree),
+};
+
+const everyCatalogue = [["en", english], ...Object.entries(translations)] as const;
 
 describe("reading placeholders out of a message", () => {
   // Without these, a scanner that quietly found nothing would make the parity
@@ -111,25 +126,29 @@ describe("reading placeholders out of a message", () => {
 });
 
 describe("the message catalogues", () => {
-  it("have the same keys", () => {
-    expect([...german.keys()].sort()).toEqual([...english.keys()].sort());
+  it.each(Object.keys(translations))("%s has the same keys as English", (locale) => {
+    const mine = translations[locale as keyof typeof translations];
+
+    expect([...mine.keys()].sort()).toEqual([...english.keys()].sort());
   });
 
-  it("expect the same placeholders in both languages", () => {
+  it("expect the same placeholders in every language", () => {
     // A translation that drops {minutes} renders the key path instead of the
     // sentence, in that language only - so it survives every test written
-    // against the other one.
+    // against another one.
     const drift: string[] = [];
 
-    for (const [key, message] of english) {
-      const other = german.get(key);
-      if (other === undefined) continue;
+    for (const [locale, catalogue] of Object.entries(translations)) {
+      for (const [key, message] of english) {
+        const other = catalogue.get(key);
+        if (other === undefined) continue;
 
-      const mine = [...placeholders(message)].sort();
-      const theirs = [...placeholders(other)].sort();
+        const mine = [...placeholders(message)].sort();
+        const theirs = [...placeholders(other)].sort();
 
-      if (mine.join(",") !== theirs.join(",")) {
-        drift.push(`${key}: en {${mine}} vs de {${theirs}}`);
+        if (mine.join(",") !== theirs.join(",")) {
+          drift.push(`${key}: en {${mine}} vs ${locale} {${theirs}}`);
+        }
       }
     }
 
@@ -137,10 +156,13 @@ describe("the message catalogues", () => {
   });
 
   it("leave no message empty", () => {
-    const empty = [...english]
-      .concat([...german])
-      .filter(([, message]) => message.trim() === "")
-      .map(([key]) => key);
+    const empty: string[] = [];
+
+    for (const [locale, catalogue] of everyCatalogue) {
+      for (const [key, message] of catalogue) {
+        if (message.trim() === "") empty.push(`${locale}:${key}`);
+      }
+    }
 
     expect(empty).toEqual([]);
   });
@@ -148,12 +170,29 @@ describe("the message catalogues", () => {
   it("leave no unclosed placeholder", () => {
     const broken: string[] = [];
 
-    for (const [key, message] of [...english, ...german]) {
-      const opens = (message.match(/\{/g) ?? []).length;
-      const closes = (message.match(/\}/g) ?? []).length;
-      if (opens !== closes) broken.push(key);
+    for (const [locale, catalogue] of everyCatalogue) {
+      for (const [key, message] of catalogue) {
+        const opens = (message.match(/\{/g) ?? []).length;
+        const closes = (message.match(/\}/g) ?? []).length;
+        if (opens !== closes) broken.push(`${locale}:${key}`);
+      }
     }
 
     expect(broken).toEqual([]);
+  });
+
+  it("name every locale in each catalogue's language switcher", () => {
+    // The switcher lists all four languages in all four languages. A locale
+    // missing a branch falls through to "Unknown", which is how a language
+    // quietly disappears from the switcher it should appear in.
+    for (const [locale, catalogue] of everyCatalogue) {
+      const message = catalogue.get("LocaleSwitcher.locale") ?? "";
+
+      for (const named of ["en", "de", "es", "fr"]) {
+        expect(message, `${locale} omits ${named}`).toMatch(
+          new RegExp(`\\b${named}\\s*\\{`),
+        );
+      }
+    }
   });
 });

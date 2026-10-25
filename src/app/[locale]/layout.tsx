@@ -10,6 +10,8 @@ import {
   SITE_ORIGIN,
   canonicalUrl,
   languageAlternates,
+  openGraphAlternates,
+  openGraphLocale,
 } from "@/lib/site";
 import "../globals.css";
 
@@ -86,10 +88,8 @@ export async function generateMetadata({
       title: `${title}: ${home("title")}`,
       description,
       url: canonicalUrl(resolved),
-      locale: resolved === "de" ? "de_DE" : "en_US",
-      alternateLocale: routing.locales
-        .filter((other) => other !== resolved)
-        .map((other) => (other === "de" ? "de_DE" : "en_US")),
+      locale: openGraphLocale(resolved),
+      alternateLocale: openGraphAlternates(resolved),
     },
     twitter: {
       card: "summary_large_image",

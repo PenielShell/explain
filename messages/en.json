@@ -61,7 +61,7 @@
   },
   "LocaleSwitcher": {
     "label": "Language",
-    "locale": "{locale, select, en {English} de {Deutsch} other {Unknown}}"
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Unknown}}"
   },
   "NotFound": {
     "title": "Page not found",
@@ -240,12 +240,12 @@
     "typeToConfirm": "Type {word} to confirm"
   },
   "Legal": {
-    "impressum": "Imprint",
+    "impressum": "Legal notice",
     "privacy": "Privacy",
     "disclaimer": "Disclaimer",
     "updated": "Last updated {date, date, long}",
     "incompleteTitle": "This page is not finished",
-    "incompleteBody": "The postal address required by § 5 DDG has not been filled in yet. Until it is, this page does not meet the German imprint requirement and is excluded from search engines.",
+    "incompleteBody": "The provider details the law requires of us have not been filled in yet. Until they are, this page does not meet that requirement and is excluded from search engines.",
     "incompleteFields": "Still missing: {fields}",
     "field": {
       "name": "name",

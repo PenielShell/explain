@@ -1,0 +1,284 @@
+{
+  "Metadata": {
+    "title": "Explain",
+    "description": "Convierte textos densos en explicaciones que cualquiera puede seguir."
+  },
+  "Nav": {
+    "skipToContent": "Ir al contenido",
+    "features": "Funciones",
+    "docs": "Documentación"
+  },
+  "HomePage": {
+    "eyebrow": "Ahora en acceso anticipado",
+    "title": "Haz que lo difícil se lea fácil",
+    "subtitle": "Explain reescribe textos densos y los convierte en explicaciones claras y ordenadas. En el idioma de quien lee.",
+    "primaryCta": "Empezar",
+    "secondaryCta": "Ver cómo funciona",
+    "lastUpdated": "Última actualización: {date, date, long}"
+  },
+  "Features": {
+    "heading": "Qué hace",
+    "clarity": {
+      "title": "Lenguaje claro",
+      "description": "La jerga se sustituye por palabras que quien lee ya conoce, sin perder precisión."
+    },
+    "structure": {
+      "title": "Estructura real",
+      "description": "Los textos largos se convierten en secciones, resúmenes y ejemplos que de verdad se pueden hojear."
+    },
+    "languages": {
+      "title": "Cualquier idioma",
+      "description": "La interfaz y tu contenido viajan juntos. Las traducciones están integradas desde el primer día."
+    },
+    "photo": {
+      "title": "Foto o PDF",
+      "description": "Fotografía la carta con el móvil o sube un PDF. La leemos y te decimos qué significa."
+    },
+    "deadlines": {
+      "title": "Avisos de plazos",
+      "description": "Localizamos la fecha, la ponemos arriba en rojo y te escribimos 7 días y 2 días antes de que venza."
+    },
+    "sources": {
+      "title": "Fuentes oficiales",
+      "description": "Cada paso cita la página oficial de la que proviene. Cuando no hay nada oficial que lo cubra, lo decimos en lugar de improvisar."
+    },
+    "drafts": {
+      "title": "Borradores de respuesta",
+      "description": "Una respuesta neutra escrita para ti, junto a su traducción, para que la revises antes de enviarla."
+    },
+    "archive": {
+      "title": "Tu archivo",
+      "description": "Cada carta que guardas se agrupa por remitente y se puede buscar, hasta por las palabras impresas en ella."
+    },
+    "questions": {
+      "title": "Preguntas de seguimiento",
+      "description": "Pregunta lo que quieras sobre una carta guardada. Las respuestas salen solo de esa carta y de la información oficial."
+    },
+    "privacy": {
+      "title": "Tú decides borrarlo",
+      "description": "Borra una carta o toda tu cuenta cuando quieras. No guardamos nada ni conservamos copias."
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Desconocido}}"
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "Esa página no existe o se ha movido a otro sitio.",
+    "back": "Volver al inicio"
+  },
+  "Footer": {
+    "builtWith": "Hecho con Next.js, TypeScript y Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Explicar una carta",
+    "subtitle": "Haz una foto o sube un PDF. La leemos y te decimos qué significa y qué hacer.",
+    "takePhoto": "Hacer una foto",
+    "chooseFile": "Elegir un archivo",
+    "accepted": "JPEG, PNG, WebP o PDF, hasta {megabytes} MB",
+    "selectedFile": "{name} · {size}",
+    "remove": "Quitar",
+    "analyze": "Explicar esta carta",
+    "compressing": "Preparando la imagen…",
+    "uploading": "Subiendo…",
+    "reading": "Leyendo la carta…",
+    "retrying": "La respuesta no llegó limpia. Probamos una vez más…",
+    "privacy": "Tu carta se envía a Claude para que la lea. Todavía no se guarda nada.",
+    "classifying": "Averiguando de qué tipo de carta se trata…",
+    "retrieving": "Consultando la información oficial…",
+    "back": "Volver al inicio"
+  },
+  "UploadError": {
+    "tooLarge": "Ese archivo pesa {megabytes} MB o más. Mantenlo por debajo del límite.",
+    "badType": "Podemos leer archivos JPEG, PNG, WebP y PDF.",
+    "empty": "Ese archivo está vacío.",
+    "decode": "No pudimos abrir esa imagen. Prueba a hacer la foto otra vez.",
+    "declined": "No pudimos procesar este documento.",
+    "invalidResult": "No conseguimos una respuesta clara, ni después de intentarlo dos veces.",
+    "rateLimited": "Demasiadas peticiones ahora mismo. Inténtalo en un momento.",
+    "unreachable": "No pudimos conectar con el servicio. Comprueba tu conexión.",
+    "noApiKey": "El servicio no está configurado.",
+    "generic": "Algo ha ido mal. Inténtalo de nuevo."
+  },
+  "Retake": {
+    "title": "No pudimos leer eso",
+    "tryAgain": "Hacer otra foto",
+    "tipsHeading": "Lo que suele ayudar",
+    "tipFlat": "Pon la carta plana y que ocupe todo el encuadre",
+    "tipLight": "Usa buena luz y evita sombras sobre la página",
+    "tipFocus": "No muevas el móvil hasta que el texto se vea nítido"
+  },
+  "Result": {
+    "summaryHeading": "Qué significa esto",
+    "senderHeading": "De",
+    "typeHeading": "Tipo",
+    "urgencyHeading": "Urgencia",
+    "urgency": "{level, select, none {No hay que hacer nada} low {Baja} medium {Actúa pronto} high {Actúa ya} critical {Urgente} other {Desconocida}}",
+    "deadlineHeading": "Plazo",
+    "noDeadline": "No se indica plazo",
+    "daysLeft": "{days, plural, =0 {Vence hoy} one {queda # día} other {quedan # días}}",
+    "overdue": "{days, plural, one {# día de retraso} other {# días de retraso}}",
+    "amountHeading": "Importe",
+    "referenceHeading": "Referencia",
+    "actionsHeading": "Qué hacer",
+    "actionProgress": "{done} de {total} hechos",
+    "risksHeading": "Presta atención a",
+    "risk": "{flag, select, deadline_soon {Hay un plazo que se acerca} money_owed {Se reclama dinero} legal_consequence {Ignorar esto tiene consecuencias legales} benefit_at_risk {Un pago o una prestación podría interrumpirse} appeal_window {Puedes tener un plazo limitado para oponerte} personal_data_requested {Se piden documentos o datos personales} possible_scam {Algunos detalles parecen extraños: comprueba el remitente} other {Merece una mirada más atenta}}",
+    "disclaimer": "Esta es una lectura automática de tu carta, no asesoramiento jurídico. Puede pasar cosas por alto o malinterpretarlas. Comprueba en la propia carta todo lo importante y pregunta al remitente o a un servicio de asesoramiento si tienes dudas.",
+    "startOver": "Explicar otra carta",
+    "sourcesLabel": "{count, plural, one {# fuente oficial} other {# fuentes oficiales}}",
+    "sourceCheckedOn": "comprobada el {date, date, medium}",
+    "noSourcesTitle": "No se encontró ninguna fuente oficial",
+    "noSourcesFallback": "No encontramos ninguna página oficial que cubra este tipo de carta, así que estos pasos no están respaldados por información oficial. Comprueba con el remitente todo lo importante.",
+    "stepUnsourced": "Sin fuente oficial para este paso",
+    "showSources": "Fuentes"
+  },
+  "Auth": {
+    "saveTitle": "¿Guardar esta carta?",
+    "savePrompt": "Guárdala en tu archivo y recibe un aviso antes del plazo. Te enviamos un enlace de acceso por correo, sin contraseña.",
+    "emailLabel": "Tu dirección de correo",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "sendLink": "Enviarme un enlace",
+    "sending": "Enviando…",
+    "sent": "Mira tu correo",
+    "sentDetail": "Hemos enviado un enlace de acceso a {email}. Ábrelo en este dispositivo antes de {minutes} minutos y tu carta quedará guardada.",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "signInTitle": "Iniciar sesión",
+    "signInPrompt": "Inicia sesión para ver tus cartas guardadas. Con contraseña o con un enlace por correo.",
+    "signedIn": "Sesión iniciada",
+    "savedTitle": "Carta guardada",
+    "savedDetail": "Ya está en tu archivo.",
+    "viewArchive": "Ir a mis cartas",
+    "saving": "Guardando tu carta…",
+    "notNow": "Ahora no"
+  },
+  "AuthError": {
+    "badEmail": "Eso no parece una dirección de correo.",
+    "rateLimited": "Demasiadas peticiones ahora mismo. Inténtalo en un momento.",
+    "sendFailed": "No pudimos enviar el enlace. Inténtalo de nuevo.",
+    "link": "Ese enlace no funcionó. Puede haber caducado: pide uno nuevo.",
+    "saveFailed": "No pudimos guardar la carta. Inténtalo de nuevo.",
+    "generic": "Algo ha ido mal. Inténtalo de nuevo.",
+    "emailRateLimited": "Por ahora solo podemos enviar unos pocos correos de acceso por hora, y se ha alcanzado ese límite. Inténtalo más tarde. Mientras tanto, tu carta se conserva en este dispositivo.",
+    "invalidCredentials": "Esa dirección de correo y esa contraseña no coinciden con ninguna cuenta.",
+    "emailNotConfirmed": "Tu cuenta aún no está confirmada. Abre el enlace de confirmación que te enviamos o pide un nuevo enlace de acceso.",
+    "passwordTooShort": "Esa contraseña es demasiado corta.",
+    "passwordTooLong": "Esa contraseña es demasiado larga. Las contraseñas se limitan a 72 bytes.",
+    "passwordTooCommon": "Esa contraseña es demasiado fácil de adivinar. Elige otra.",
+    "passwordRejected": "Esa contraseña fue rechazada. Elige otra.",
+    "signUpFailed": "No pudimos crear la cuenta. Inténtalo de nuevo.",
+    "noAuth": "Las cuentas no están disponibles en este momento."
+  },
+  "Archive": {
+    "title": "Mis cartas",
+    "searchLabel": "Buscar en tus cartas",
+    "searchPlaceholder": "Remitente, número de referencia o palabras de la carta",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "empty": "Todavía no has guardado ninguna carta.",
+    "emptySearch": "Nada coincide con «{query}».",
+    "explainOne": "Explicar una carta",
+    "unknownSender": "Remitente desconocido",
+    "letterCount": "{count, plural, one {# carta} other {# cartas}}",
+    "dueOn": "Vence el {date, date, medium}",
+    "noDeadline": "Sin plazo",
+    "open": "Abrir"
+  },
+  "Detail": {
+    "back": "Todas las cartas",
+    "savedOn": "Guardada el {date, date, medium}",
+    "delete": "Borrar esta carta",
+    "deleting": "Borrando…",
+    "chatTitle": "Pregunta sobre esta carta",
+    "chatPrompt": "Las preguntas se responden solo a partir de esta carta y de la información oficial.",
+    "chatPlaceholder": "¿Qué pasa si no llego a la fecha?",
+    "ask": "Preguntar",
+    "asking": "Buscando…",
+    "notAnswered": "Ni esta carta ni las fuentes oficiales responden a eso.",
+    "sourcesConsulted": "{count, plural, =0 {No coincidió ninguna fuente oficial} one {# fuente oficial consultada} other {# fuentes oficiales consultadas}}",
+    "draftTitle": "Redactar una respuesta",
+    "draftPrompt": "Solo redactamos respuestas administrativas neutras. No escribimos recursos ni reclamaciones: son actos jurídicos con sus propios plazos.",
+    "draftType": "¿Qué necesitas escribir?",
+    "draftNotes": "¿Algo que debamos incluir? (opcional)",
+    "draftGenerate": "Redactar",
+    "drafting": "Redactando…",
+    "draftOfficial": "Para enviar",
+    "draftTranslated": "Qué dice",
+    "draftSubject": "Asunto",
+    "draftRefusedTitle": "Esto no lo redactamos",
+    "placeholdersNote": "Rellena las partes entre [corchetes] antes de enviar.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "deleteTitle": "¿Borrar esta carta?",
+    "deleteBody": "Esto elimina la carta, su plazo y los avisos pendientes, y todas las preguntas que hiciste sobre ella. No se puede deshacer y no conservamos ninguna copia.",
+    "deleteCta": "Borrar carta"
+  },
+  "ReplyType": {
+    "submit_documents": "Enviar los documentos que piden",
+    "request_extension": "Pedir más tiempo",
+    "request_clarification": "Preguntar qué significa o qué hace falta",
+    "confirm_receipt": "Confirmar que recibí la carta",
+    "report_change": "Comunicar un cambio en mi situación"
+  },
+  "Account": {
+    "title": "Cuenta",
+    "email": "Sesión iniciada como {email}",
+    "deleteTitle": "Borrar mi cuenta",
+    "deleteWarning": "Esto borra tu cuenta, todas las cartas que has guardado, sus plazos, tus preguntas y los avisos pendientes. No se puede deshacer y no conservamos ninguna copia.",
+    "deleteConfirm": "Escribe BORRAR para confirmar",
+    "deleteWord": "BORRAR",
+    "delete": "Borrar mi cuenta definitivamente",
+    "deleting": "Borrando…",
+    "deleted": "Tu cuenta y todas tus cartas se han borrado.",
+    "deleteDialogTitle": "¿Borrar tu cuenta?"
+  },
+  "Dialog": {
+    "cancel": "Cancelar",
+    "working": "Borrando…",
+    "typeToConfirm": "Escribe {word} para confirmar"
+  },
+  "LinkExpired": {
+    "eyebrow": "Enlace caducado",
+    "title": "Ese enlace de acceso ha caducado",
+    "body": "Los enlaces de acceso duran {minutes} minutos, así que el que acabas de abrir ya no es válido. También ocurre si el enlace ya se usó una vez.",
+    "reassurance": "No se ha perdido nada. Pide un enlace nuevo y te llevará donde iba este.",
+    "requestNew": "Enviarme un enlace nuevo",
+    "backHome": "Volver al inicio",
+    "tip": "Abre el enlace nuevo en el mismo dispositivo desde el que lo pediste."
+  },
+  "Password": {
+    "methodLabel": "Cómo iniciar sesión",
+    "methodPassword": "Con contraseña",
+    "methodLink": "Con un enlace por correo",
+    "modeLabel": "Iniciar sesión o crear una cuenta",
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear cuenta",
+    "emailLabel": "Tu dirección de correo",
+    "passwordLabel": "Tu contraseña",
+    "passwordHint": "Al menos {count} caracteres.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signInAction": "Iniciar sesión",
+    "createAccount": "Crear cuenta",
+    "working": "Un momento…",
+    "confirmSent": "Ya casi está. Hemos enviado un enlace de confirmación a {email}. Ábrelo y tu cuenta quedará lista; después podrás iniciar sesión con tu contraseña."
+  },
+  "Legal": {
+    "impressum": "Aviso legal",
+    "privacy": "Privacidad",
+    "disclaimer": "Descargo de responsabilidad",
+    "updated": "Última actualización: {date, date, long}",
+    "incompleteTitle": "Esta página todavía no está completa",
+    "incompleteBody": "Faltan los datos del responsable del servicio exigidos por la ley. Hasta que se completen, esta página no cumple ese requisito y queda excluida de los buscadores.",
+    "incompleteFields": "Todavía falta: {fields}",
+    "field": {
+      "name": "nombre",
+      "street": "calle y número",
+      "postalCode": "código postal",
+      "city": "localidad",
+      "email": "dirección de correo"
+    }
+  }
+}

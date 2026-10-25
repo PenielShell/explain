@@ -21,6 +21,8 @@ test.describe("after asking for a sign-in link", () => {
   test("confirms it in real words, not a message key", async ({page}) => {
     await page.route("**/api/auth/magic-link", (route) => route.fulfill(SENT));
     await page.goto("/en/sign-in");
+    // The page opens on the password form; this is the other method.
+    await page.getByRole("button", {name: /with an email link/i}).click();
 
     await page.getByLabel(/email/i).fill("reader@example.org");
     await page.getByRole("button", {name: /email me a link/i}).click();
@@ -43,9 +45,12 @@ test.describe("after asking for a sign-in link", () => {
   test("confirms it in German too", async ({page}) => {
     await page.route("**/api/auth/magic-link", (route) => route.fulfill(SENT));
     await page.goto("/de/sign-in");
+    await page.getByRole("button", {name: /mit e-mail-link/i}).click();
 
     await page.getByLabel(/e-mail/i).fill("leser@example.org");
-    await page.getByRole("button", {name: /link/i}).first().click();
+    // Exact name: /link/i would also match the "Mit E-Mail-Link" method
+    // toggle, and .first() picked that instead of submitting.
+    await page.getByRole("button", {name: "Link per E-Mail senden"}).click();
 
     const status = page.getByRole("status");
     await expect(status).toBeVisible();
