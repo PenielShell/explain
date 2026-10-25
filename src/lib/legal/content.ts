@@ -93,10 +93,11 @@ const impressumDe: LegalDocument = {
 };
 
 const impressumEn: LegalDocument = {
-  title: "Imprint",
+  title: "Legal notice",
   updated: LEGAL_LAST_UPDATED,
   intro: [
-    "Provider identification under § 5 DDG (German Digital Services Act).",
+    "Who operates this service, and how to reach us. This applies to readers everywhere.",
+    "Explain is operated from Germany, so German and European Union law governs it wherever it is read. This page is also the provider identification required of us by § 5 DDG, the German Digital Services Act.",
     "The German version of this page is the legally authoritative one.",
   ],
   sections: [
@@ -196,13 +197,24 @@ const disclaimerDe: LegalDocument = {
 const disclaimerEn: LegalDocument = {
   title: "Disclaimer",
   updated: LEGAL_LAST_UPDATED,
-  intro: ["The German version of this page is the legally authoritative one."],
+  intro: [
+    "Explain can be used from anywhere. What it can and cannot tell you does not change with your country, and nor does the following.",
+    "The German version of this page is the legally authoritative one.",
+  ],
   sections: [
     {
       heading: "This is not legal advice",
       paragraphs: [
-        "Explain reads letters automatically and explains them in plain language. It is not legal advice and not a legal service within the meaning of the German Legal Services Act (RDG).",
-        "We take no position on whether you should object, pay, dispute or admit anything. For a legal assessment, speak to a lawyer, a recognised advice service, a Sozialverband, or the body that wrote to you.",
+        "Explain reads letters automatically and explains them in plain language. It is not legal advice, and not a legal service within the meaning of the German Legal Services Act (RDG) or of any equivalent law where you live.",
+        "We take no position on whether you should object, pay, dispute or admit anything. For a legal assessment, speak to a lawyer, a recognised advice service, or the body that wrote to you.",
+      ],
+    },
+    {
+      heading: "Which countries the official sources cover",
+      paragraphs: [
+        "This matters more than anything else on this page if you are not in Germany. Explain cites official sources, and the collection of sources it searches is currently made up of German federal and state authority pages.",
+        "A letter from anywhere else is still read and still explained. What it will not have is an official source behind each step, and the result says so rather than implying otherwise: steps appear marked as having no official source. Treat those as a reading of your letter and nothing more.",
+        "Procedure, deadlines and the consequences of missing one differ by country. An explanation that sounds confident is not evidence that it matches the law where you are.",
       ],
     },
     {
@@ -228,14 +240,21 @@ const disclaimerEn: LegalDocument = {
     {
       heading: "Copyright",
       paragraphs: [
-        "Content created by the operator on these pages is subject to German copyright law. Reproduction, adaptation, distribution and any kind of exploitation beyond the limits of copyright require the written consent of the respective author or creator.",
+        "Content created by the operator on these pages is subject to German copyright law, and to the copyright law of your own country where that applies. Reproduction, adaptation, distribution and any kind of exploitation beyond the limits of copyright require the written consent of the respective author or creator.",
         "Letters you upload remain your content. We process them solely to provide the explanation you asked for.",
       ],
     },
     {
       heading: "Availability",
       paragraphs: [
-        "We do not warrant any particular availability. The service may be restricted or discontinued at any time.",
+        "We do not warrant any particular availability. The service may be restricted or discontinued at any time, in any country.",
+      ],
+    },
+    {
+      heading: "Governing law",
+      paragraphs: [
+        "German law applies, excluding its conflict-of-laws rules.",
+        "If you use Explain as a consumer, this does not take away the protection given to you by the mandatory consumer law of the country you live in. Where that law gives you more than this page does, it is that law which applies.",
       ],
     },
   ],
@@ -399,6 +418,7 @@ const privacyEn: LegalDocument = {
   updated: LEGAL_LAST_UPDATED,
   intro: [
     "This informs you under Art. 13 GDPR what personal data we process when you use Explain, for what purpose and on what legal basis, who receives it, and what rights you have.",
+    "It applies to every reader, wherever you are. We are established in the European Union, so the GDPR governs what we do with your data no matter which country you use Explain from.",
     "The German version of this page is the legally authoritative one.",
   ],
   sections: [
@@ -500,6 +520,7 @@ const privacyEn: LegalDocument = {
         "You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21).",
         "Where we rely on consent, you may withdraw it at any time with effect for the future, without affecting the lawfulness of processing before withdrawal.",
         "You can exercise erasure directly in the app: you may delete individual letters and your entire account yourself, at any time.",
+        "These rights are not limited to readers in Europe. They follow from where we are established rather than from where you live, so you have them wherever you are. Where your own country's law gives you further rights, those apply in addition and we will honour them.",
       ],
     },
     {

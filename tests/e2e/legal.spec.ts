@@ -24,8 +24,8 @@ test.describe("legal pages", () => {
     for (const path of ["/en", "/en/letters/new", "/en/sign-in"]) {
       await page.goto(path);
       await expect(
-        page.getByRole("link", {name: "Imprint"}),
-        `imprint link missing on ${path}`,
+        page.getByRole("link", {name: "Legal notice"}),
+        `legal notice link missing on ${path}`,
       ).toBeVisible();
     }
   });
@@ -104,8 +104,10 @@ test.describe("no specimen data", () => {
     "XXX",
   ];
 
-  for (const path of ["/de/impressum", "/de/datenschutz", "/de/haftungsausschluss",
-                      "/en/impressum", "/en/datenschutz", "/en/haftungsausschluss"]) {
+  const LOCALES = ["de", "en", "es", "fr"];
+  const SLUGS = ["impressum", "datenschutz", "haftungsausschluss"];
+
+  for (const path of LOCALES.flatMap((l) => SLUGS.map((s) => `/${l}/${s}`))) {
     test(`${path} carries none`, async ({page}) => {
       await page.goto(path);
       const body = await page.locator("main").innerText();
@@ -181,5 +183,82 @@ test.describe("German standard", () => {
       "Urheberrecht",
       "§ 7 Abs. 1 DDG",
     ]);
+  });
+});
+
+test.describe("worldwide reach", () => {
+  test("every locale is offered in the switcher", async ({page}) => {
+    await page.goto("/en");
+
+    const options = await page.getByRole("combobox").locator("option").allInnerTexts();
+
+    expect(options.sort()).toEqual(["Deutsch", "English", "Español", "Français"]);
+  });
+
+  for (const locale of ["en", "de", "es", "fr"]) {
+    test(`/${locale} declares every language as an alternate`, async ({page}) => {
+      await page.goto(`/${locale}`);
+
+      for (const other of ["en", "de", "es", "fr"]) {
+        await expect(
+          page.locator(`link[rel="alternate"][hreflang="${other}"]`),
+        ).toHaveCount(1);
+      }
+
+      // For readers whose language we do not serve.
+      await expect(
+        page.locator('link[rel="alternate"][hreflang="x-default"]'),
+      ).toHaveCount(1);
+    });
+  }
+
+  // Open Graph wants language_TERRITORY, not a bare locale code. The old code
+  // mapped everything that was not German to en_US, which would have labelled
+  // these two as American English.
+  for (const [locale, tag] of [
+    ["en", "en_US"],
+    ["de", "de_DE"],
+    ["es", "es_ES"],
+    ["fr", "fr_FR"],
+  ]) {
+    test(`/${locale} tags itself as ${tag} for Open Graph`, async ({page}) => {
+      await page.goto(`/${locale}`);
+
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+        "content",
+        tag,
+      );
+    });
+  }
+
+  test("the English disclaimer says which countries the sources cover", async ({
+    page,
+  }) => {
+    // The source corpus is German. For a worldwide audience, leaving that
+    // unsaid would imply official backing that does not exist.
+    await page.goto("/en/haftungsausschluss");
+    const body = (await page.locator("main").innerText()).toLowerCase();
+
+    expect(body).toContain("official sources cover");
+    expect(body).toContain("german");
+  });
+
+  test("the English legal notice is not titled as a German-only document", async ({
+    page,
+  }) => {
+    await page.goto("/en/impressum");
+
+    await expect(
+      page.getByRole("heading", {name: "Legal notice", level: 1}),
+    ).toBeVisible();
+  });
+
+  test("the English privacy policy says the rights are not Europe-only", async ({
+    page,
+  }) => {
+    await page.goto("/en/datenschutz");
+    const body = (await page.locator("main").innerText()).toLowerCase();
+
+    expect(body).toContain("not limited to readers in europe");
   });
 });
