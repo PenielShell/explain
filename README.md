@@ -828,10 +828,34 @@ what they are about to send). Anything that needs filling in is left as a
 
 ### Deadline reminders
 
-**There is no button.** `vercel.json` runs
-`/api/cron/deadline-reminders` daily at 07:00 UTC; Vercel registers that
-schedule from the most recent *production* deployment, and you can see it under
-Settings → Cron Jobs. To exercise it on demand:
+**There is no button.** `.github/workflows/reminders.yml` calls
+`/api/cron/deadline-reminders` every hour, and that one schedule does two jobs.
+
+It used to be a Vercel cron, which could not stay. Vercel's Hobby plan allows
+one run per day and only somewhere inside the hour named, so a deadline that
+became eligible just after the daily run waited most of a day — and an hourly
+schedule is rejected at deploy time. The second job is keeping the database
+awake: a free Supabase project is paused after about a week of low activity,
+and only a query against the database counts, not a ping to Auth or Storage.
+Every authorised run reads the `deadlines` table before deciding whether
+anything is due, so hourly runs are also 24 reads a day.
+
+Sending is confined to 06:00–19:00 UTC by `isWithinSendWindow`. A deadline
+becomes eligible the moment the UTC date rolls over, so without that the email
+would arrive at one or two in the morning in Berlin. Outside those hours the
+reminder is counted as `deferred` and **nothing is recorded**, so the next run
+inside them sends it. The database read still happens overnight, which is the
+part that matters for pausing.
+
+Needs `CRON_SECRET` in two places: Vercel's environment variables (the route
+reads it) and the repository's Actions secrets (the workflow sends it). Without
+the repository secret the workflow warns and does nothing, so reminders stop
+*and* the project starts drifting towards being paused.
+
+On a public repository GitHub disables scheduled workflows after 60 days with
+no commits. It emails first, and one commit or one manual run re-enables them.
+
+To exercise it on demand:
 
 ```bash
 npm run reminders:run            # against localhost
@@ -848,7 +872,7 @@ for good if the job missed a day, and a letter saved *inside* the window never
 got one at all — which is exactly the letter whose deadline is most urgent. The
 email states the real number of days left, not the bucket.
 
-- Vercel Cron signs its requests with `CRON_SECRET`. Without that variable the
+- The caller signs its request with `CRON_SECRET`. Without that variable the
   endpoint refuses to run at all, rather than letting anyone trigger a mailout.
 - Every send is recorded in `deadline_reminders`, unique on
   `(deadline_id, days_before)`. That constraint is the only thing stopping a

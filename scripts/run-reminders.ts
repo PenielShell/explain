@@ -43,7 +43,7 @@ async function main() {
   console.log(`window           ${body.window?.from} .. ${body.window?.to}`);
   console.log(`mailer           configured=${body.mailerConfigured} testSender=${body.usingTestSender}`);
   console.log(
-    `outcome          checked=${body.checked} sent=${body.sent} skipped=${body.skipped} failed=${body.failed} wouldSend=${body.wouldSend}`,
+    `outcome          checked=${body.checked} sent=${body.sent} skipped=${body.skipped} failed=${body.failed} wouldSend=${body.wouldSend} deferred=${body.deferred}`,
   );
 
   for (const detail of body.details ?? []) {

@@ -2,7 +2,9 @@ import {describe, expect, it} from "vitest";
 import {
   LEAD_DAYS,
   LONGEST_LEAD,
+  SEND_WINDOW_UTC,
   daysUntil,
+  isWithinSendWindow,
   isoDateIn,
   leadBucketFor,
 } from "@/lib/reminder-window";
@@ -78,5 +80,50 @@ describe("the window the job queries", () => {
 
     // Every day from today to the horizon gets a bucket; nothing falls through.
     expect(covered).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  });
+});
+
+describe("isWithinSendWindow", () => {
+  const at = (hourUtc: number) =>
+    new Date(Date.UTC(2026, 10, 2, hourUtc, 30, 0));
+
+  it("sends during the day", () => {
+    for (const hour of [6, 9, 12, 15, 18]) {
+      expect(isWithinSendWindow(at(hour)), `${hour}:30 UTC`).toBe(true);
+    }
+  });
+
+  it("holds back overnight", () => {
+    // The hours a reminder would otherwise land in: a deadline becomes
+    // eligible the moment the UTC date rolls over.
+    for (const hour of [0, 1, 2, 3, 4, 5, 19, 20, 23]) {
+      expect(isWithinSendWindow(at(hour)), `${hour}:30 UTC`).toBe(false);
+    }
+  });
+
+  it("opens on the hour it says and closes on the hour it says", () => {
+    expect(isWithinSendWindow(new Date(Date.UTC(2026, 10, 2, 5, 59)))).toBe(
+      false,
+    );
+    expect(isWithinSendWindow(new Date(Date.UTC(2026, 10, 2, 6, 0)))).toBe(true);
+    expect(isWithinSendWindow(new Date(Date.UTC(2026, 10, 2, 18, 59)))).toBe(
+      true,
+    );
+    expect(isWithinSendWindow(new Date(Date.UTC(2026, 10, 2, 19, 0)))).toBe(
+      false,
+    );
+  });
+
+  it("covers a civilised range in Berlin, in both winter and summer", () => {
+    // Berlin is UTC+1 in winter and UTC+2 in summer, so the window lands at
+    // 07:00-20:00 and 08:00-21:00 local. Neither wakes anyone.
+    expect(SEND_WINDOW_UTC.fromHour + 1).toBeGreaterThanOrEqual(7);
+    expect(SEND_WINDOW_UTC.untilHour + 2).toBeLessThanOrEqual(21);
+  });
+
+  it("leaves enough hours that a deferred reminder still goes out same day", () => {
+    const hours = SEND_WINDOW_UTC.untilHour - SEND_WINDOW_UTC.fromHour;
+
+    expect(hours).toBeGreaterThanOrEqual(8);
   });
 });

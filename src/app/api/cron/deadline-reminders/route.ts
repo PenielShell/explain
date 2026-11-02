@@ -1,6 +1,7 @@
 import {
   LONGEST_LEAD,
   daysUntil,
+  isWithinSendWindow,
   isoDateIn,
   leadBucketFor,
 } from "@/lib/reminder-window";
@@ -49,6 +50,7 @@ export async function GET(request: Request) {
     skipped: 0,
     failed: 0,
     wouldSend: 0,
+    deferred: 0,
     mailerConfigured: isMailerConfigured(),
     // Surfaced because a test sender silently reaches nobody but the account
     // owner, which is indistinguishable from working until someone misses a
@@ -130,6 +132,19 @@ export async function GET(request: Request) {
       what: deadline.description ?? deadline.title,
       url: `${origin}/${locale}/letters/${deadline.letter_id}`,
     });
+
+    // Checked here, after the database reads rather than before them: the
+    // reads are the point of running hourly, and skipping them would let the
+    // project be paused for inactivity overnight.
+    if (!isWithinSendWindow()) {
+      report.deferred++;
+      report.details.push({
+        deadline: deadline.id,
+        days: daysLeft,
+        outcome: "outside the sending hours; will go out on a later run",
+      });
+      continue;
+    }
 
     const result = await sendEmail({to: user.email, subject, text});
 

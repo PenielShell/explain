@@ -19,6 +19,26 @@ export function isoDateIn(days: number, from: Date = new Date()): string {
   return date.toISOString().slice(0, 10);
 }
 
+/**
+ * The hours, in UTC, during which a reminder may actually be sent.
+ *
+ * The job runs hourly - every run reads the database, which is what stops a
+ * free Supabase project being paused for inactivity. But a deadline becomes
+ * eligible the moment the UTC date rolls over, so without this the email
+ * would go out in the 00:00 hour UTC: one or two in the morning in Berlin.
+ *
+ * Outside these hours the deadline is left unrecorded, so the next run inside
+ * them picks it up. Nothing is lost by waiting; a reminder is useful at
+ * breakfast and alarming at 2am.
+ */
+export const SEND_WINDOW_UTC = {fromHour: 6, untilHour: 19} as const;
+
+/** Whether a reminder may be sent now, rather than waiting for daylight. */
+export function isWithinSendWindow(now: Date = new Date()): boolean {
+  const hour = now.getUTCHours();
+  return hour >= SEND_WINDOW_UTC.fromHour && hour < SEND_WINDOW_UTC.untilHour;
+}
+
 export function daysUntil(dueOn: string, today: string): number {
   return Math.round(
     (Date.parse(`${dueOn}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) /
