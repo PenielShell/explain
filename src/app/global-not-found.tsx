@@ -1,19 +1,28 @@
 import type {Metadata} from "next";
 import {headers} from "next/headers";
-import {Geist, Geist_Mono} from "next/font/google";
+import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
 import {hasLocale} from "next-intl";
 import {getTranslations} from "next-intl/server";
 import {routing} from "@/i18n/routing";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const bodySerif = EB_Garamond({
+  variable: "--font-serif-body",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const typewriter = Courier_Prime({
+  variable: "--font-typewriter",
+  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const handwriting = Caveat({
+  variable: "--font-handwriting",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 // This file owns the whole 404 document, including `<html>`. It renders outside
@@ -40,7 +49,7 @@ export default async function GlobalNotFound() {
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bodySerif.variable} ${typewriter.variable} ${handwriting.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-start justify-center px-6 py-24">
@@ -50,7 +59,7 @@ export default async function GlobalNotFound() {
           <p className="mt-4 max-w-md text-lg opacity-70">{t("description")}</p>
           <a
             href={`/${locale}`}
-            className="mt-8 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+            className="mt-8 border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
           >
             {t("back")}
           </a>

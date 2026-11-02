@@ -312,6 +312,635 @@ Notes on the request itself:
 - `locale` is validated against `src/i18n/routing.ts` and falls back to the
   default locale, so the explanation comes back in the reader's language.
 
+## Reading a letter
+
+`/{locale}/letters/new` is the main flow: photograph a letter or upload a PDF,
+and get back a summary, a highlighted deadline and a checklist.
+
+### Upload
+
+`src/components/letter-upload.tsx`. Two file inputs rather than one: the first
+carries `capture="environment"` so a phone opens the rear camera directly, the
+second is a normal picker for a PDF or an existing photo.
+
+Photos are resized in the browser before upload (`src/lib/compress-image.ts`)
+to 1568px on the long edge as JPEG. Claude downsamples anything larger anyway,
+so sending a 12MB phone photo costs the reader upload time and buys nothing. If
+re-encoding doesn't actually shrink the file, the original is kept. **PDFs are
+passed through untouched** — re-encoding one through a canvas would destroy the
+text layer that makes extraction reliable.
+
+The size limit is 10 MB and is enforced in three places: in the browser before
+compression, again after it (a resized photo is usually far under), and in the
+route. `validateUpload` in `src/lib/letter-analysis.ts` is the single
+implementation all three use, so the limit a reader is told about is the limit
+actually applied.
+
+### Extraction
+
+`POST /api/letters/analyze` sends the image or PDF to `claude-opus-5-5` and
+returns a validated object: sender, letter type, summary, urgency, deadline,
+amount, reference number, action steps and risk flags.
+
+It uses **structured outputs** (`output_config.format` via the SDK's
+`zodOutputFormat`), not a forced tool call. That is not a style preference:
+`tool_choice: {type: "tool"}` returns a 400 on Opus 5.5, so forcing a tool to
+get JSON back is no longer available. One Zod schema in
+`src/lib/letter-analysis.ts` serves as both the schema sent to the API and the
+validator applied to the response.
+
+A response that fails `safeParse` is **retried once**, then reported as an
+error. A refusal is not retried — it would just be refused again.
+
+### "Take another photo", instead of guessing
+
+`readable` and `unreadable_reason` are the first two fields in the schema.
+Field order steers generation order, so an unusable scan is identified before
+the rest of the extraction is written, and the route can bail out before
+inventing a deadline from a blurry photo.
+
+When `readable` is false the route emits an `unreadable` event with a reason
+written in the reader's language, and the UI shows that plus framing tips and a
+button straight back to the camera. **No partial analysis is ever shown**: a
+half-read letter presented as a result is worse than no result, because the
+reader has no way to know which parts were guessed.
+
+### Streaming
+
+The route replies with Server-Sent Events rather than one JSON body:
+
+| Event        | Carries                                                   |
+| ------------ | --------------------------------------------------------- |
+| `status`     | `reading` / `retrying`, so the page can draw immediately  |
+| `summary`    | the summary, a few characters at a time                   |
+| `result`     | the full validated analysis                               |
+| `unreadable` | a reason, when the scan can't be read                     |
+| `error`      | a code the UI maps to a translated message                |
+
+Structured outputs arrive as a single JSON block, so there is normally nothing
+to show until the whole object lands — which is exactly the pause that makes a
+page feel slow. `src/lib/stream-summary.ts` reads the `summary` field out of
+the partially-received JSON as it streams, which is why `summary` sits near the
+front of the schema. It handles chunk boundaries landing mid-escape (`\n` split
+across two chunks, a truncated `\uXXXX`) so a stray backslash is never shown
+and streamed text is always a prefix of the final value, never something that
+has to be retracted.
+
+`EventSource` only speaks GET and we need to POST a file, so
+`src/lib/sse-client.ts` frames the stream by hand.
+
+### What is not built yet
+
+Nothing is persisted. The result lives in React state, so a reload loses it,
+and there is no `/letters/[id]` to share. The `letters`, `deadlines` and
+`sources` tables are already in place for this — wiring the analysis into them
+is the next step, and would turn the result into a real page with a URL.
+
+## Grounding answers in official sources
+
+Action steps are only as good as what backs them. This is a retrieval pipeline
+over official German pages, so a step about a deadline can point at the page
+that states it.
+
+### The corpus
+
+`content/official-sources.json` lists 23 pages across 10 letter types, from
+`arbeitsagentur.de`, `gesetze-im-internet.de`, `mahngerichte.de`,
+`deutsche-rentenversicherung.de`, `bundesfinanzministerium.de` and
+`rundfunkbeitrag.de`.
+
+**Every URL is verified, never recalled.** `npm run sources:verify` fetches each
+one and checks it still resolves *and* still contains phrases we depend on. This
+matters more here than in most projects: a plausible-looking but wrong
+government URL, attached to someone's benefit deadline, is worse than no link.
+A test also pins the corpus keys to the vocabulary Claude is allowed to classify
+into, so the two cannot drift apart.
+
+```bash
+npm run sources:verify    # free, no secrets, run it any time
+npm run sources:ingest    # fetch, chunk, embed, store (costs money)
+npm run sources:probe     # see what retrieval returns, with scores
+```
+
+The corpus is ingested: **88 chunks across the 10 letter types**. Re-running
+`sources:ingest` only re-embeds pages whose extracted text changed, so it is
+safe to run repeatedly and resumable if it dies halfway.
+
+### Embeddings need a provider
+
+**Claude has no embeddings endpoint**, so retrieval needs a second provider.
+`src/lib/embeddings.ts` uses Voyage (`voyage-3.5`, 1024 dimensions) because it
+is what Anthropic recommends pairing with Claude and it is multilingual, which
+a German corpus needs.
+
+Set `VOYAGE_API_KEY` to turn retrieval on. Without it:
+
+- `npm run sources:ingest` refuses to run and says why
+- retrieval returns `reason: "no_provider"`, and the answer comes back honestly
+  ungrounded rather than silently unsourced
+
+**Rate limits teach themselves.** Voyage's free tier allows 3 requests per
+minute, which the first ingest ran straight into. Rather than add a config flag
+nobody sets correctly, `embed()` treats the first `429` as a signal: it adopts a
+21-second floor between requests for the rest of the process and honours
+`Retry-After`. Fast on a paid key, patient on a free one, no configuration.
+
+Both sides of retrieval must use the same model — vectors from different models
+are not comparable, and `source_chunks.embedding` is fixed at 1024 dimensions,
+so switching provider means a migration and a full re-ingest.
+
+### Storage
+
+`source_chunks` holds the chunks with an HNSW index over cosine distance, and
+`match_source_chunks(query_embedding, match_letter_type, match_count,
+min_similarity)` does the search. `url`, `publisher` and `fetched_at` are
+denormalised onto each chunk so a retrieval hit can be cited, with its age,
+without a join.
+
+Two details worth knowing:
+
+- The function sets `search_path = public, extensions`, not `''`. The `<=>`
+  operator cannot be schema-qualified inline, and swapping in
+  `cosine_distance()` would stop the HNSW index being used for the `ORDER BY`.
+- `min_similarity` is what lets the caller tell "nothing relevant" apart from
+  "here is the least bad match" — which is the difference between saying so and
+  bluffing. It is set to **0.45**, measured rather than guessed: on the real
+  corpus, on-topic German queries score 0.53-0.66 against their own letter
+  type, while an off-topic control ("how do I bake a chocolate cake?") tops out
+  at 0.33. Re-run `npm run sources:probe` and re-check that gap if the corpus
+  changes.
+
+Chunking is paragraph-first (`src/lib/chunking.ts`) with overlap, because these
+are legal texts where a sentence cut in half changes what it says. The sentence
+splitter knows `§ 60 Abs. 1` and `z. B.` are not sentence ends.
+
+### At request time
+
+The analyze route runs two passes:
+
+1. **Classify** — a small, cheap call returning `readable`, `letter_type_key`
+   and a German `retrieval_query`. An unreadable scan is caught here, so a bad
+   photo costs one small call instead of a full extraction.
+2. **Analyse** — the retrieved passages are injected as `<source url=...>`
+   blocks and Claude is told to cite them by exact URL in each step.
+
+The route then **discards any citation it did not supply** and recomputes
+`grounded` from what survives (`withVerifiedCitations`). A URL recalled from
+memory renders identically to a retrieved one, so the reader would have no way
+to tell that the official-looking link behind their deadline was invented. That
+guard is tested.
+
+### Saying so when there is nothing
+
+Each action step shows its sources by host, or says "no official source for
+this step". When nothing is grounded at all, the result carries a banner with
+Claude's own sentence explaining the answer is not backed by official guidance.
+
+Verified end to end, both ways.
+
+**With the corpus live**, the Jobcenter letter was classified
+`buergergeld_mitwirkung`, retrieved 4 chunks from 2 official pages, and came
+back `grounded: true`. Three of five steps cite a real retrieved URL — the
+"submit by the deadline" step cites § 66 SGB I, the consequences-of-
+non-cooperation law the letter actually invokes. The other two steps ("ask for
+more time", "query the unexplained €487.50") carry **no citation**, because no
+official page covers them. That per-step honesty is the point: citations mark
+what is actually supported rather than being sprayed evenly to look rigorous.
+
+**With no embedding key**, the same letter returned `grounded: false`, a German
+note telling the reader to check with the sender, and **zero citations
+claimed**.
+
+### Staleness
+
+`.github/workflows/sources-monthly.yml` re-checks the pages on the 1st of each
+month, re-embeds only those whose extracted text actually changed (compared by
+SHA-256 in `sources.content_hash`), and opens an issue when a page drifts.
+
+This is not hypothetical: one of these pages is already titled
+"Grundsicherungsgeld" where it used to say "Bürgergeld". A corpus that rots
+produces answers that look sourced and are wrong, which is worse than no
+sources at all.
+
+## Legal pages
+
+Three documents at `/{locale}/impressum`, `/{locale}/datenschutz` and
+`/{locale}/haftungsausschluss`, in German and English. **The German is the
+authoritative version**; the English is a convenience translation.
+
+They are linked from a footer in the layout rather than on one route, because
+§ 5 DDG requires the imprint to be "leicht erkennbar, unmittelbar erreichbar
+und ständig verfügbar" — reachable from whatever page the reader is on.
+
+### You must fill in the operator details
+
+`src/lib/legal/operator.ts` ships with placeholders, and **the imprint is not
+valid until they are replaced**. Nothing about your identity can be generated:
+an imprint with invented details is worse than a visibly unfinished one,
+because nobody goes back to fix it.
+
+Until the required fields are filled in:
+
+- the page shows a warning naming exactly which fields are missing, and
+- it serves `noindex, nofollow`, so an incomplete imprint is not indexed.
+
+Both flip automatically once the details are real. A private individual needs
+name, address and email; a GmbH or UG must also give its legal form, managing
+directors, and register and registration number.
+
+### What was checked rather than copied
+
+- **The law changed.** The TMG was repealed on 14 May 2024 and replaced by the
+  DDG. Most imprint templates still cite "§ 5 TMG", which is both wrong and a
+  known Abmahnung risk. These cite **§ 5 DDG**, and §§ 7-10 DDG for liability.
+  A test fails if the string "TMG" reappears.
+- **The privacy policy describes what the code actually does**, not a generic
+  template. Every processor named is one the app really calls, and a test
+  fails if one is missing.
+- **The embedding provider is disclosed.** It is easy to miss that retrieval
+  sends a query *derived from your letter*, and your follow-up questions, to
+  Voyage. The letter itself is not sent there, and the policy says exactly
+  that.
+- **Letters can contain Art. 9 data.** A benefits or health letter is special
+  category data, so the policy relies on explicit consent under Art. 9(2)(a),
+  given by uploading, withdrawable by deleting.
+- **No cookie banner is claimed to be unnecessary by hand-waving.** The only
+  cookies are the auth session, which is exempt under § 25(2)(2) TDDDG as
+  strictly necessary for a service the reader expressly requested. There is no
+  analytics.
+
+### Still needs a lawyer
+
+This is drafting, not legal advice, and two things in particular need
+confirming before launch: that **Art. 28 data processing agreements** are in
+place with each processor named, and which **transfer mechanism** actually
+applies to each US recipient. The text asserts Art. 46 safeguards; whether that
+is accurate for your contracts is a question only you can answer.
+
+## SEO
+
+Everything hangs off one canonical origin (`APP_ORIGIN`, falling back to
+Vercel's production URL). Without a fixed value every preview deployment would
+advertise itself as canonical and compete with production.
+
+- **`hreflang` alternates on every page and every sitemap entry**, including
+  `x-default`. This is the part of multilingual SEO most sites get wrong:
+  without it `/en` and `/de` are read as duplicate pages competing with each
+  other, rather than two versions of one page.
+- **Canonical URLs** per locale, and `og:locale` plus `og:locale:alternate`.
+- **`app/sitemap.ts`** lists only pages a signed-out reader can reach, each
+  declaring its siblings.
+- **`app/robots.ts`** disallows `/api/`, `/auth/` and every private path in
+  every locale. A crawler following a magic link would burn it.
+- **Private pages also carry `noindex, nofollow`** in their metadata. A
+  `Disallow` rule stops crawling, not indexing: a URL linked from elsewhere can
+  still appear in results without it.
+- **JSON-LD** (`WebSite` + `WebApplication`) built from our own translations.
+- **A generated Open Graph image** (`opengraph-image.tsx`), drawn as a letter
+  on a desk and translated per locale, so a shared link looks like the product
+  and cannot drift from the copy.
+- **`theme-color`** paints mobile browser chrome the colour of the desk.
+
+## Responsive
+
+`tests/e2e/responsive.spec.ts` measures `scrollWidth` against `clientWidth` on
+five pages at **320, 360, 390, 414, 768, 1024, 1280 and 1536** and names the
+offending element when it fails.
+
+Horizontal overflow is the defect that makes a page feel broken on a phone and
+is invisible on a desktop, and this theme invites it: the sheets are rotated,
+and German compounds are long. The feature cards only take their tilt from the
+`sm` breakpoint up, because a rotated card at 320px pushes its own corner past
+the viewport.
+
+Tap targets on the phone are asserted at 44px or taller.
+
+## The look
+
+The app is a desk with paper on it. Two surfaces only — the desk (dark, matte)
+and the sheet (warm, aged) — and everything else is ink on the sheet.
+
+- **Type.** EB Garamond for the body, because that is what printed
+  correspondence actually looked like; Courier Prime for anything that would
+  have been typed or stamped (letterheads, reference numbers, urgency,
+  deadlines); Caveat for the few marks a person would make by hand.
+- **Colour.** Warm and slightly desaturated. Pure black on pure white reads as
+  a screen, not as paper. Red is reserved for the stamp — urgency, deadlines
+  and destructive actions — so it keeps its meaning.
+- **Texture** is CSS gradients only: a warm bloom at the top of each sheet,
+  foxing in the corners, a fine fibre grain, ruled lines behind the text. No
+  image requests, nothing to lay out late.
+- **Dark mode dims the paper rather than inverting it.** A letter is paper in
+  any light, and an "inverted dark letter" stops reading as one.
+
+### The explanation is a letter
+
+`LetterResult` is a sheet: letterhead for the sender, typewriter for the
+reference and amount, the summary set on ruled lines, the deadline stamped in
+red as the loudest mark on the page, the actions as a numbered checklist, risks
+written in the margin, and a handwritten signature at the foot.
+
+The reader arrived holding a piece of paper they could not read. Handing the
+answer back on a piece of paper keeps the two things visibly related.
+
+### The mark
+
+A sheet with its corner turned, an ink E, and the stamp rule. It is built from
+geometry rather than set in a typeface, because a real serif E collapses to
+mush at 16px, which is where a favicon actually lives. Edges land on or near
+whole pixels at 16 and 32.
+
+`src/app/icon.svg` is the favicon and carries its own
+`prefers-color-scheme` rule, so the sheet dims against dark browser chrome
+exactly as the app's paper does. `src/app/apple-icon.tsx` renders the same mark
+as a PNG for iOS, drawn with boxes so it needs no font and cannot drift into a
+near miss. `src/components/logo.tsx` puts it in the masthead.
+
+**`/apple-icon` needed an explicit proxy exclusion.** The matcher skips
+anything containing a dot, which covers `/icon.svg`, `/robots.txt` and
+`/sitemap.xml` - but `/apple-icon` has no extension, so it was redirected to
+`/en/apple-icon` and 404'd. Browsers fetch these without visiting a page, so
+nothing in the UI would ever have shown it was broken. There are regression
+tests for all four.
+
+### Motion
+
+All of it is CSS. No animation library, nothing to hydrate, every effect on the
+compositor.
+
+Paper has weight, so it settles rather than bounces: the easing decelerates
+with no overshoot, and nothing springs. Sheets fade and settle into place with
+a stagger, the stamp lands last and hardest, buttons press down like a stamp
+onto paper, underlines draw left to right, and the streamed summary carries an
+ink caret so a pause between chunks reads as someone still writing rather than
+as a stall.
+
+Two modern techniques do the work:
+
+- **Scroll-driven animations** (`animation-timeline: view()`) reveal cards as
+  you reach them, with no observer and no JavaScript. Behind `@supports`, and
+  `animation-fill-mode: both` means anything already past the range is simply
+  visible.
+- **`@starting-style` with `transition-behavior: allow-discrete`** gives the
+  dialog a real open *and close* transition, on an element that toggles
+  `display`. That used to be impossible without JavaScript holding it in the
+  DOM.
+
+React View Transitions were considered and rejected: Next 16.4 exposes no
+`viewTransition` flag and React 19.3 stable has no `unstable_ViewTransition`,
+so it would mean moving the whole app onto React's experimental channel.
+
+**Motion never costs legibility**, and `tests/e2e/motion.spec.ts` enforces it.
+A scroll-driven reveal fails in one specific, nasty way: an element animating
+from `opacity: 0` is stranded invisible if its timeline never advances. The
+tests assert that everything ends up painted whether it is above the fold,
+below it, or the reader asked for less motion, and that the rules are actually
+wired rather than merely declared, so a typo in a class name is caught.
+
+### The pen
+
+The cursor is a dip pen, nib at the lower left, with the hotspot where the ink
+would land. It inks red over anything actionable, so the affordance survives.
+
+Two deliberate exceptions, because a theme should not cost usability:
+
+- **Text fields keep the I-beam.** A pen hovering over a text field hides the
+  insertion point, which is exactly when you need to see it.
+- **Every rule has a real fallback** (`auto`, `pointer`, `text`). Safari has
+  historically been unreliable with SVG cursors, and a page you cannot point at
+  is worse than a page without a themed cursor.
+
+Keyboard focus is still drawn, in stamp red — a pen is a pointing device, and
+the theme must not swallow where you are.
+
+### Verified by looking
+
+The redesign was checked by rendering the real pages in a browser and reading
+the screenshots, which caught three things no test would have: the upload page
+lost its sheet entirely and sat as dark ink on a dark desk (a silent no-op in a
+find-and-replace), the delete link was dark red on the dark desk, and the
+dialog's Cancel button had kept its old rounded serif styling while its sibling
+had not.
+
+All copy, roles and accessible names were left untouched, so the existing 150
+tests and 32 browser specs still mean what they did before.
+
+## Accounts, archive and reminders
+
+Nothing is saved until a reader asks for it. The upload flow works signed out;
+the offer to keep a letter comes **after** the first result, when they can see
+what they would be saving.
+
+### Magic-link sign-in
+
+> **Custom SMTP is required before anyone but you can sign in.**
+>
+> Supabase's built-in mailer allows **2 emails per hour** and **delivers only
+> to members of your Supabase organisation**. Any other address silently never
+> receives the link. Supabase documents it as best-effort and not for
+> production.
+>
+> Symptom: "We can only send a few sign in emails an hour…" on the save and
+> sign-in forms, and `email rate limit exceeded` in the server log.
+>
+> Fix: Supabase dashboard → Authentication → SMTP Settings, pointed at a real
+> provider. Resend works and is the same account the deadline reminders need,
+> so one setup covers both: host `smtp.resend.com`, port 465, username
+> `resend`, password your API key. Then raise the limit under Authentication →
+> Rate Limits, which defaults to 30/hour on custom SMTP.
+
+`POST /api/auth/magic-link` emails a link; `/auth/confirm` exchanges the token
+and sets the session. There is no password, so there is no password to leak.
+
+Two things worth knowing:
+
+- **The reply is identical whether or not the address has an account.** Saying
+  "no such user" would turn this into a way to find out who is registered.
+- **`/auth/confirm` sits outside the `[locale]` segment**, and `/auth` is
+  excluded from the proxy matcher. The link is built by Supabase and lives in
+  an email, so it must not depend on a locale prefix. Without that exclusion,
+  `localePrefix: "always"` redirects `/auth/confirm` to `/en/auth/confirm` —
+  which does not exist — and **every sign-in link 404s**. There is an E2E
+  regression test for it.
+- **The callback accepts both link shapes.** `@supabase/ssr` uses PKCE by
+  default, so links arrive as `?code=...` to exchange with
+  `exchangeCodeForSession`. Dashboard-generated links and some email template
+  configurations instead send `?token_hash=...&type=...` for `verifyOtp`. The
+  route handles either, because which one you get depends on configuration you
+  may not control.
+
+Sessions are refreshed in `src/proxy.ts`, which also does the i18n routing. The
+refreshed cookies are copied onto the response next-intl produced — that
+response may be a redirect, and a redirect that dropped the new cookies would
+sign the reader out on their next click.
+
+The analysis survives the trip to the email client in `localStorage`
+(`src/lib/pending-letter.ts`), and `ClaimPendingLetter` writes it to the
+archive on return. **Limitation:** open the link on a different device and the
+letter isn't there — they have to upload it again.
+
+### Archive
+
+`/{locale}/letters` groups by sender, biggest group first, unknown senders
+last. Search is a plain GET form, so a search survives a reload and can be
+shared.
+
+Search runs on a generated `tsvector` over sender, title, reference and the
+letter's own text, with the `german` config — the default would not stem German.
+The letter text is in there deliberately: a reader searches for a phrase they
+remember reading, not for metadata.
+
+### Follow-up chat
+
+`POST /api/letters/[id]/chat` answers from the stored letter text plus official
+passages retrieved **for the question asked** — not the original classification
+query, because "what happens if I miss the date" needs different passages than
+the first pass did. Citations are filtered against what was actually supplied,
+the same guard as the analysis. An unanswerable question gets told so.
+
+### Reply drafts, and what we refuse
+
+`src/lib/reply-guardrails.ts`. **No guardrails existed in the repo, so these
+are defined there and are meant to be reviewed.**
+
+Drafted: `submit_documents`, `request_extension`, `request_clarification`,
+`confirm_receipt`, `report_change`.
+
+Refused: objections and appeals, disputing facts or amounts, admitting or
+denying liability, anything touching court proceedings, negotiating what is
+owed.
+
+The line is **neutral administrative correspondence, not legal acts**, and the
+reason is the asymmetry of harm. A clumsy covering note for some payslips
+wastes a stamp. A clumsy Widerspruch can forfeit a right on a statutory
+deadline, and it reads as authoritative precisely because software produced it.
+The reader who most needs this help is least placed to judge whether the draft
+was any good. Refusing, and naming an advice service, is the better answer.
+
+The allow-list is enforced **before** any model call, so a client asking for
+`widerspruch` is turned away without spending anything; the prompt is a second
+line of defence for a request dressed up as an allowed type.
+
+Drafts are shown in two columns: the reply in the letter's own language (what
+gets sent) beside a translation in the reader's language (so they can check
+what they are about to send). Anything that needs filling in is left as a
+`[placeholder]`, so it is obviously unfinished rather than silently wrong.
+
+### Deadline reminders
+
+**There is no button.** `.github/workflows/reminders.yml` calls
+`/api/cron/deadline-reminders` every hour, and that one schedule does two jobs.
+
+It used to be a Vercel cron, which could not stay. Vercel's Hobby plan allows
+one run per day and only somewhere inside the hour named, so a deadline that
+became eligible just after the daily run waited most of a day — and an hourly
+schedule is rejected at deploy time. The second job is keeping the database
+awake: a free Supabase project is paused after about a week of low activity,
+and only a query against the database counts, not a ping to Auth or Storage.
+Every authorised run reads the `deadlines` table before deciding whether
+anything is due, so hourly runs are also 24 reads a day.
+
+Sending is confined to 06:00–19:00 UTC by `isWithinSendWindow`. A deadline
+becomes eligible the moment the UTC date rolls over, so without that the email
+would arrive at one or two in the morning in Berlin. Outside those hours the
+reminder is counted as `deferred` and **nothing is recorded**, so the next run
+inside them sends it. The database read still happens overnight, which is the
+part that matters for pausing.
+
+Needs `CRON_SECRET` in two places: Vercel's environment variables (the route
+reads it) and the repository's Actions secrets (the workflow sends it). Without
+the repository secret the workflow warns and does nothing, so reminders stop
+*and* the project starts drifting towards being paused.
+
+On a public repository GitHub disables scheduled workflows after 60 days with
+no commits. It emails first, and one commit or one manual run re-enables them.
+
+To exercise it on demand:
+
+```bash
+npm run reminders:run            # against localhost
+npm run reminders:run -- --prod  # against APP_ORIGIN
+```
+
+**Lead times are thresholds, not exact dates.** The job looks at every open
+deadline from today to seven days out, works out how many days are actually
+left, and places it in the 2-day bucket if it is two days or closer, otherwise
+the 7-day bucket. Each bucket fires once per deadline.
+
+That matters: matching `due_on` exactly to today+7 meant a reminder was lost
+for good if the job missed a day, and a letter saved *inside* the window never
+got one at all — which is exactly the letter whose deadline is most urgent. The
+email states the real number of days left, not the bucket.
+
+- The caller signs its request with `CRON_SECRET`. Without that variable the
+  endpoint refuses to run at all, rather than letting anyone trigger a mailout.
+- Every send is recorded in `deadline_reminders`, unique on
+  `(deadline_id, days_before)`. That constraint is the only thing stopping a
+  re-run from emailing the same person twice.
+- The record is written **after** a confirmed send. With no mailer configured
+  the job reports what it *would* have sent and records nothing, so configuring
+  Resend later doesn't skip reminders that were never actually delivered.
+
+Needs `RESEND_API_KEY` and `REMINDER_FROM`. Supabase's built-in mailer only
+sends auth emails.
+
+**Check `usingTestSender` in the job's output.** While `REMINDER_FROM` is
+`onboarding@resend.dev`, Resend delivers only to the address on your own Resend
+account and rejects every other recipient. From the outside that is
+indistinguishable from "no reminders were due", so the job reports it
+explicitly. Verify a domain in Resend and point `REMINDER_FROM` at it before
+anyone but you relies on a reminder.
+
+### Deleting things for real
+
+`DELETE /api/letters/[id]` and `DELETE /api/account`. No soft-delete flag, no
+retention copy — the rows are gone.
+
+Both go through `src/components/confirm-dialog.tsx`, built on the native
+`<dialog>` element. `showModal()` already provides focus trapping, Esc to
+dismiss, inertness of the page behind and top-layer stacking; hand-rolling
+those is where accessible modals usually go wrong.
+
+The safety details are deliberate and tested:
+
+- **Cancel takes focus on open**, and is first in the DOM, so Enter cannot
+  delete anything and a screen reader reaches the safe choice first.
+- **Both buttons disable while the request is in flight**, and Esc and backdrop
+  clicks are ignored, so a half-finished delete can't be fired twice or
+  abandoned mid-flight.
+- **Errors appear inside the dialog** rather than closing it, so the reader is
+  never left wondering whether it worked.
+- **The panel mounts only while open**, so a previously typed confirmation word
+  can never carry over to the next time.
+- **Type-to-confirm is only on account deletion**, not on a single letter. One
+  letter is a click; every letter you have saved is typed. The word is matched
+  case-insensitively and trimmed — it is a speed bump, not a spelling test.
+
+Deleting the auth user cascades through `public.users` to letters, deadlines,
+chat messages, source links and pending reminders; every foreign key in that
+chain is `ON DELETE CASCADE`. Account deletion asks the reader to type the
+confirmation word, because it takes every letter they have saved with it.
+
+### Verified against a real database
+
+`npm run verify:accounts` creates two throwaway users, exercises all of the
+above and deletes everything it made. **29 checks pass**, including that a
+second user cannot read, delete or post to the first user's letter, and that
+deleting a letter takes its deadline, messages and reminders with it.
+
+The delete dialog is covered twice over: component tests for the logic, and a
+real-browser spec that asserts `:modal` matches (proving `showModal()` rather
+than a non-blocking `show()`) and then actually deletes an account through the
+UI and confirms the archive becomes unreachable. That spec mints its own
+session via the service role, so it skips where that secret is absent.
+
+That script earned its keep immediately: it found that **every chat message
+insert would have failed**. PostgREST normalises the column list across a bulk
+insert, so the question row — which omitted `citations` while the answer row
+supplied it — was sent as an explicit `NULL` and rejected by the `NOT NULL`.
+No mocked test would have caught it. There is now a regression test for it in
+the database suite.
+
 ## Testing
 
 | Command                    | What it runs                                       |
@@ -474,7 +1103,17 @@ The project already holds an automation bypass secret; pass it as the
 ## Deploying
 
 Live on Vercel as the project `explain` under the `eunice-modupes-projects`
-scope. Zero config — the proxy, per-locale static pages and image optimisation
+scope.
+
+**`.vercelignore` excludes `.env`, and that matters.** `vercel deploy` does not
+exclude dotenv files on its own, and Next.js loads `.env` at runtime — so
+without it every local secret ships inside the deployment, readable by anyone
+who can view the deployment source and impossible to rotate from the dashboard.
+Every secret now lives in Vercel's encrypted environment store instead. If a
+server feature works locally but 503s in production, the variable is missing
+from Vercel rather than from `.env`.
+
+Zero config — the proxy, per-locale static pages and image optimisation
 are all detected automatically.
 
 ```bash

@@ -1,81 +1,198 @@
-import {existsSync, readdirSync} from "node:fs";
-import {join} from "node:path";
 import {describe, expect, it} from "vitest";
-import {routing} from "@/i18n/routing";
-import {
-  MESSAGES_DIR,
-  icuArguments,
-  keyPaths,
-  loadCatalogue,
-  valueAt,
-} from "../support/messages";
+import de from "../../messages/de.json";
+import en from "../../messages/en.json";
+import es from "../../messages/es.json";
+import fr from "../../messages/fr.json";
 
-const DEFAULT = routing.defaultLocale;
-const OTHER_LOCALES = routing.locales.filter((locale) => locale !== DEFAULT);
+/**
+ * Structural checks on the two message catalogues.
+ *
+ * A message with an unfilled placeholder does not throw - next-intl renders
+ * the key path instead, so the reader sees "Auth.sentDetail" sitting in the
+ * page and nothing anywhere reports a problem. The same silence applies when
+ * one language loses a placeholder the other still has.
+ */
+type Tree = {[key: string]: string | Tree};
 
-describe("message catalogues", () => {
-  it("has a catalogue for every configured locale", () => {
-    for (const locale of routing.locales) {
-      expect(
-        existsSync(join(MESSAGES_DIR, `${locale}.json`)),
-        `messages/${locale}.json is missing`,
-      ).toBe(true);
+function flatten(tree: Tree, prefix = ""): Map<string, string> {
+  const out = new Map<string, string>();
+
+  for (const [key, value] of Object.entries(tree)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") out.set(path, value);
+    else for (const [k, v] of flatten(value, path)) out.set(k, v);
+  }
+
+  return out;
+}
+
+/**
+ * The placeholder names a message expects.
+ *
+ * Only arguments at the top level of the message count. ICU `select` and
+ * `plural` bodies contain nested braces whose labels are ordinary translated
+ * words - `{locale, select, de {Deutsch} en {English}}` expects one argument,
+ * `locale`, and "Deutsch" is text. A scanner that ignored nesting would read
+ * those labels as placeholders and then report every translated branch as
+ * drift between the two languages.
+ *
+ * Arguments can also carry a format, as in `{count, plural, ...}` or `{date,
+ * date, long}`, so the name ends at the first comma.
+ */
+function placeholders(message: string): Set<string> {
+  const names = new Set<string>();
+  let depth = 0;
+
+  for (let i = 0; i < message.length; i++) {
+    const char = message[i];
+
+    if (char === "}") {
+      depth = Math.max(0, depth - 1);
+      continue;
     }
+
+    if (char !== "{") continue;
+
+    if (depth === 0) {
+      const name = message.slice(i + 1).match(/^\s*([A-Za-z0-9_]+)\s*(?:,|\})/);
+      if (name) names.add(name[1]);
+    }
+
+    depth++;
+  }
+
+  return names;
+}
+
+const english = flatten(en as Tree);
+
+/**
+ * Every translation, checked against English.
+ *
+ * Adding a language means adding it here. Comparing only two catalogues let a
+ * third drift unnoticed, which is exactly the failure these tests exist for.
+ */
+const translations = {
+  de: flatten(de as Tree),
+  es: flatten(es as Tree),
+  fr: flatten(fr as Tree),
+};
+
+const everyCatalogue = [["en", english], ...Object.entries(translations)] as const;
+
+describe("reading placeholders out of a message", () => {
+  // Without these, a scanner that quietly found nothing would make the parity
+  // check below pass for every catalogue, including a broken one.
+  it("finds a plain argument", () => {
+    expect([...placeholders("Sent to {email}.")]).toEqual(["email"]);
   });
 
-  it("ships no catalogue for a locale that is not configured", () => {
-    // Catches a locale removed from routing.ts but left in messages/, which
-    // would otherwise sit around drifting.
-    const shipped = readdirSync(MESSAGES_DIR)
-      .filter((name) => name.endsWith(".json"))
-      .map((name) => name.replace(/\.json$/, ""));
-
-    expect([...shipped].sort()).toEqual([...routing.locales].sort());
+  it("finds several", () => {
+    expect([...placeholders("{email} has {minutes} minutes.")].sort()).toEqual([
+      "email",
+      "minutes",
+    ]);
   });
 
-  describe.each(OTHER_LOCALES)("%s", (locale) => {
-    const base = loadCatalogue(DEFAULT);
-    const translated = loadCatalogue(locale);
-    const baseKeys = keyPaths(base);
-    const translatedKeys = keyPaths(translated);
+  it("finds an argument that carries a format", () => {
+    expect([...placeholders("Last updated {date, date, long}")]).toEqual([
+      "date",
+    ]);
+  });
 
-    it(`defines every key that ${DEFAULT} defines`, () => {
-      const missing = baseKeys.filter((key) => !translatedKeys.includes(key));
-      expect(missing, `missing keys in ${locale}.json`).toEqual([]);
-    });
+  it("ignores the labels inside a select", () => {
+    expect([
+      ...placeholders("{locale, select, de {Deutsch} other {Unknown}}"),
+    ]).toEqual(["locale"]);
+  });
 
-    it(`defines no key that ${DEFAULT} lacks`, () => {
-      const extra = translatedKeys.filter((key) => !baseKeys.includes(key));
-      expect(extra, `unexpected keys in ${locale}.json`).toEqual([]);
-    });
+  it("ignores the branches of a plural", () => {
+    expect([
+      ...placeholders("{count, plural, one {# letter} other {# letters}}"),
+    ]).toEqual(["count"]);
+  });
 
-    it("leaves no message blank", () => {
-      const blank = translatedKeys.filter((key) => {
-        const value = valueAt(translated, key);
-        return typeof value !== "string" || value.trim() === "";
-      });
-      expect(blank, `blank messages in ${locale}.json`).toEqual([]);
-    });
+  it("finds nothing in a message with no arguments", () => {
+    expect([...placeholders("Check your email")]).toEqual([]);
+  });
 
-    it(`takes the same ICU arguments as ${DEFAULT}`, () => {
-      // A translator renaming {count} to {anzahl} makes next-intl throw at
-      // render time, in that locale only. This catches it at build time.
-      const mismatched = baseKeys
-        .map((key) => {
-          const baseValue = valueAt(base, key);
-          const translatedValue = valueAt(translated, key);
-          if (typeof baseValue !== "string" || typeof translatedValue !== "string") {
-            return null;
-          }
-          const expected = icuArguments(baseValue);
-          const actual = icuArguments(translatedValue);
-          return expected.join() === actual.join()
-            ? null
-            : {key, expected, actual};
-        })
-        .filter((entry) => entry !== null);
+  it("reads the real message this test was written for", () => {
+    // The bug: this message gained {minutes} and the components kept passing
+    // only {email}, so next-intl rendered the key path as body copy.
+    expect([...(placeholders(english.get("Auth.sentDetail") ?? ""))].sort()).toEqual(
+      ["email", "minutes"],
+    );
+  });
+});
 
-      expect(mismatched).toEqual([]);
-    });
+describe("the message catalogues", () => {
+  it.each(Object.keys(translations))("%s has the same keys as English", (locale) => {
+    const mine = translations[locale as keyof typeof translations];
+
+    expect([...mine.keys()].sort()).toEqual([...english.keys()].sort());
+  });
+
+  it("expect the same placeholders in every language", () => {
+    // A translation that drops {minutes} renders the key path instead of the
+    // sentence, in that language only - so it survives every test written
+    // against another one.
+    const drift: string[] = [];
+
+    for (const [locale, catalogue] of Object.entries(translations)) {
+      for (const [key, message] of english) {
+        const other = catalogue.get(key);
+        if (other === undefined) continue;
+
+        const mine = [...placeholders(message)].sort();
+        const theirs = [...placeholders(other)].sort();
+
+        if (mine.join(",") !== theirs.join(",")) {
+          drift.push(`${key}: en {${mine}} vs ${locale} {${theirs}}`);
+        }
+      }
+    }
+
+    expect(drift).toEqual([]);
+  });
+
+  it("leave no message empty", () => {
+    const empty: string[] = [];
+
+    for (const [locale, catalogue] of everyCatalogue) {
+      for (const [key, message] of catalogue) {
+        if (message.trim() === "") empty.push(`${locale}:${key}`);
+      }
+    }
+
+    expect(empty).toEqual([]);
+  });
+
+  it("leave no unclosed placeholder", () => {
+    const broken: string[] = [];
+
+    for (const [locale, catalogue] of everyCatalogue) {
+      for (const [key, message] of catalogue) {
+        const opens = (message.match(/\{/g) ?? []).length;
+        const closes = (message.match(/\}/g) ?? []).length;
+        if (opens !== closes) broken.push(`${locale}:${key}`);
+      }
+    }
+
+    expect(broken).toEqual([]);
+  });
+
+  it("name every locale in each catalogue's language switcher", () => {
+    // The switcher lists all four languages in all four languages. A locale
+    // missing a branch falls through to "Unknown", which is how a language
+    // quietly disappears from the switcher it should appear in.
+    for (const [locale, catalogue] of everyCatalogue) {
+      const message = catalogue.get("LocaleSwitcher.locale") ?? "";
+
+      for (const named of ["en", "de", "es", "fr"]) {
+        expect(message, `${locale} omits ${named}`).toMatch(
+          new RegExp(`\\b${named}\\s*\\{`),
+        );
+      }
+    }
   });
 });

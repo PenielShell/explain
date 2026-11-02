@@ -1,0 +1,35 @@
+{
+  "slug": "unreadable-grey",
+  "description": "A flat grey image with no text, to exercise the retake path.",
+  "recordedAt": "2026-10-15T10:40:36.595Z",
+  "request": {
+    "locale": "de",
+    "mediaType": "image/png",
+    "file": "unreadable-grey.png"
+  },
+  "model": "claude-opus-5-5",
+  "stopReason": "end_turn",
+  "usage": {
+    "inputTokens": 2873,
+    "outputTokens": 309
+  },
+  "rawText": "{\"readable\":false,\"unreadable_reason\":\"Auf dem Foto ist nur eine einfarbige graue Fläche zu sehen, kein Brief. Bitte fotografieren Sie den ganzen Brief noch einmal, gut beleuchtet und scharf.\",\"letter_text\":\"\",\"summary\":\"\",\"sender\":null,\"letter_type\":null,\"urgency\":\"none\",\"deadline_date\":null,\"deadline_description\":null,\"amount_value\":null,\"amount_currency\":null,\"reference_number\":null,\"action_steps\":[],\"grounded\":false,\"sources_note\":\"Diese Antwort stützt sich nicht auf offizielle Informationen. Bitte klären Sie Fragen zu Ihrem Brief direkt mit dem Absender.\",\"risk_flags\":[]}",
+  "analysis": {
+    "readable": false,
+    "unreadable_reason": "Auf dem Foto ist nur eine einfarbige graue Fläche zu sehen, kein Brief. Bitte fotografieren Sie den ganzen Brief noch einmal, gut beleuchtet und scharf.",
+    "letter_text": "",
+    "summary": "",
+    "sender": null,
+    "letter_type": null,
+    "urgency": "none",
+    "deadline_date": null,
+    "deadline_description": null,
+    "amount_value": null,
+    "amount_currency": null,
+    "reference_number": null,
+    "action_steps": [],
+    "grounded": false,
+    "sources_note": "Diese Antwort stützt sich nicht auf offizielle Informationen. Bitte klären Sie Fragen zu Ihrem Brief direkt mit dem Absender.",
+    "risk_flags": []
+  }
+}

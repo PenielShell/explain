@@ -1,0 +1,96 @@
+name: Official sources
+
+# Monthly, because these pages change without telling anyone - a deadline is
+# amended, a page moves, a benefit gets renamed (Bürgergeld is already titled
+# "Grundsicherungsgeld" on one of them). A stale corpus produces answers that
+# look sourced and are wrong, which is worse than no sources at all.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Verify official URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Needs no secrets: it only checks that each page still resolves and
+      # still contains the phrases we rely on.
+      - name: Check every URL still resolves and still says what we expect
+        run: npm run sources:verify
+
+  reingest:
+    name: Re-embed changed pages
+    needs: verify
+    runs-on: ubuntu-latest
+    # Skipped automatically when the embedding key isn't configured, so the
+    # workflow doesn't fail every month on a repo that hasn't set it up.
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Skip when no embedding provider is configured
+        id: gate
+        env:
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          if [ -z "$VOYAGE_API_KEY" ] || [ -z "$SUPABASE_URL" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VOYAGE_API_KEY or SUPABASE_URL is not set; skipping re-ingest."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Only pages whose extracted text actually changed are re-embedded; the
+      # rest just get their retrieved_at bumped.
+      - name: Re-ingest
+        if: steps.gate.outputs.configured == 'true'
+        env:
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run sources:ingest
+
+  report:
+    name: Open an issue if a page drifted
+    needs: [verify, reingest]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+
+      # A monthly job nobody is watching needs to make noise when it fails,
+      # or the corpus silently rots.
+      - name: File an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Official sources check failed ($(date -u +%Y-%m))" \
+            --label "sources" \
+            --body "The monthly official-sources check failed. A page may have moved, changed wording, or gone offline — answers citing it could now be stale.
+
+          Run: $RUN_URL
+
+          Next step: \`npm run sources:verify\` locally to see which URL, then update \`content/official-sources.json\`." \
+            || echo "::warning::Could not open an issue (label may not exist)."

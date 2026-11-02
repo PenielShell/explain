@@ -11,17 +11,18 @@
   "HomePage": {
     "eyebrow": "Jetzt im Early Access",
     "title": "Mach Komplexes leicht lesbar",
-    "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um – in der Sprache deiner Leser.",
+    "subtitle": "Explain schreibt komplexe Inhalte in klare, strukturierte Erklärungen um. In der Sprache deiner Leser.",
     "primaryCta": "Jetzt starten",
     "secondaryCta": "So funktioniert's",
-    "stat": "{count, plural, =0 {Noch keine Erklärungen} one {# Erklärung erstellt} other {# Erklärungen erstellt}}",
-    "lastUpdated": "Zuletzt aktualisiert am {date, date, long}"
+    "lastUpdated": "Zuletzt aktualisiert am {date, date, long}",
+    "createAccount": "Konto anlegen",
+    "accountWhy": "Schon Briefe gespeichert? Melden Sie sich an, um sie wieder zu lesen."
   },
   "Features": {
-    "heading": "Auf Klarheit ausgelegt",
+    "heading": "Was die App kann",
     "clarity": {
       "title": "Klare Sprache",
-      "description": "Fachjargon wird durch Wörter ersetzt, die deine Leser schon kennen – ohne an Präzision zu verlieren."
+      "description": "Fachjargon wird durch Wörter ersetzt, die deine Leser schon kennen, ohne an Präzision zu verlieren."
     },
     "structure": {
       "title": "Echte Struktur",
@@ -29,12 +30,40 @@
     },
     "languages": {
       "title": "Jede Sprache",
-      "description": "Oberfläche und Inhalte reisen mit: Übersetzungen sind ab dem ersten Commit eingerichtet."
+      "description": "Oberfläche und Inhalte reisen mit. Übersetzungen sind ab dem ersten Commit eingerichtet."
+    },
+    "photo": {
+      "title": "Foto oder PDF",
+      "description": "Fotografieren Sie den Brief mit dem Handy oder laden Sie ein PDF hoch. Wir lesen ihn und sagen Ihnen, was er bedeutet."
+    },
+    "deadlines": {
+      "title": "Fristerinnerungen",
+      "description": "Wir finden das Datum, stellen es rot nach oben und erinnern Sie 7 Tage und 2 Tage vorher per Mail."
+    },
+    "sources": {
+      "title": "Offizielle Quellen",
+      "description": "Jeder Schritt nennt die offizielle Seite, aus der er stammt. Gibt es keine, sagen wir das, statt zu raten."
+    },
+    "drafts": {
+      "title": "Antwortentwürfe",
+      "description": "Ein neutraler Antwortbrief für Sie, daneben eine Übersetzung, damit Sie vor dem Absenden prüfen können."
+    },
+    "archive": {
+      "title": "Ihr Archiv",
+      "description": "Jeder gespeicherte Brief wird nach Absender sortiert und ist durchsuchbar, bis hin zu den Wörtern im Brief."
+    },
+    "questions": {
+      "title": "Nachfragen",
+      "description": "Fragen Sie alles zu einem gespeicherten Brief. Antworten kommen nur aus diesem Brief und offiziellen Informationen."
+    },
+    "privacy": {
+      "title": "Jederzeit löschbar",
+      "description": "Löschen Sie einen Brief oder Ihr ganzes Konto, wann Sie wollen. Es wird nichts zurückbehalten und keine Kopie gespeichert."
     }
   },
   "LocaleSwitcher": {
     "label": "Sprache",
-    "locale": "{locale, select, en {English} de {Deutsch} other {Unbekannt}}"
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Unbekannt}}"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",
@@ -43,5 +72,215 @@
   },
   "Footer": {
     "builtWith": "Gebaut mit Next.js, TypeScript und Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Brief erklären",
+    "subtitle": "Fotografieren Sie den Brief oder laden Sie ein PDF hoch. Wir lesen ihn und sagen Ihnen, was er bedeutet und was zu tun ist.",
+    "takePhoto": "Foto aufnehmen",
+    "chooseFile": "Datei auswählen",
+    "accepted": "JPEG, PNG, WebP oder PDF, bis {megabytes} MB",
+    "selectedFile": "{name} · {size}",
+    "remove": "Entfernen",
+    "analyze": "Diesen Brief erklären",
+    "compressing": "Bild wird vorbereitet…",
+    "uploading": "Wird hochgeladen…",
+    "reading": "Der Brief wird gelesen…",
+    "retrying": "Das Ergebnis war unvollständig. Wir versuchen es noch einmal…",
+    "privacy": "Ihr Brief wird zum Lesen an Claude gesendet. Es wird noch nichts gespeichert.",
+    "classifying": "Wir ermitteln, um welche Art von Brief es sich handelt…",
+    "retrieving": "Offizielle Informationen werden gesucht…",
+    "back": "Zurück zum Start"
+  },
+  "UploadError": {
+    "tooLarge": "Diese Datei ist {megabytes} MB oder größer. Bitte bleiben Sie unter dem Limit.",
+    "badType": "Wir können JPEG-, PNG-, WebP- und PDF-Dateien lesen.",
+    "empty": "Diese Datei ist leer.",
+    "decode": "Wir konnten dieses Bild nicht öffnen. Fotografieren Sie es bitte erneut.",
+    "declined": "Wir konnten dieses Dokument nicht verarbeiten.",
+    "invalidResult": "Wir konnten auch beim zweiten Versuch keine klare Antwort lesen.",
+    "rateLimited": "Zurzeit zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
+    "unreachable": "Der Dienst war nicht erreichbar. Prüfen Sie Ihre Verbindung.",
+    "noApiKey": "Der Dienst ist nicht konfiguriert.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "Retake": {
+    "title": "Wir konnten das nicht lesen",
+    "tryAgain": "Neues Foto aufnehmen",
+    "tipsHeading": "Das hilft meistens",
+    "tipFlat": "Legen Sie den Brief flach hin und füllen Sie das Bild aus",
+    "tipLight": "Sorgen Sie für gutes Licht ohne Schatten auf der Seite",
+    "tipFocus": "Halten Sie still, bis der Text scharf aussieht"
+  },
+  "Result": {
+    "summaryHeading": "Was das bedeutet",
+    "senderHeading": "Von",
+    "typeHeading": "Art",
+    "urgencyHeading": "Dringlichkeit",
+    "urgency": "{level, select, none {Nichts zu tun} low {Gering} medium {Bald handeln} high {Jetzt handeln} critical {Dringend} other {Unbekannt}}",
+    "deadlineHeading": "Frist",
+    "noDeadline": "Keine Frist genannt",
+    "daysLeft": "{days, plural, =0 {Heute fällig} one {# Tag übrig} other {# Tage übrig}}",
+    "overdue": "{days, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+    "amountHeading": "Betrag",
+    "referenceHeading": "Aktenzeichen",
+    "actionsHeading": "Was zu tun ist",
+    "actionProgress": "{done} von {total} erledigt",
+    "risksHeading": "Darauf achten",
+    "risk": "{flag, select, deadline_soon {Eine Frist läuft bald ab} money_owed {Es wird Geld gefordert} legal_consequence {Nichtstun hat rechtliche Folgen} benefit_at_risk {Eine Zahlung oder Leistung könnte wegfallen} appeal_window {Sie haben möglicherweise nur begrenzt Zeit zum Widerspruch} personal_data_requested {Es werden persönliche Unterlagen oder Daten verlangt} possible_scam {Einige Angaben wirken ungewöhnlich – prüfen Sie den Absender} other {Genauer ansehen}}",
+    "disclaimer": "Dies ist eine automatische Auswertung Ihres Briefes und keine Rechtsberatung. Sie kann Dinge übersehen oder falsch lesen. Prüfen Sie Wichtiges am Brief selbst und fragen Sie im Zweifel beim Absender oder einer Beratungsstelle nach.",
+    "startOver": "Weiteren Brief erklären",
+    "sourcesLabel": "{count, plural, one {# offizielle Quelle} other {# offizielle Quellen}}",
+    "sourceCheckedOn": "geprüft am {date, date, medium}",
+    "noSourcesTitle": "Keine offizielle Quelle gefunden",
+    "noSourcesFallback": "Wir haben keine offizielle Seite zu dieser Briefart gefunden. Diese Schritte sind daher nicht durch offizielle Informationen belegt. Prüfen Sie Wichtiges beim Absender.",
+    "stepUnsourced": "Keine offizielle Quelle für diesen Schritt",
+    "showSources": "Quellen"
+  },
+  "Auth": {
+    "saveTitle": "Diesen Brief speichern?",
+    "savePrompt": "Bewahren Sie ihn in Ihrem Archiv auf und werden Sie vor der Frist erinnert. Wir senden Ihnen einen Anmeldelink – ohne Passwort.",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "emailPlaceholder": "sie@beispiel.de",
+    "sendLink": "Link per E-Mail senden",
+    "sending": "Wird gesendet…",
+    "sent": "Prüfen Sie Ihre E-Mails",
+    "sentDetail": "Wir haben einen Anmeldelink an {email} geschickt. Öffnen Sie ihn innerhalb von {minutes} Minuten auf diesem Gerät, dann wird Ihr Brief gespeichert.",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "signInTitle": "Anmelden",
+    "signInPrompt": "Melden Sie sich an, um Ihre gespeicherten Briefe zu sehen. Mit Passwort oder mit einem Link per E-Mail.",
+    "signedIn": "Angemeldet",
+    "savedTitle": "Brief gespeichert",
+    "savedDetail": "Er liegt in Ihrem Archiv.",
+    "viewArchive": "Zu meinen Briefen",
+    "saving": "Ihr Brief wird gespeichert…",
+    "notNow": "Jetzt nicht"
+  },
+  "AuthError": {
+    "badEmail": "Das sieht nicht wie eine E-Mail-Adresse aus.",
+    "rateLimited": "Gerade zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
+    "sendFailed": "Wir konnten den Link nicht senden. Bitte versuchen Sie es erneut.",
+    "link": "Dieser Link hat nicht funktioniert. Er ist möglicherweise abgelaufen – fordern Sie einen neuen an.",
+    "saveFailed": "Wir konnten den Brief nicht speichern. Bitte versuchen Sie es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "emailRateLimited": "Wir können zurzeit nur wenige Anmeldemails pro Stunde versenden, und dieses Limit ist erreicht. Bitte versuchen Sie es später noch einmal. Ihr Brief bleibt so lange auf diesem Gerät gespeichert.",
+    "invalidCredentials": "Diese E-Mail-Adresse und dieses Passwort passen zu keinem Konto.",
+    "emailNotConfirmed": "Ihr Konto ist noch nicht bestätigt. Öffnen Sie den Bestätigungslink aus unserer E-Mail oder lassen Sie sich einen neuen Anmeldelink schicken.",
+    "passwordTooShort": "Dieses Passwort ist zu kurz.",
+    "passwordTooLong": "Dieses Passwort ist zu lang. Passwörter dürfen höchstens 72 Byte haben.",
+    "passwordTooCommon": "Dieses Passwort ist zu leicht zu erraten. Bitte wählen Sie ein anderes.",
+    "passwordRejected": "Dieses Passwort wurde abgelehnt. Bitte wählen Sie ein anderes.",
+    "signUpFailed": "Das Konto konnte nicht angelegt werden. Bitte versuchen Sie es erneut.",
+    "noAuth": "Konten sind im Moment nicht verfügbar."
+  },
+  "Archive": {
+    "title": "Meine Briefe",
+    "searchLabel": "Ihre Briefe durchsuchen",
+    "searchPlaceholder": "Absender, Aktenzeichen oder Wörter aus dem Brief",
+    "search": "Suchen",
+    "clear": "Zurücksetzen",
+    "empty": "Sie haben noch keine Briefe gespeichert.",
+    "emptySearch": "Nichts passt zu „{query}“.",
+    "explainOne": "Brief erklären",
+    "unknownSender": "Unbekannter Absender",
+    "letterCount": "{count, plural, one {# Brief} other {# Briefe}}",
+    "dueOn": "Fällig {date, date, medium}",
+    "noDeadline": "Keine Frist",
+    "open": "Öffnen"
+  },
+  "Detail": {
+    "back": "Alle Briefe",
+    "savedOn": "Gespeichert {date, date, medium}",
+    "delete": "Diesen Brief löschen",
+    "deleting": "Wird gelöscht…",
+    "chatTitle": "Zu diesem Brief fragen",
+    "chatPrompt": "Fragen werden nur aus diesem Brief und offiziellen Informationen beantwortet.",
+    "chatPlaceholder": "Was passiert, wenn ich die Frist verpasse?",
+    "ask": "Fragen",
+    "asking": "Wird gesucht…",
+    "notAnswered": "Dieser Brief und die offiziellen Quellen beantworten das nicht.",
+    "sourcesConsulted": "{count, plural, =0 {Keine offiziellen Quellen passten} one {# offizielle Quelle geprüft} other {# offizielle Quellen geprüft}}",
+    "draftTitle": "Antwort entwerfen",
+    "draftPrompt": "Wir entwerfen nur neutrale Verwaltungsschreiben. Einen Widerspruch schreiben wir nicht – das ist ein Rechtsakt mit eigenen Fristen.",
+    "draftType": "Was müssen Sie schreiben?",
+    "draftNotes": "Sollen wir etwas berücksichtigen? (optional)",
+    "draftGenerate": "Entwurf erstellen",
+    "drafting": "Wird entworfen…",
+    "draftOfficial": "Zum Absenden",
+    "draftTranslated": "Was darin steht",
+    "draftSubject": "Betreff",
+    "draftRefusedTitle": "Das entwerfen wir nicht",
+    "placeholdersNote": "Füllen Sie die Teile in [eckigen Klammern] aus, bevor Sie absenden.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "deleteTitle": "Diesen Brief löschen?",
+    "deleteBody": "Damit werden der Brief, seine Frist und alle Erinnerungen sowie alle Fragen dazu entfernt. Das kann nicht rückgängig gemacht werden und wir behalten keine Kopie.",
+    "deleteCta": "Brief löschen"
+  },
+  "ReplyType": {
+    "submit_documents": "Angeforderte Unterlagen einsenden",
+    "request_extension": "Um mehr Zeit bitten",
+    "request_clarification": "Nachfragen, was gemeint oder nötig ist",
+    "confirm_receipt": "Erhalt des Briefes bestätigen",
+    "report_change": "Eine Änderung meiner Verhältnisse mitteilen"
+  },
+  "Account": {
+    "title": "Konto",
+    "email": "Angemeldet als {email}",
+    "deleteTitle": "Mein Konto löschen",
+    "deleteWarning": "Dies löscht Ihr Konto, alle gespeicherten Briefe, deren Fristen, Ihre Fragen und alle offenen Erinnerungen. Es kann nicht rückgängig gemacht werden und wir behalten keine Kopie.",
+    "deleteConfirm": "Tippen Sie LÖSCHEN zur Bestätigung",
+    "deleteWord": "LÖSCHEN",
+    "delete": "Mein Konto endgültig löschen",
+    "deleting": "Wird gelöscht…",
+    "deleted": "Ihr Konto und alle Ihre Briefe wurden gelöscht.",
+    "deleteDialogTitle": "Konto wirklich löschen?"
+  },
+  "Dialog": {
+    "cancel": "Abbrechen",
+    "working": "Wird gelöscht…",
+    "typeToConfirm": "Tippen Sie {word} zur Bestätigung"
+  },
+  "Legal": {
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "disclaimer": "Haftungsausschluss",
+    "updated": "Stand: {date, date, long}",
+    "incompleteTitle": "Diese Seite ist noch nicht vollständig",
+    "incompleteBody": "Die nach § 5 DDG erforderliche Anschrift ist noch nicht eingetragen. Solange das so ist, erfüllt diese Seite die Impressumspflicht nicht und wird von Suchmaschinen ausgeschlossen.",
+    "incompleteFields": "Es fehlen noch: {fields}",
+    "field": {
+      "name": "Name",
+      "street": "Straße und Hausnummer",
+      "postalCode": "Postleitzahl",
+      "city": "Ort",
+      "email": "E-Mail-Adresse"
+    }
+  },
+  "LinkExpired": {
+    "eyebrow": "Link abgelaufen",
+    "title": "Dieser Anmeldelink ist abgelaufen",
+    "body": "Anmeldelinks sind {minutes} Minuten gültig. Der Link, den Sie gerade geöffnet haben, gilt deshalb nicht mehr. Das passiert auch, wenn der Link schon einmal benutzt wurde.",
+    "reassurance": "Es ist nichts verloren. Fordern Sie einen neuen Link an; er bringt Sie dorthin, wohin dieser Link geführt hätte.",
+    "requestNew": "Neuen Link senden",
+    "backHome": "Zurück zum Anfang",
+    "tip": "Öffnen Sie den neuen Link auf dem Gerät, von dem Sie ihn angefordert haben."
+  },
+  "Password": {
+    "methodLabel": "Wie möchten Sie sich anmelden?",
+    "methodPassword": "Mit Passwort",
+    "methodLink": "Mit E-Mail-Link",
+    "modeLabel": "Anmelden oder Konto anlegen",
+    "signIn": "Anmelden",
+    "signUp": "Konto anlegen",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "passwordLabel": "Ihr Passwort",
+    "passwordHint": "Mindestens {count} Zeichen.",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "signInAction": "Anmelden",
+    "createAccount": "Konto anlegen",
+    "working": "Einen Moment…",
+    "confirmSent": "Fast fertig. Wir haben einen Bestätigungslink an {email} geschickt. Öffnen Sie ihn, dann ist Ihr Konto bereit — danach können Sie sich mit Ihrem Passwort anmelden."
   }
 }

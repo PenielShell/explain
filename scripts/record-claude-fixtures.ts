@@ -14,6 +14,7 @@ import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import {buildExplainRequest, resolveLocale} from "../src/lib/explain-request";
+import {buildAnalysisRequest} from "../src/lib/letter-analysis";
 
 type ExampleLetter = {
   slug: string;
@@ -25,6 +26,9 @@ type ExampleLetter = {
 const ROOT = process.cwd();
 const LETTERS = join(ROOT, "tests/fixtures/letters.json");
 const OUT_DIR = join(ROOT, "tests/fixtures/claude");
+const DOCUMENTS = join(ROOT, "tests/fixtures/documents.json");
+const DOCUMENT_DIR = join(ROOT, "tests/fixtures/documents");
+const ANALYSIS_OUT_DIR = join(ROOT, "tests/fixtures/analysis");
 
 // Opus 5.5, USD per million tokens. Only used to print what a run cost.
 const INPUT_USD_PER_MTOK = 4;
@@ -90,12 +94,83 @@ async function main() {
     );
   }
 
+  // Document analyses: the image/PDF path through the analyze route.
+  type ExampleDocument = {
+    slug: string;
+    file: string;
+    mediaType: string;
+    locale: string;
+    description: string;
+  };
+
+  const documents: ExampleDocument[] = JSON.parse(
+    readFileSync(DOCUMENTS, "utf8"),
+  );
+  const selectedDocuments = only
+    ? documents.filter((document) => document.slug === only)
+    : documents;
+
+  if (selectedDocuments.length > 0) {
+    mkdirSync(ANALYSIS_OUT_DIR, {recursive: true});
+  }
+
+  for (const document of selectedDocuments) {
+    const locale = resolveLocale(document.locale);
+    process.stdout.write(`recording ${document.slug} (${locale}) ... `);
+
+    const base64 = readFileSync(join(DOCUMENT_DIR, document.file)).toString(
+      "base64",
+    );
+
+    // Streamed, like the route, so the recorded message is the same shape.
+    const stream = client.messages.stream(
+      buildAnalysisRequest({mediaType: document.mediaType, base64, locale}),
+    );
+    const message = await stream.finalMessage();
+
+    inputTokens += message.usage.input_tokens;
+    outputTokens += message.usage.output_tokens;
+
+    const text = message.content
+      .filter((block) => block.type === "text")
+      .map((block) => (block as {text: string}).text)
+      .join("");
+
+    writeFileSync(
+      join(ANALYSIS_OUT_DIR, `${document.slug}.json`),
+      `${JSON.stringify(
+        {
+          slug: document.slug,
+          description: document.description,
+          recordedAt: new Date().toISOString(),
+          request: {locale, mediaType: document.mediaType, file: document.file},
+          model: message.model,
+          stopReason: message.stop_reason,
+          usage: {
+            inputTokens: message.usage.input_tokens,
+            outputTokens: message.usage.output_tokens,
+          },
+          // The raw JSON the model produced, so a test can replay the exact
+          // text the route parses.
+          rawText: text,
+          analysis: JSON.parse(text),
+        },
+        null,
+        2,
+      )}\n`,
+    );
+
+    console.log(
+      `${message.usage.input_tokens} in / ${message.usage.output_tokens} out`,
+    );
+  }
+
   const cost =
     (inputTokens / 1e6) * INPUT_USD_PER_MTOK +
     (outputTokens / 1e6) * OUTPUT_USD_PER_MTOK;
 
   console.log(
-    `\nRecorded ${selected.length} fixture(s). ` +
+    `\nRecorded ${selected.length + selectedDocuments.length} fixture(s). ` +
       `${inputTokens} input + ${outputTokens} output tokens, about $${cost.toFixed(4)}.`,
   );
 }

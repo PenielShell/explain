@@ -1,0 +1,98 @@
+{
+  "comment": "Official pages that explain the most common letter types. Every URL is verified by scripts/verify-sources.mjs; nothing here is added from memory.",
+  "letterTypes": [
+    {
+      "key": "buergergeld_mitwirkung",
+      "label_en": "Benefit office request to cooperate",
+      "label_de": "Aufforderung zur Mitwirkung (Jobcenter)",
+      "sources": [
+        {"url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/buergergeld/pflichten-verstehen-und-beachten/rechte-pflichten-minderungen", "publisher": "Bundesagentur für Arbeit", "expect": ["Pflicht"]},
+        {"url": "https://www.gesetze-im-internet.de/sgb_1/__60.html", "publisher": "Bundesministerium der Justiz", "expect": ["Angabe von Tatsachen"]},
+        {"url": "https://www.gesetze-im-internet.de/sgb_1/__66.html", "publisher": "Bundesministerium der Justiz", "expect": ["Folgen fehlender Mitwirkung"]}
+      ]
+    },
+    {
+      "key": "buergergeld_bescheid",
+      "label_en": "Benefit decision",
+      "label_de": "Leistungsbescheid (Bürgergeld)",
+      "sources": [
+        {"url": "https://www.arbeitsagentur.de/wissensdatenbank-sgbii/60-buergergeld-auskunftspflicht-mitwirkungspflicht-dritter", "publisher": "Bundesagentur für Arbeit", "expect": ["Auskunftspflicht"]},
+        {"url": "https://www.arbeitsagentur.de/leichte-sprache/grundsicherung-und-buergergeld", "publisher": "Bundesagentur für Arbeit", "expect": ["Bescheid"]}
+      ]
+    },
+    {
+      "key": "kindergeld_bescheid",
+      "label_en": "Child benefit decision",
+      "label_de": "Kindergeldbescheid (Familienkasse)",
+      "sources": [
+        {"url": "https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer", "publisher": "Familienkasse / Bundesagentur für Arbeit", "expect": ["Kindergeld"]},
+        {"url": "https://www.arbeitsagentur.de/datei/merkblatt-kindergeld-kg2-fuer-2026_ba057307.pdf", "publisher": "Familienkasse / Bundesagentur für Arbeit", "expect": []}
+      ]
+    },
+    {
+      "key": "mahnbescheid",
+      "label_en": "Court order for payment",
+      "label_de": "Mahnbescheid (gerichtliches Mahnverfahren)",
+      "sources": [
+        {"url": "https://www.mahngerichte.de/verfahrensueberblick/verfahrensablauf/", "publisher": "Mahngerichte der Länder", "expect": ["Mahnverfahren"]},
+        {"url": "https://www.mahngerichte.de/verfahrensueberblick/verfahrensablauf/widerspruch/", "publisher": "Mahngerichte der Länder", "expect": ["Widerspruch"]},
+        {"url": "https://www.mahngerichte.de/verfahrensueberblick/verfahrensablauf/vollstreckungsbescheid/", "publisher": "Mahngerichte der Länder", "expect": ["Vollstreckungsbescheid"]}
+      ]
+    },
+    {
+      "key": "rentenbescheid",
+      "label_en": "Pension decision",
+      "label_de": "Rentenbescheid",
+      "sources": [
+        {"url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/In-der-Rente/Mein-Rentenbescheid/mein-rentenbescheid_node.html", "publisher": "Deutsche Rentenversicherung", "expect": ["Rentenbescheid"]},
+        {"url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Glossareintraege/DE/W/widerspruch.html", "publisher": "Deutsche Rentenversicherung", "expect": ["Widerspruch"]}
+      ]
+    },
+    {
+      "key": "steuerbescheid",
+      "label_en": "Tax assessment",
+      "label_de": "Steuerbescheid (Finanzamt)",
+      "sources": [
+        {"url": "https://www.gesetze-im-internet.de/ao_1977/__355.html", "publisher": "Bundesministerium der Justiz", "expect": ["Einspruchsfrist"]},
+        {"url": "https://www.gesetze-im-internet.de/ao_1977/__347.html", "publisher": "Bundesministerium der Justiz", "expect": ["Einspruch"]},
+        {"url": "https://ao.bundesfinanzministerium.de/ao/2024/Abgabenordnung/Siebenter-Teil/Zweiter-Abschnitt/Paragraf-355/inhalt.html", "publisher": "Bundesministerium der Finanzen", "expect": ["355"]}
+      ]
+    },
+    {
+      "key": "rundfunkbeitrag",
+      "label_en": "Broadcasting fee assessment",
+      "label_de": "Festsetzungsbescheid Rundfunkbeitrag",
+      "sources": [
+        {"url": "https://www.rundfunkbeitrag.de/widerspruch", "publisher": "ARD ZDF Deutschlandradio Beitragsservice", "expect": ["Widerspruch"]},
+        {"url": "https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/informationen/zahlung", "publisher": "ARD ZDF Deutschlandradio Beitragsservice", "expect": ["Beitrag"]}
+      ]
+    },
+    {
+      "key": "zahlungsaufforderung",
+      "label_en": "Payment demand with late fees",
+      "label_de": "Zahlungsaufforderung / Säumniszuschlag",
+      "sources": [
+        {"url": "https://www.gesetze-im-internet.de/ao_1977/__240.html", "publisher": "Bundesministerium der Justiz", "expect": ["Säumniszuschläge"]},
+        {"url": "https://www.gesetze-im-internet.de/ao_1977/__122.html", "publisher": "Bundesministerium der Justiz", "expect": ["Bekanntgabe"]}
+      ]
+    },
+    {
+      "key": "widerspruch_sozialrecht",
+      "label_en": "Objection in social law",
+      "label_de": "Widerspruch im Sozialrecht",
+      "sources": [
+        {"url": "https://www.gesetze-im-internet.de/sgg/__84.html", "publisher": "Bundesministerium der Justiz", "expect": ["Widerspruch"]},
+        {"url": "https://www.gesetze-im-internet.de/sgb_10/__44.html", "publisher": "Bundesministerium der Justiz", "expect": ["Rücknahme"]}
+      ]
+    },
+    {
+      "key": "bussgeldbescheid",
+      "label_en": "Fine notice",
+      "label_de": "Bußgeldbescheid",
+      "sources": [
+        {"url": "https://www.gesetze-im-internet.de/owig_1968/__67.html", "publisher": "Bundesministerium der Justiz", "expect": ["Einspruch"]},
+        {"url": "https://www.gesetze-im-internet.de/owig_1968/__66.html", "publisher": "Bundesministerium der Justiz", "expect": ["Bußgeldbescheid"]}
+      ]
+    }
+  ]
+}

@@ -11,14 +11,15 @@
   "HomePage": {
     "eyebrow": "Now in early access",
     "title": "Make hard things easy to read",
-    "subtitle": "Explain rewrites dense material into clear, structured explanations — in your reader's language.",
+    "subtitle": "Explain rewrites dense material into clear, structured explanations. In your reader's language.",
     "primaryCta": "Get started",
     "secondaryCta": "See how it works",
-    "stat": "{count, plural, =0 {No explanations yet} one {# explanation generated} other {# explanations generated}}",
-    "lastUpdated": "Last updated {date, date, long}"
+    "lastUpdated": "Last updated {date, date, long}",
+    "createAccount": "Create an account",
+    "accountWhy": "Already saved letters? Sign in to read them again."
   },
   "Features": {
-    "heading": "Built for clarity",
+    "heading": "What it does",
     "clarity": {
       "title": "Plain language",
       "description": "Jargon is replaced with words your reader already knows, without losing precision."
@@ -29,12 +30,40 @@
     },
     "languages": {
       "title": "Every locale",
-      "description": "The interface and your content both travel — translations are wired in from the first commit."
+      "description": "The interface and your content both travel. Translations are wired in from the first commit."
+    },
+    "photo": {
+      "title": "Photo or PDF",
+      "description": "Photograph the letter on your phone or upload a PDF. We read it and tell you what it means."
+    },
+    "deadlines": {
+      "title": "Deadline reminders",
+      "description": "We find the date, put it at the top in red, and email you 7 days and 2 days before it falls due."
+    },
+    "sources": {
+      "title": "Official sources",
+      "description": "Each step cites the official page it came from. When nothing official covers it, we say so instead of guessing."
+    },
+    "drafts": {
+      "title": "Reply drafts",
+      "description": "A neutral reply written for you, shown beside a translation so you can check it before sending."
+    },
+    "archive": {
+      "title": "Your archive",
+      "description": "Every letter you save is grouped by sender and searchable, down to the words printed on it."
+    },
+    "questions": {
+      "title": "Follow up questions",
+      "description": "Ask anything about a letter you have saved. Answers come from that letter and official guidance only."
+    },
+    "privacy": {
+      "title": "Yours to delete",
+      "description": "Delete a letter or your whole account at any time. Nothing is kept back and there is no copy."
     }
   },
   "LocaleSwitcher": {
     "label": "Language",
-    "locale": "{locale, select, en {English} de {Deutsch} other {Unknown}}"
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Unknown}}"
   },
   "NotFound": {
     "title": "Page not found",
@@ -43,5 +72,215 @@
   },
   "Footer": {
     "builtWith": "Built with Next.js, TypeScript and Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Explain a letter",
+    "subtitle": "Take a photo or upload a PDF. We read it and tell you what it means and what to do.",
+    "takePhoto": "Take a photo",
+    "chooseFile": "Choose a file",
+    "accepted": "JPEG, PNG, WebP or PDF, up to {megabytes} MB",
+    "selectedFile": "{name} · {size}",
+    "remove": "Remove",
+    "analyze": "Explain this letter",
+    "compressing": "Preparing the image…",
+    "uploading": "Uploading…",
+    "reading": "Reading the letter…",
+    "retrying": "That did not come back cleanly. Trying once more…",
+    "privacy": "Your letter is sent to Claude to be read. Nothing is stored yet.",
+    "classifying": "Working out what kind of letter this is…",
+    "retrieving": "Looking up official guidance…",
+    "back": "Back to start"
+  },
+  "UploadError": {
+    "tooLarge": "That file is {megabytes} MB or larger. Please keep it under the limit.",
+    "badType": "We can read JPEG, PNG, WebP and PDF files.",
+    "empty": "That file is empty.",
+    "decode": "We could not open that image. Try taking the photo again.",
+    "declined": "We could not process this document.",
+    "invalidResult": "We could not read a clear answer, even after trying twice.",
+    "rateLimited": "Too many requests right now. Try again in a moment.",
+    "unreachable": "We could not reach the service. Check your connection.",
+    "noApiKey": "The service is not configured.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "Retake": {
+    "title": "We could not read that",
+    "tryAgain": "Take another photo",
+    "tipsHeading": "What usually helps",
+    "tipFlat": "Lay the letter flat and fill the frame",
+    "tipLight": "Use good light and avoid shadows across the page",
+    "tipFocus": "Hold still until the text looks sharp"
+  },
+  "Result": {
+    "summaryHeading": "What this means",
+    "senderHeading": "From",
+    "typeHeading": "Type",
+    "urgencyHeading": "Urgency",
+    "urgency": "{level, select, none {No action needed} low {Low} medium {Act soon} high {Act now} critical {Urgent} other {Unknown}}",
+    "deadlineHeading": "Deadline",
+    "noDeadline": "No deadline given",
+    "daysLeft": "{days, plural, =0 {Due today} one {# day left} other {# days left}}",
+    "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+    "amountHeading": "Amount",
+    "referenceHeading": "Reference",
+    "actionsHeading": "What to do",
+    "actionProgress": "{done} of {total} done",
+    "risksHeading": "Watch out for",
+    "risk": "{flag, select, deadline_soon {There is a deadline coming up} money_owed {Money is being asked for} legal_consequence {Ignoring this has legal consequences} benefit_at_risk {A payment or benefit could stop} appeal_window {You may have a limited time to object} personal_data_requested {Personal documents or data are requested} possible_scam {Some details look unusual - check the sender} other {Worth a closer look}}",
+    "disclaimer": "This is an automated reading of your letter, not legal advice. It can miss or misread things. Check anything important against the letter itself, and ask the sender or an advice service if you are unsure.",
+    "startOver": "Explain another letter",
+    "sourcesLabel": "{count, plural, one {# official source} other {# official sources}}",
+    "sourceCheckedOn": "checked {date, date, medium}",
+    "noSourcesTitle": "No official source found",
+    "noSourcesFallback": "We found no official page covering this letter type, so these steps are not backed by official guidance. Check anything important with the sender.",
+    "stepUnsourced": "No official source for this step",
+    "showSources": "Sources"
+  },
+  "Auth": {
+    "saveTitle": "Save this letter?",
+    "savePrompt": "Keep it in your archive and get a reminder before the deadline. We email you a sign-in link — no password.",
+    "emailLabel": "Your email address",
+    "emailPlaceholder": "you@example.com",
+    "sendLink": "Email me a link",
+    "sending": "Sending…",
+    "sent": "Check your email",
+    "sentDetail": "We sent a sign-in link to {email}. Open it within {minutes} minutes on this device and your letter will be saved.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signInTitle": "Sign in",
+    "signInPrompt": "Sign in to see your saved letters. Use a password, or have a link emailed to you.",
+    "signedIn": "Signed in",
+    "savedTitle": "Letter saved",
+    "savedDetail": "It's in your archive.",
+    "viewArchive": "Go to my letters",
+    "saving": "Saving your letter…",
+    "notNow": "Not now"
+  },
+  "AuthError": {
+    "badEmail": "That doesn't look like an email address.",
+    "rateLimited": "Too many requests just now. Please try again in a moment.",
+    "sendFailed": "We couldn't send the link. Please try again.",
+    "link": "That link didn't work. It may have expired — request a new one.",
+    "saveFailed": "We couldn't save the letter. Please try again.",
+    "generic": "Something went wrong. Please try again.",
+    "emailRateLimited": "We can only send a few sign in emails an hour at the moment, and that limit has been reached. Please try again later. Your letter is kept on this device in the meantime.",
+    "invalidCredentials": "That email address and password do not match an account.",
+    "emailNotConfirmed": "Your account is not confirmed yet. Open the confirmation link we emailed you, or ask for a new sign-in link.",
+    "passwordTooShort": "That password is too short.",
+    "passwordTooLong": "That password is too long. Passwords are limited to 72 bytes.",
+    "passwordTooCommon": "That password is too easy to guess. Please choose another.",
+    "passwordRejected": "That password was rejected. Please choose another.",
+    "signUpFailed": "We couldn't create the account. Please try again.",
+    "noAuth": "Accounts are not available at the moment."
+  },
+  "Archive": {
+    "title": "My letters",
+    "searchLabel": "Search your letters",
+    "searchPlaceholder": "Sender, reference number, or words from the letter",
+    "search": "Search",
+    "clear": "Clear",
+    "empty": "You haven't saved any letters yet.",
+    "emptySearch": "Nothing matches \"{query}\".",
+    "explainOne": "Explain a letter",
+    "unknownSender": "Unknown sender",
+    "letterCount": "{count, plural, one {# letter} other {# letters}}",
+    "dueOn": "Due {date, date, medium}",
+    "noDeadline": "No deadline",
+    "open": "Open"
+  },
+  "Detail": {
+    "back": "All letters",
+    "savedOn": "Saved {date, date, medium}",
+    "delete": "Delete this letter",
+    "deleting": "Deleting…",
+    "chatTitle": "Ask about this letter",
+    "chatPrompt": "Questions are answered from this letter and official guidance only.",
+    "chatPlaceholder": "What happens if I miss the date?",
+    "ask": "Ask",
+    "asking": "Looking…",
+    "notAnswered": "This letter and the official sources don't answer that.",
+    "sourcesConsulted": "{count, plural, =0 {No official sources matched} one {# official source consulted} other {# official sources consulted}}",
+    "draftTitle": "Draft a reply",
+    "draftPrompt": "We only draft neutral administrative replies. We won't write an objection or appeal — those are legal acts with their own deadlines.",
+    "draftType": "What do you need to write?",
+    "draftNotes": "Anything we should include? (optional)",
+    "draftGenerate": "Draft it",
+    "drafting": "Drafting…",
+    "draftOfficial": "To send",
+    "draftTranslated": "What it says",
+    "draftSubject": "Subject",
+    "draftRefusedTitle": "We won't draft this",
+    "placeholdersNote": "Fill in the parts in [square brackets] before sending.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "deleteTitle": "Delete this letter?",
+    "deleteBody": "This removes the letter, its deadline and any reminders, and every question you asked about it. It cannot be undone and we keep no copy.",
+    "deleteCta": "Delete letter"
+  },
+  "ReplyType": {
+    "submit_documents": "Send documents they asked for",
+    "request_extension": "Ask for more time",
+    "request_clarification": "Ask what is meant or needed",
+    "confirm_receipt": "Confirm I received the letter",
+    "report_change": "Report a change in my circumstances"
+  },
+  "Account": {
+    "title": "Account",
+    "email": "Signed in as {email}",
+    "deleteTitle": "Delete my account",
+    "deleteWarning": "This deletes your account, every letter you've saved, their deadlines, your questions and any pending reminders. It cannot be undone and we keep no copy.",
+    "deleteConfirm": "Type DELETE to confirm",
+    "deleteWord": "DELETE",
+    "delete": "Delete my account permanently",
+    "deleting": "Deleting…",
+    "deleted": "Your account and all your letters have been deleted.",
+    "deleteDialogTitle": "Delete your account?"
+  },
+  "Dialog": {
+    "cancel": "Cancel",
+    "working": "Deleting…",
+    "typeToConfirm": "Type {word} to confirm"
+  },
+  "Legal": {
+    "impressum": "Legal notice",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "updated": "Last updated {date, date, long}",
+    "incompleteTitle": "This page is not finished",
+    "incompleteBody": "The provider details the law requires of us have not been filled in yet. Until they are, this page does not meet that requirement and is excluded from search engines.",
+    "incompleteFields": "Still missing: {fields}",
+    "field": {
+      "name": "name",
+      "street": "street and number",
+      "postalCode": "postcode",
+      "city": "city",
+      "email": "email address"
+    }
+  },
+  "LinkExpired": {
+    "eyebrow": "Link expired",
+    "title": "That sign-in link has expired",
+    "body": "Sign-in links last {minutes} minutes, so the one you just opened is no longer valid. This also happens if the link has already been used once.",
+    "reassurance": "Nothing is lost. Request a new link and it will take you where this one was going.",
+    "requestNew": "Send me a new link",
+    "backHome": "Back to the start",
+    "tip": "Open the new link on the same device you requested it from."
+  },
+  "Password": {
+    "methodLabel": "How to sign in",
+    "methodPassword": "With a password",
+    "methodLink": "With an email link",
+    "modeLabel": "Sign in or create an account",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "emailLabel": "Your email address",
+    "passwordLabel": "Your password",
+    "passwordHint": "At least {count} characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signInAction": "Sign in",
+    "createAccount": "Create account",
+    "working": "One moment…",
+    "confirmSent": "Almost there. We sent a confirmation link to {email}. Open it and your account is ready — then you can sign in with your password."
   }
 }

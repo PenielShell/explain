@@ -1,10 +1,15 @@
-import {render, screen} from "@testing-library/react";
+import {cleanup, render, screen} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {NextIntlClientProvider} from "next-intl";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 import LocaleSwitcher from "@/components/locale-switcher";
+import {routing} from "@/i18n/routing";
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
+import es from "../../messages/es.json";
+import fr from "../../messages/fr.json";
+
+const CATALOGUES = {en, de, es, fr} as const;
 
 const replace = vi.fn();
 
@@ -13,9 +18,9 @@ vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({replace}),
 }));
 
-function renderSwitcher(locale: "en" | "de") {
+function renderSwitcher(locale: keyof typeof CATALOGUES) {
   return render(
-    <NextIntlClientProvider locale={locale} messages={locale === "de" ? de : en}>
+    <NextIntlClientProvider locale={locale} messages={CATALOGUES[locale]}>
       <LocaleSwitcher />
     </NextIntlClientProvider>,
   );
@@ -26,24 +31,49 @@ describe("LocaleSwitcher", () => {
     replace.mockClear();
   });
 
+  // Endonyms: a reader has to recognise their own language while the UI is
+  // still in a language they do not read. Derived from the routing config and
+  // the catalogue rather than hard-coded, so adding a language is one edit.
+  const ENDONYMS: Record<string, string> = {
+    en: "English",
+    de: "Deutsch",
+    es: "Español",
+    fr: "Français",
+  };
+  const expected = routing.locales.map((locale) => ENDONYMS[locale]);
+
   it("offers every configured locale under its own native name", () => {
-    // Endonyms on purpose: a German-only reader has to recognise their
-    // language while the UI is still in English.
     renderSwitcher("en");
 
     const options = screen.getAllByRole("option");
-    expect(options.map((option) => option.textContent)).toEqual([
-      "English",
-      "Deutsch",
-    ]);
+
+    expect(options).toHaveLength(routing.locales.length);
+    expect(options.map((option) => option.textContent)).toEqual(expected);
   });
 
-  it("names the languages identically in the German UI", () => {
-    renderSwitcher("de");
+  it("names every configured locale, with none left unnamed", () => {
+    // A locale with no branch in the ICU select falls through to "Unknown",
+    // which is how a language disappears from the switcher it belongs in.
+    renderSwitcher("en");
 
-    expect(
-      screen.getAllByRole("option").map((option) => option.textContent),
-    ).toEqual(["English", "Deutsch"]);
+    const names = screen
+      .getAllByRole("option")
+      .map((option) => option.textContent);
+
+    expect(names).not.toContain("Unknown");
+    expect(routing.locales.every((locale) => ENDONYMS[locale])).toBe(true);
+  });
+
+  it("names the languages identically in every UI language", () => {
+    for (const locale of routing.locales) {
+      cleanup();
+      renderSwitcher(locale as keyof typeof CATALOGUES);
+
+      expect(
+        screen.getAllByRole("option").map((option) => option.textContent),
+        `the switcher reads differently in ${locale}`,
+      ).toEqual(expected);
+    }
   });
 
   it("preselects the active locale", () => {

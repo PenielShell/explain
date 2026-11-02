@@ -1,0 +1,89 @@
+name: Deadline reminders
+
+# Hourly, and it does two jobs at once.
+#
+# The reminders themselves: Vercel's Hobby plan allows one cron run per day,
+# and only somewhere inside the hour you name, so a deadline that becomes
+# eligible just after the daily run waits almost a full day. Hourly closes
+# that gap.
+#
+# Keeping the database awake: a free Supabase project is paused after about a
+# week of low activity, and only a query against the database counts - pinging
+# Auth or Storage does not. Every authorised run of this endpoint reads the
+# deadlines table before it decides whether anything is due, so an hourly run
+# is also 24 reads a day.
+#
+# Sending is confined to daylight hours by the route itself: a deadline
+# becomes eligible when the UTC date rolls over, so without that the email
+# would arrive at one or two in the morning in Berlin. The database read still
+# happens on every run, including overnight, which is what matters here.
+on:
+  schedule:
+    - cron: "0 * * * *"
+  # So it can be run by hand, which is also how you wake the schedule back up
+  # after GitHub disables it (see below).
+  workflow_dispatch:
+
+# Overlapping runs would both try to send the same reminder. The unique
+# constraint on (deadline_id, days_before) would stop the double send, but one
+# run would report a failure for something that in fact went out.
+concurrency:
+  group: deadline-reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    name: Trigger the reminder job
+    runs-on: ubuntu-latest
+    steps:
+      # No checkout and no npm install: this only needs to make one request.
+      - name: Skip when the secret is not configured
+        id: gate
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CRON_SECRET is not set as a repository secret, so no reminders can be sent and the database is not being kept awake. Add it under Settings → Secrets and variables → Actions."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Call the reminder endpoint
+        if: steps.gate.outputs.configured == 'true'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          # Overridable so a fork or a staging deployment can point elsewhere
+          # without editing this file.
+          APP_ORIGIN: ${{ vars.APP_ORIGIN || 'https://iexplain.xyz' }}
+        run: |
+          # --fail so a 4xx or 5xx fails the step instead of passing quietly.
+          # Retries cover a cold start or a brief blip, which should not look
+          # like a failed reminder run.
+          response=$(curl --fail --silent --show-error \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            --max-time 120 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_ORIGIN/api/cron/deadline-reminders")
+
+          echo "$response"
+
+          # Surfaced in the run summary so a month of quiet runs can be read
+          # at a glance without opening the logs.
+          echo "### Reminder run" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          echo "$response" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+          # A test sender reaches nobody but the Resend account owner, which
+          # looks exactly like having no reminders due.
+          case "$response" in
+            *'"usingTestSender":true'*)
+              echo "::warning::REMINDER_FROM is Resend's test domain, so reminders reach only the Resend account owner."
+              ;;
+          esac
+
+          case "$response" in
+            *'"failed":0'*) ;;
+            *) echo "::error::At least one reminder failed to send." ; exit 1 ;;
+          esac

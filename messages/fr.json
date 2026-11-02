@@ -1,0 +1,286 @@
+{
+  "Metadata": {
+    "title": "Explain",
+    "description": "Transformez des textes denses en explications que tout le monde peut suivre."
+  },
+  "Nav": {
+    "skipToContent": "Aller au contenu",
+    "features": "Fonctions",
+    "docs": "Documentation"
+  },
+  "HomePage": {
+    "eyebrow": "Désormais en accès anticipé",
+    "title": "Rendez le difficile facile à lire",
+    "subtitle": "Explain réécrit les textes denses en explications claires et structurées. Dans la langue de votre lecteur.",
+    "primaryCta": "Commencer",
+    "secondaryCta": "Voir comment ça marche",
+    "lastUpdated": "Dernière mise à jour : {date, date, long}",
+    "createAccount": "Créer un compte",
+    "accountWhy": "Vous avez déjà enregistré des courriers ? Connectez-vous pour les relire."
+  },
+  "Features": {
+    "heading": "Ce que fait Explain",
+    "clarity": {
+      "title": "Langage clair",
+      "description": "Le jargon est remplacé par des mots que votre lecteur connaît déjà, sans perdre en précision."
+    },
+    "structure": {
+      "title": "Une vraie structure",
+      "description": "Les longs passages deviennent des sections, des résumés et des exemples que l'on peut réellement parcourir."
+    },
+    "languages": {
+      "title": "Toutes les langues",
+      "description": "L'interface et votre contenu voyagent ensemble. Les traductions sont intégrées depuis le premier jour."
+    },
+    "photo": {
+      "title": "Photo ou PDF",
+      "description": "Photographiez le courrier avec votre téléphone ou envoyez un PDF. Nous le lisons et vous disons ce qu'il signifie."
+    },
+    "deadlines": {
+      "title": "Rappels d'échéance",
+      "description": "Nous repérons la date, l'affichons en rouge en haut, et vous écrivons 7 jours puis 2 jours avant l'échéance."
+    },
+    "sources": {
+      "title": "Sources officielles",
+      "description": "Chaque étape cite la page officielle dont elle provient. Quand rien d'officiel ne la couvre, nous le disons au lieu de deviner."
+    },
+    "drafts": {
+      "title": "Brouillons de réponse",
+      "description": "Une réponse neutre rédigée pour vous, affichée à côté de sa traduction pour que vous la vérifiiez avant l'envoi."
+    },
+    "archive": {
+      "title": "Vos archives",
+      "description": "Chaque courrier enregistré est regroupé par expéditeur et peut être recherché, jusqu'aux mots qui y sont imprimés."
+    },
+    "questions": {
+      "title": "Questions complémentaires",
+      "description": "Posez n'importe quelle question sur un courrier enregistré. Les réponses viennent uniquement de ce courrier et des sources officielles."
+    },
+    "privacy": {
+      "title": "À vous de supprimer",
+      "description": "Supprimez un courrier ou tout votre compte quand vous voulez. Rien n'est conservé et il n'en reste aucune copie."
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "locale": "{locale, select, en {English} de {Deutsch} es {Español} fr {Français} other {Inconnu}}"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "Cette page n'existe pas, ou elle a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
+  "Footer": {
+    "builtWith": "Réalisé avec Next.js, TypeScript et Tailwind CSS."
+  },
+  "Upload": {
+    "title": "Expliquer un courrier",
+    "subtitle": "Prenez une photo ou envoyez un PDF. Nous le lisons et vous disons ce qu'il signifie et quoi faire.",
+    "takePhoto": "Prendre une photo",
+    "chooseFile": "Choisir un fichier",
+    "accepted": "JPEG, PNG, WebP ou PDF, jusqu'à {megabytes} Mo",
+    "selectedFile": "{name} · {size}",
+    "remove": "Retirer",
+    "analyze": "Expliquer ce courrier",
+    "compressing": "Préparation de l'image…",
+    "uploading": "Envoi…",
+    "reading": "Lecture du courrier…",
+    "retrying": "La réponse n'est pas revenue correctement. Nouvelle tentative…",
+    "privacy": "Votre courrier est envoyé à Claude pour être lu. Rien n'est encore enregistré.",
+    "classifying": "Identification du type de courrier…",
+    "retrieving": "Consultation des sources officielles…",
+    "back": "Retour à l'accueil"
+  },
+  "UploadError": {
+    "tooLarge": "Ce fichier pèse {megabytes} Mo ou plus. Restez sous la limite.",
+    "badType": "Nous pouvons lire les fichiers JPEG, PNG, WebP et PDF.",
+    "empty": "Ce fichier est vide.",
+    "decode": "Nous n'avons pas pu ouvrir cette image. Reprenez la photo.",
+    "declined": "Nous n'avons pas pu traiter ce document.",
+    "invalidResult": "Nous n'avons pas obtenu de réponse claire, même après deux tentatives.",
+    "rateLimited": "Trop de requêtes en ce moment. Réessayez dans un instant.",
+    "unreachable": "Nous n'avons pas pu joindre le service. Vérifiez votre connexion.",
+    "noApiKey": "Le service n'est pas configuré.",
+    "generic": "Une erreur est survenue. Réessayez."
+  },
+  "Retake": {
+    "title": "Nous n'avons pas pu lire ce document",
+    "tryAgain": "Reprendre une photo",
+    "tipsHeading": "Ce qui aide en général",
+    "tipFlat": "Posez le courrier à plat et remplissez le cadre",
+    "tipLight": "Éclairez bien et évitez les ombres sur la page",
+    "tipFocus": "Ne bougez pas jusqu'à ce que le texte soit net"
+  },
+  "Result": {
+    "summaryHeading": "Ce que cela signifie",
+    "senderHeading": "De",
+    "typeHeading": "Type",
+    "urgencyHeading": "Urgence",
+    "urgency": "{level, select, none {Aucune action requise} low {Faible} medium {Agir bientôt} high {Agir maintenant} critical {Urgent} other {Inconnue}}",
+    "deadlineHeading": "Échéance",
+    "noDeadline": "Aucune échéance indiquée",
+    "daysLeft": "{days, plural, =0 {Échéance aujourd'hui} one {# jour restant} other {# jours restants}}",
+    "overdue": "{days, plural, one {# jour de retard} other {# jours de retard}}",
+    "amountHeading": "Montant",
+    "referenceHeading": "Référence",
+    "actionsHeading": "Quoi faire",
+    "actionProgress": "{done} sur {total} fait",
+    "risksHeading": "À surveiller",
+    "risk": "{flag, select, deadline_soon {Une échéance approche} money_owed {De l'argent est réclamé} legal_consequence {Ignorer ce courrier a des conséquences juridiques} benefit_at_risk {Un versement ou une prestation pourrait s'arrêter} appeal_window {Vous avez peut-être un délai limité pour contester} personal_data_requested {Des documents ou données personnelles sont demandés} possible_scam {Certains détails semblent inhabituels : vérifiez l'expéditeur} other {Mérite un examen plus attentif}}",
+    "disclaimer": "Ceci est une lecture automatique de votre courrier, pas un conseil juridique. Des éléments peuvent être omis ou mal interprétés. Vérifiez tout point important sur le courrier lui-même et interrogez l'expéditeur ou un service de conseil en cas de doute.",
+    "startOver": "Expliquer un autre courrier",
+    "sourcesLabel": "{count, plural, one {# source officielle} other {# sources officielles}}",
+    "sourceCheckedOn": "vérifiée le {date, date, medium}",
+    "noSourcesTitle": "Aucune source officielle trouvée",
+    "noSourcesFallback": "Nous n'avons trouvé aucune page officielle couvrant ce type de courrier ; ces étapes ne sont donc pas appuyées par une source officielle. Vérifiez tout point important auprès de l'expéditeur.",
+    "stepUnsourced": "Aucune source officielle pour cette étape",
+    "showSources": "Sources"
+  },
+  "Auth": {
+    "saveTitle": "Enregistrer ce courrier ?",
+    "savePrompt": "Gardez-le dans vos archives et recevez un rappel avant l'échéance. Nous vous envoyons un lien de connexion par e-mail, sans mot de passe.",
+    "emailLabel": "Votre adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "sendLink": "M'envoyer un lien",
+    "sending": "Envoi…",
+    "sent": "Consultez votre messagerie",
+    "sentDetail": "Nous avons envoyé un lien de connexion à {email}. Ouvrez-le sur cet appareil dans les {minutes} minutes et votre courrier sera enregistré.",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signInTitle": "Connexion",
+    "signInPrompt": "Connectez-vous pour voir vos courriers enregistrés. Avec un mot de passe ou un lien par e-mail.",
+    "signedIn": "Connecté",
+    "savedTitle": "Courrier enregistré",
+    "savedDetail": "Il est dans vos archives.",
+    "viewArchive": "Voir mes courriers",
+    "saving": "Enregistrement de votre courrier…",
+    "notNow": "Pas maintenant"
+  },
+  "AuthError": {
+    "badEmail": "Cela ne ressemble pas à une adresse e-mail.",
+    "rateLimited": "Trop de requêtes à l'instant. Réessayez dans un moment.",
+    "sendFailed": "Nous n'avons pas pu envoyer le lien. Réessayez.",
+    "link": "Ce lien n'a pas fonctionné. Il a peut-être expiré : demandez-en un nouveau.",
+    "saveFailed": "Nous n'avons pas pu enregistrer le courrier. Réessayez.",
+    "generic": "Une erreur est survenue. Réessayez.",
+    "emailRateLimited": "Nous ne pouvons envoyer que quelques e-mails de connexion par heure pour le moment, et cette limite est atteinte. Réessayez plus tard. Votre courrier reste conservé sur cet appareil entre-temps.",
+    "invalidCredentials": "Cette adresse e-mail et ce mot de passe ne correspondent à aucun compte.",
+    "emailNotConfirmed": "Votre compte n'est pas encore confirmé. Ouvrez le lien de confirmation que nous vous avons envoyé, ou demandez un nouveau lien de connexion.",
+    "passwordTooShort": "Ce mot de passe est trop court.",
+    "passwordTooLong": "Ce mot de passe est trop long. Les mots de passe sont limités à 72 octets.",
+    "passwordTooCommon": "Ce mot de passe est trop facile à deviner. Choisissez-en un autre.",
+    "passwordRejected": "Ce mot de passe a été refusé. Choisissez-en un autre.",
+    "signUpFailed": "Nous n'avons pas pu créer le compte. Réessayez.",
+    "noAuth": "Les comptes ne sont pas disponibles pour le moment."
+  },
+  "Archive": {
+    "title": "Mes courriers",
+    "searchLabel": "Rechercher dans vos courriers",
+    "searchPlaceholder": "Expéditeur, numéro de référence ou mots du courrier",
+    "search": "Rechercher",
+    "clear": "Effacer",
+    "empty": "Vous n'avez encore enregistré aucun courrier.",
+    "emptySearch": "Rien ne correspond à « {query} ».",
+    "explainOne": "Expliquer un courrier",
+    "unknownSender": "Expéditeur inconnu",
+    "letterCount": "{count, plural, one {# courrier} other {# courriers}}",
+    "dueOn": "Échéance le {date, date, medium}",
+    "noDeadline": "Aucune échéance",
+    "open": "Ouvrir"
+  },
+  "Detail": {
+    "back": "Tous les courriers",
+    "savedOn": "Enregistré le {date, date, medium}",
+    "delete": "Supprimer ce courrier",
+    "deleting": "Suppression…",
+    "chatTitle": "Poser une question sur ce courrier",
+    "chatPrompt": "Les réponses proviennent uniquement de ce courrier et des sources officielles.",
+    "chatPlaceholder": "Que se passe-t-il si je rate la date ?",
+    "ask": "Demander",
+    "asking": "Recherche…",
+    "notAnswered": "Ni ce courrier ni les sources officielles ne répondent à cela.",
+    "sourcesConsulted": "{count, plural, =0 {Aucune source officielle ne correspond} one {# source officielle consultée} other {# sources officielles consultées}}",
+    "draftTitle": "Rédiger une réponse",
+    "draftPrompt": "Nous ne rédigeons que des réponses administratives neutres. Nous n'écrivons pas de recours ni de réclamation : ce sont des actes juridiques avec leurs propres délais.",
+    "draftType": "Qu'avez-vous besoin d'écrire ?",
+    "draftNotes": "Quelque chose à inclure ? (facultatif)",
+    "draftGenerate": "Rédiger",
+    "drafting": "Rédaction…",
+    "draftOfficial": "À envoyer",
+    "draftTranslated": "Ce que cela dit",
+    "draftSubject": "Objet",
+    "draftRefusedTitle": "Nous ne rédigerons pas ceci",
+    "placeholdersNote": "Complétez les parties entre [crochets] avant l'envoi.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "deleteTitle": "Supprimer ce courrier ?",
+    "deleteBody": "Cela supprime le courrier, son échéance et les rappels associés, ainsi que toutes les questions que vous avez posées à son sujet. C'est irréversible et nous n'en gardons aucune copie.",
+    "deleteCta": "Supprimer le courrier"
+  },
+  "ReplyType": {
+    "submit_documents": "Envoyer les documents demandés",
+    "request_extension": "Demander un délai",
+    "request_clarification": "Demander ce qui est attendu",
+    "confirm_receipt": "Confirmer la réception du courrier",
+    "report_change": "Signaler un changement de situation"
+  },
+  "Account": {
+    "title": "Compte",
+    "email": "Connecté en tant que {email}",
+    "deleteTitle": "Supprimer mon compte",
+    "deleteWarning": "Cela supprime votre compte, tous les courriers enregistrés, leurs échéances, vos questions et les rappels en attente. C'est irréversible et nous n'en gardons aucune copie.",
+    "deleteConfirm": "Tapez SUPPRIMER pour confirmer",
+    "deleteWord": "SUPPRIMER",
+    "delete": "Supprimer définitivement mon compte",
+    "deleting": "Suppression…",
+    "deleted": "Votre compte et tous vos courriers ont été supprimés.",
+    "deleteDialogTitle": "Supprimer votre compte ?"
+  },
+  "Dialog": {
+    "cancel": "Annuler",
+    "working": "Suppression…",
+    "typeToConfirm": "Tapez {word} pour confirmer"
+  },
+  "Legal": {
+    "impressum": "Mentions légales",
+    "privacy": "Confidentialité",
+    "disclaimer": "Avertissement",
+    "updated": "Dernière mise à jour : {date, date, long}",
+    "incompleteTitle": "Cette page n'est pas encore complète",
+    "incompleteBody": "Les coordonnées de l'éditeur exigées par la loi n'ont pas encore été renseignées. En l'état, cette page ne satisfait pas à cette obligation et elle est exclue des moteurs de recherche.",
+    "incompleteFields": "Il manque encore : {fields}",
+    "field": {
+      "name": "nom",
+      "street": "rue et numéro",
+      "postalCode": "code postal",
+      "city": "ville",
+      "email": "adresse e-mail"
+    }
+  },
+  "LinkExpired": {
+    "eyebrow": "Lien expiré",
+    "title": "Ce lien de connexion a expiré",
+    "body": "Les liens de connexion sont valables {minutes} minutes ; celui que vous venez d'ouvrir ne l'est donc plus. Cela arrive aussi si le lien a déjà été utilisé une fois.",
+    "reassurance": "Rien n'est perdu. Demandez un nouveau lien, il vous mènera là où celui-ci allait.",
+    "requestNew": "M'envoyer un nouveau lien",
+    "backHome": "Retour au début",
+    "tip": "Ouvrez le nouveau lien sur l'appareil depuis lequel vous l'avez demandé."
+  },
+  "Password": {
+    "methodLabel": "Comment se connecter",
+    "methodPassword": "Avec un mot de passe",
+    "methodLink": "Avec un lien par e-mail",
+    "modeLabel": "Se connecter ou créer un compte",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "emailLabel": "Votre adresse e-mail",
+    "passwordLabel": "Votre mot de passe",
+    "passwordHint": "Au moins {count} caractères.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signInAction": "Se connecter",
+    "createAccount": "Créer un compte",
+    "working": "Un instant…",
+    "confirmSent": "Presque terminé. Nous avons envoyé un lien de confirmation à {email}. Ouvrez-le et votre compte sera prêt ; vous pourrez ensuite vous connecter avec votre mot de passe."
+  }
+}
