@@ -332,7 +332,7 @@ const privacyDe: LegalDocument = {
         "Anthropic PBC, USA: erhält den hochgeladenen Brief als Bild oder PDF, den daraus gelesenen Text sowie Ihre Nachfragen, um die Erklärung und Antwortentwürfe zu erzeugen.",
         "Voyage AI, USA: erhält eine kurze, aus Ihrem Brief abgeleitete Suchanfrage sowie Ihre Nachfragen, um passende Stellen in offiziellen Quellen zu finden. Der Brief selbst wird nicht an diesen Dienst übermittelt.",
         "Supabase, Inc., USA: Datenbank und Anmeldung. Die Datenbank wird in der Region Frankfurt am Main innerhalb der Europäischen Union betrieben.",
-        "Vercel Inc., USA: Hosting, Auslieferung der Seite und Server-Logfiles.",
+        "Vercel Inc., USA: Hosting, Auslieferung der Seite, Server-Logfiles und Reichweitenmessung (siehe Ziffer 9).",
         "Resend (Plus Five Five, Inc.), USA: Versand der Anmelde- und Erinnerungs-E-Mails.",
       ],
     },
@@ -355,11 +355,13 @@ const privacyDe: LegalDocument = {
       ],
     },
     {
-      heading: "9. Cookies",
+      heading: "9. Cookies und Reichweitenmessung",
       paragraphs: [
         "Wir setzen ausschließlich technisch notwendige Cookies ein, die Ihre Anmeldung aufrechterhalten. Ohne diese Cookies könnten Sie sich nicht anmelden und Ihr Archiv nicht aufrufen.",
         "Diese Cookies sind nach § 25 Abs. 2 Nr. 2 TDDDG einwilligungsfrei, da sie für die Bereitstellung eines von Ihnen ausdrücklich gewünschten Dienstes unbedingt erforderlich sind. Eine Einwilligungsabfrage ist daher nicht erforderlich.",
-        "Cookies zur Analyse, zur Reichweitenmessung oder zu Werbezwecken setzen wir nicht ein. Ein Tracking findet nicht statt.",
+        "Zur Reichweitenmessung nutzen wir Vercel Web Analytics, einen Dienst der Vercel Inc., USA. Erfasst werden die aufgerufenen Seiten, die Verweisquelle, Gerätetyp, Browser und ein aus technischen Angaben abgeleiteter, täglich wechselnder Kennwert. Der Dienst setzt keine Cookies und speichert oder liest keine Informationen auf Ihrem Endgerät.",
+        "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin zu erkennen, welche Seiten genutzt werden und an welcher Stelle die Anwendung fehlerhaft oder unverständlich ist. Eine Einwilligung nach § 25 TDDDG halten wir für nicht erforderlich, weil keine Informationen auf Ihrem Endgerät gespeichert oder ausgelesen werden.",
+        "Wir erstellen keine Nutzerprofile, führen diese Daten nicht mit anderen Quellen zusammen und verfolgen Sie nicht über andere Websites hinweg. Der Inhalt Ihrer Briefe wird nicht an diesen Dienst übermittelt. Sie können der Verarbeitung nach Art. 21 DSGVO jederzeit widersprechen.",
       ],
     },
     {
@@ -478,7 +480,7 @@ const privacyEn: LegalDocument = {
         "Anthropic PBC, USA: receives the uploaded letter as image or PDF, the text read from it, and your follow-up questions, to produce the explanation and reply drafts.",
         "Voyage AI, USA: receives a short search query derived from your letter, and your follow-up questions, to find relevant passages in official sources. The letter itself is not transmitted to this service.",
         "Supabase, Inc., USA: database and authentication. The database runs in the Frankfurt am Main region within the European Union.",
-        "Vercel Inc., USA: hosting, delivery and server log files.",
+        "Vercel Inc., USA: hosting, delivery, server log files and audience measurement (see section 9).",
         "Resend (Plus Five Five, Inc.), USA: sending sign-in and reminder emails.",
       ],
     },
@@ -501,11 +503,13 @@ const privacyEn: LegalDocument = {
       ],
     },
     {
-      heading: "9. Cookies",
+      heading: "9. Cookies and audience measurement",
       paragraphs: [
         "We use only strictly necessary cookies, which keep you signed in. Without them you could not sign in or open your archive.",
         "These require no consent under § 25(2)(2) TDDDG, as they are strictly necessary for a service you expressly requested, so no consent banner is needed.",
-        "We use no analytics, measurement or advertising cookies. There is no tracking.",
+        "For audience measurement we use Vercel Web Analytics, a service of Vercel Inc., USA. It records the pages opened, the referrer, device type, browser, and a daily-rotating value derived from technical details. It sets no cookies and neither stores nor reads information on your device.",
+        "The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest is in knowing which pages are used and where the app is broken or unclear. We consider consent under § 25 TDDDG unnecessary, because nothing is stored on or read from your device.",
+        "We build no user profiles, do not combine this data with other sources, and do not follow you across other websites. The contents of your letters are not sent to this service. You may object to this processing at any time under Art. 21 GDPR.",
       ],
     },
     {

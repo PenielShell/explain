@@ -1,3 +1,4 @@
+import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
 import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
 import {notFound} from "next/navigation";
@@ -127,6 +128,13 @@ export default async function LocaleLayout({
           {children}
           <SiteFooter />
         </NextIntlClientProvider>
+
+        {/* Vercel Web Analytics. Cookieless: it stores nothing on the
+            reader's device, which is why the privacy policy treats it under
+            Art. 6(1)(f) rather than as something needing consent. Disclosed
+            in section 9 of that policy - adding this without saying so would
+            have made "no tracking takes place" untrue. */}
+        <Analytics />
 
         {/* Describes the app to search engines in their own vocabulary. Kept
             here rather than on the page so every route inherits it. */}
