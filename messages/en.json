@@ -160,7 +160,7 @@
     "badEmail": "That doesn't look like an email address.",
     "rateLimited": "Too many requests just now. Please try again in a moment.",
     "sendFailed": "We couldn't send the link. Please try again.",
-    "link": "That link didn't work. It may have expired — request a new one.",
+    "link": "That link didn't work. It may already have been used, or it may have expired — request a new one.",
     "saveFailed": "We couldn't save the letter. Please try again.",
     "generic": "Something went wrong. Please try again.",
     "emailRateLimited": "We can only send a few sign in emails an hour at the moment, and that limit has been reached. Please try again later. Your letter is kept on this device in the meantime.",
@@ -171,7 +171,8 @@
     "passwordTooCommon": "That password is too easy to guess. Please choose another.",
     "passwordRejected": "That password was rejected. Please choose another.",
     "signUpFailed": "We couldn't create the account. Please try again.",
-    "noAuth": "Accounts are not available at the moment."
+    "noAuth": "Accounts are not available at the moment.",
+    "otherBrowser": "That link was opened in a different browser or app from the one you asked for it in — phone mail apps often do this. Open it in that browser, or request a new link here and open it straight away."
   },
   "Archive": {
     "title": "My letters",

@@ -18,11 +18,11 @@ type Method = "password" | "link";
  */
 export default function AuthPanel({
   next,
-  linkError,
+  linkProblem,
   startInSignUp,
 }: {
   next: string;
-  linkError?: boolean;
+  linkProblem?: "link" | "browser";
   startInSignUp?: boolean;
 }) {
   const t = useTranslations("Password");
@@ -31,7 +31,7 @@ export default function AuthPanel({
   // the method to start on - unless they came to open an account, which is a
   // password by definition.
   const [method, setMethod] = useState<Method>(
-    linkError && !startInSignUp ? "link" : "password",
+    linkProblem && !startInSignUp ? "link" : "password",
   );
 
   return (
@@ -61,7 +61,7 @@ export default function AuthPanel({
       {method === "password" ? (
         <PasswordForm next={next} startInSignUp={startInSignUp} />
       ) : (
-        <SignInForm next={next} linkError={linkError} />
+        <SignInForm next={next} linkProblem={linkProblem} />
       )}
     </div>
   );

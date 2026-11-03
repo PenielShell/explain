@@ -160,7 +160,7 @@
     "badEmail": "Das sieht nicht wie eine E-Mail-Adresse aus.",
     "rateLimited": "Gerade zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.",
     "sendFailed": "Wir konnten den Link nicht senden. Bitte versuchen Sie es erneut.",
-    "link": "Dieser Link hat nicht funktioniert. Er ist möglicherweise abgelaufen – fordern Sie einen neuen an.",
+    "link": "Dieser Link hat nicht funktioniert. Möglicherweise wurde er schon benutzt oder ist abgelaufen — fordern Sie einen neuen an.",
     "saveFailed": "Wir konnten den Brief nicht speichern. Bitte versuchen Sie es erneut.",
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "emailRateLimited": "Wir können zurzeit nur wenige Anmeldemails pro Stunde versenden, und dieses Limit ist erreicht. Bitte versuchen Sie es später noch einmal. Ihr Brief bleibt so lange auf diesem Gerät gespeichert.",
@@ -171,7 +171,8 @@
     "passwordTooCommon": "Dieses Passwort ist zu leicht zu erraten. Bitte wählen Sie ein anderes.",
     "passwordRejected": "Dieses Passwort wurde abgelehnt. Bitte wählen Sie ein anderes.",
     "signUpFailed": "Das Konto konnte nicht angelegt werden. Bitte versuchen Sie es erneut.",
-    "noAuth": "Konten sind im Moment nicht verfügbar."
+    "noAuth": "Konten sind im Moment nicht verfügbar.",
+    "otherBrowser": "Dieser Link wurde in einem anderen Browser oder einer anderen App geöffnet als dort, wo Sie ihn angefordert haben — bei Mail-Apps auf dem Handy passiert das häufig. Öffnen Sie ihn in jenem Browser, oder fordern Sie hier einen neuen Link an und öffnen Sie ihn direkt."
   },
   "Archive": {
     "title": "Meine Briefe",

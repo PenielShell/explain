@@ -6,10 +6,10 @@ import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 
 export default function SignInForm({
   next,
-  linkError,
+  linkProblem,
 }: {
   next: string;
-  linkError?: boolean;
+  linkProblem?: "link" | "browser";
 }) {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
@@ -79,9 +79,9 @@ export default function SignInForm({
 
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
-      {linkError ? (
+      {linkProblem ? (
         <p role="alert" className="border-2 border-dashed border-stamp/45 p-4 text-sm">
-          {tError("link")}
+          {tError(linkProblem === "browser" ? "otherBrowser" : "link")}
         </p>
       ) : null}
 

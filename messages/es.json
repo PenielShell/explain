@@ -160,7 +160,7 @@
     "badEmail": "Eso no parece una dirección de correo.",
     "rateLimited": "Demasiadas peticiones ahora mismo. Inténtalo en un momento.",
     "sendFailed": "No pudimos enviar el enlace. Inténtalo de nuevo.",
-    "link": "Ese enlace no funcionó. Puede haber caducado: pide uno nuevo.",
+    "link": "Ese enlace no funcionó. Puede que ya se haya usado o que haya caducado: pide uno nuevo.",
     "saveFailed": "No pudimos guardar la carta. Inténtalo de nuevo.",
     "generic": "Algo ha ido mal. Inténtalo de nuevo.",
     "emailRateLimited": "Por ahora solo podemos enviar unos pocos correos de acceso por hora, y se ha alcanzado ese límite. Inténtalo más tarde. Mientras tanto, tu carta se conserva en este dispositivo.",
@@ -171,7 +171,8 @@
     "passwordTooCommon": "Esa contraseña es demasiado fácil de adivinar. Elige otra.",
     "passwordRejected": "Esa contraseña fue rechazada. Elige otra.",
     "signUpFailed": "No pudimos crear la cuenta. Inténtalo de nuevo.",
-    "noAuth": "Las cuentas no están disponibles en este momento."
+    "noAuth": "Las cuentas no están disponibles en este momento.",
+    "otherBrowser": "Ese enlace se abrió en un navegador o una aplicación distintos de donde lo pediste; las aplicaciones de correo del móvil lo hacen a menudo. Ábrelo en ese navegador, o pide aquí un enlace nuevo y ábrelo enseguida."
   },
   "Archive": {
     "title": "Mis cartas",
