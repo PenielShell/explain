@@ -41,22 +41,23 @@ export default async function NewLetterPage({
   const user = await getCurrentUser();
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
-      {/* A link to the start page rather than history.back(): this page is in
-          the sitemap, so a reader can arrive here straight from a search
-          result, and going "back" would then leave the site entirely. */}
-      <Link
-        href="/"
-        className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
-      >
-        {t("back")}
-      </Link>
-
+    <>
       <SignedInBar />
 
-      <div className="mt-6">
-        <LetterUpload signedIn={Boolean(user)} />
-      </div>
-    </main>
+      <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
+        {/* A link to the start page rather than history.back(): this page is in
+            the sitemap, so a reader can arrive here straight from a search
+            result, and going "back" would then leave the site entirely. */}
+        <Link
+          href="/"
+          className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
+        >
+          {t("back")}
+        </Link>
+        <div className="mt-6">
+          <LetterUpload signedIn={Boolean(user)} />
+        </div>
+      </main>
+    </>
   );
 }

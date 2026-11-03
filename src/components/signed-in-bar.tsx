@@ -1,6 +1,4 @@
-import {getTranslations} from "next-intl/server";
-import SignOutButton from "@/components/sign-out-button";
-import {Link} from "@/i18n/navigation";
+import SignedInNav from "@/components/signed-in-nav";
 import {getCurrentUser} from "@/lib/supabase-server";
 
 /**
@@ -17,9 +15,6 @@ import {getCurrentUser} from "@/lib/supabase-server";
 export default async function SignedInBar() {
   const user = await getCurrentUser();
   if (!user?.email) return null;
-
-  const t = await getTranslations("Auth");
-  const tAccount = await getTranslations("Account");
 
   return (
     <div className="border-b border-paper/15 bg-ink/20">
@@ -40,21 +35,7 @@ export default async function SignedInBar() {
           <span className="truncate">{user.email}</span>
         </span>
 
-        <Link
-          href="/letters"
-          className="font-mono text-[0.65rem] uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-paper"
-        >
-          {t("viewArchive")}
-        </Link>
-
-        <Link
-          href="/account"
-          className="font-mono text-[0.65rem] uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-paper"
-        >
-          {tAccount("title")}
-        </Link>
-
-        <SignOutButton />
+        <SignedInNav />
       </div>
     </div>
   );
