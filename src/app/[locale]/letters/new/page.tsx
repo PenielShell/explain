@@ -2,8 +2,10 @@ import type {Metadata} from "next";
 import {getTranslations} from "next-intl/server";
 import {hasLocale} from "next-intl";
 import LetterUpload from "@/components/letter-upload";
+import SignedInBar from "@/components/signed-in-bar";
 import {Link} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
+import {getCurrentUser} from "@/lib/supabase-server";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
@@ -34,6 +36,10 @@ export default async function NewLetterPage({
     namespace: "Upload",
   });
 
+  // Read here rather than in the client: the upload component needs to know
+  // whether to offer a plain "save" or the whole sign-in-by-email detour.
+  const user = await getCurrentUser();
+
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
       {/* A link to the start page rather than history.back(): this page is in
@@ -46,8 +52,10 @@ export default async function NewLetterPage({
         {t("back")}
       </Link>
 
+      <SignedInBar />
+
       <div className="mt-6">
-        <LetterUpload />
+        <LetterUpload signedIn={Boolean(user)} />
       </div>
     </main>
   );

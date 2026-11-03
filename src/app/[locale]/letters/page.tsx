@@ -3,6 +3,7 @@ import {getTranslations} from "next-intl/server";
 import {hasLocale} from "next-intl";
 import {redirect} from "next/navigation";
 import ClaimPendingLetter from "@/components/claim-pending-letter";
+import SignedInBar from "@/components/signed-in-bar";
 import {Link} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
 import {groupBySender, listLetters} from "@/lib/letters-repo";
@@ -50,6 +51,8 @@ export default async function ArchivePage({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
+      <SignedInBar />
+
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
           {t("title")}

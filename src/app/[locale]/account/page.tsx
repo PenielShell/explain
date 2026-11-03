@@ -1,6 +1,7 @@
 import {getTranslations} from "next-intl/server";
 import {redirect} from "next/navigation";
 import DeleteAccount from "@/components/delete-account";
+import SignedInBar from "@/components/signed-in-bar";
 import SignOutButton from "@/components/sign-out-button";
 import {Link} from "@/i18n/navigation";
 import {getCurrentUser} from "@/lib/supabase-server";
@@ -28,6 +29,8 @@ export default async function AccountPage({
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-6 py-12">
+      <SignedInBar />
+
       <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
         {t("title")}
       </h1>

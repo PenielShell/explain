@@ -49,7 +49,7 @@ type State =
   | {name: "retake"; reason: string | null}
   | {name: "error"; messageKey: UploadErrorKey};
 
-export default function LetterUpload() {
+export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
   const t = useTranslations("Upload");
   const tError = useTranslations("UploadError");
   const tRetake = useTranslations("Retake");
@@ -187,6 +187,7 @@ export default function LetterUpload() {
         <SaveLetter
           analysis={state.analysis}
           letterTypeKey={state.letterTypeKey}
+          signedIn={signedIn}
         />
       </div>
     );

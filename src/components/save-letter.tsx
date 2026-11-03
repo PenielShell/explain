@@ -1,13 +1,17 @@
 "use client";
 
 import {useState} from "react";
+import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 import type {LetterAnalysis} from "@/lib/letter-analysis";
-import {storePendingLetter} from "@/lib/pending-letter";
+import {Link} from "@/i18n/navigation";
+import {clearPendingLetter, storePendingLetter} from "@/lib/pending-letter";
 
 type State =
   | {name: "offer"}
+  | {name: "saving"}
+  | {name: "saved"}
   | {name: "sending"}
   | {name: "sent"; email: string}
   | {
@@ -17,6 +21,7 @@ type State =
         | "emailRateLimited"
         | "rateLimited"
         | "sendFailed"
+        | "saveFailed"
         | "generic";
     }
   | {name: "dismissed"};
@@ -29,17 +34,53 @@ type State =
 export default function SaveLetter({
   analysis,
   letterTypeKey,
+  signedIn,
 }: {
   analysis: LetterAnalysis;
   letterTypeKey: string | null;
+  /**
+   * Whether the reader already has a session. Without it this asked a
+   * signed-in reader for their email address and sent them another sign-in
+   * link - so the letter was never saved, and they were told to go and
+   * authenticate when they already had.
+   */
+  signedIn?: boolean;
 }) {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
   const locale = useLocale();
   const [state, setState] = useState<State>({name: "offer"});
   const [email, setEmail] = useState("");
+  const router = useRouter();
 
   if (state.name === "dismissed") return null;
+
+  /** Signed in: no email, no link, just write it to their archive. */
+  async function saveNow() {
+    setState({name: "saving"});
+
+    try {
+      const response = await fetch("/api/letters", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({analysis, letterTypeKey, language: locale}),
+      });
+
+      if (!response.ok) {
+        setState({name: "error", key: "saveFailed"});
+        return;
+      }
+
+      // Nothing is left pending, so a later visit to the archive does not try
+      // to claim a letter that is already in it.
+      clearPendingLetter();
+      setState({name: "saved"});
+      // The archive is server-rendered, so it has to be told this exists.
+      router.refresh();
+    } catch {
+      setState({name: "error", key: "saveFailed"});
+    }
+  }
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -78,6 +119,58 @@ export default function SaveLetter({
     } catch {
       setState({name: "error", key: "generic"});
     }
+  }
+
+  if (state.name === "saved") {
+    return (
+      <section role="status" className="sheet rounded-sm p-6">
+        <h2 className="text-base font-semibold">{t("savedTitle")}</h2>
+        <p className="mt-2 text-base/relaxed text-ink-soft">
+          {t("savedDetail")}
+        </p>
+        <Link
+          href="/letters"
+          className="press mt-4 inline-block border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
+        >
+          {t("viewArchive")}
+        </Link>
+      </section>
+    );
+  }
+
+  if (signedIn) {
+    return (
+      <section className="sheet rounded-sm p-6">
+        <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
+        <p className="mt-2 text-base/relaxed text-ink-soft">
+          {t("savePromptSignedIn")}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={saveNow}
+            disabled={state.name === "saving"}
+            className="press border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp disabled:opacity-50"
+          >
+            {state.name === "saving" ? t("saving") : t("saveCta")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setState({name: "dismissed"})}
+            className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
+          >
+            {t("notNow")}
+          </button>
+        </div>
+
+        {state.name === "error" ? (
+          <p role="alert" className="mt-3 text-base text-stamp">
+            {tError(state.key)}
+          </p>
+        ) : null}
+      </section>
+    );
   }
 
   if (state.name === "sent") {
