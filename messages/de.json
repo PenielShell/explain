@@ -282,6 +282,6 @@
     "signInAction": "Anmelden",
     "createAccount": "Konto anlegen",
     "working": "Einen Moment…",
-    "confirmSent": "Fast fertig. Wir haben einen Bestätigungslink an {email} geschickt. Öffnen Sie ihn, dann ist Ihr Konto bereit — danach können Sie sich mit Ihrem Passwort anmelden."
+    "confirmSent": "Wenn diese Adresse neu ist, haben wir einen Bestätigungslink an {email} geschickt — öffnen Sie ihn, dann ist Ihr Konto bereit. Wenn Sie schon ein Konto haben, wurde nichts verschickt: Gehen Sie zurück und melden Sie sich mit Ihrem Passwort an."
   }
 }

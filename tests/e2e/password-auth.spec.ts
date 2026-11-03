@@ -154,6 +154,11 @@ test.describe("creating an account", () => {
     const status = page.getByRole("status");
     await expect(status).toContainText("new@example.org");
     await expect(status).toContainText(/confirmation link/i);
+    // Supabase answers an address that already has an account exactly the
+    // same way, and sends nothing. Without this the reader is left waiting
+    // for an email that was never sent.
+    await expect(status).toContainText(/already have an account/i);
+    await expect(status).toContainText(/sign in with your password/i);
   });
 
   test("refuses a short password before sending anything", async ({page}) => {

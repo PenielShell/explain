@@ -282,6 +282,6 @@
     "signInAction": "Se connecter",
     "createAccount": "Créer un compte",
     "working": "Un instant…",
-    "confirmSent": "Presque terminé. Nous avons envoyé un lien de confirmation à {email}. Ouvrez-le et votre compte sera prêt ; vous pourrez ensuite vous connecter avec votre mot de passe."
+    "confirmSent": "Si cette adresse est nouvelle, nous avons envoyé un lien de confirmation à {email} — ouvrez-le et votre compte sera prêt. Si vous avez déjà un compte, rien n'a été envoyé : revenez et connectez-vous avec votre mot de passe."
   }
 }

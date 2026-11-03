@@ -282,6 +282,6 @@
     "signInAction": "Sign in",
     "createAccount": "Create account",
     "working": "One moment…",
-    "confirmSent": "Almost there. We sent a confirmation link to {email}. Open it and your account is ready — then you can sign in with your password."
+    "confirmSent": "If that address is new, we have sent a confirmation link to {email} — open it and your account is ready. If you already have an account, nothing was sent: go back and sign in with your password instead."
   }
 }
