@@ -64,7 +64,10 @@ export default function ClaimPendingLetter() {
 
   if (state === "error") {
     return (
-      <p role="alert" className="rounded-xl border-2 border-red-500/50 p-4 text-sm">
+      <p
+        role="alert"
+        className="sheet rounded-sm border-2 border-stamp/50 p-4 text-sm text-ink"
+      >
         {tError("saveFailed")}
       </p>
     );
@@ -73,7 +76,7 @@ export default function ClaimPendingLetter() {
   return (
     <p
       role="status"
-      className="rounded-xl border border-black/10 p-4 text-sm dark:border-white/15"
+      className="sheet rounded-sm p-4 text-sm text-ink"
     >
       {state === "saving" ? t("saving") : `${t("savedTitle")} — ${t("savedDetail")}`}
     </p>
