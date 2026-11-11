@@ -68,24 +68,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #141311;
-    --canvas-deep: #0d0c0b;
-    --canvas-ink: #ece8e1;
+    --canvas: #121110;
+    --canvas-deep: #0a0909;
+    --canvas-ink: #efebe4;
 
-    --paper: #211f1c;
-    --paper-shade: #272521;
-    --paper-edge: #343029;
+    --paper: #262320;
+    --paper-shade: #2d2a26;
+    --paper-edge: #3b362f;
 
-    --ink: #f2efe9;
-    --ink-soft: #c3bcb1;
-    --ink-faint: #a69e92;
+    --ink: #f4f1eb;
+    --ink-soft: #c7c0b5;
+    --ink-faint: #a49c90;
 
-    --rule: #363229;
+    --rule: #3b362f;
 
     /* Terracotta is far too dark to read on a dark card, so it lifts. */
-    --stamp: #e8876a;
-    --stamp-soft: #f0a289;
-    --seal: #f0a289;
+    --stamp: #ea8a68;
+    --stamp-soft: #f2a98d;
+    --seal: #f2a98d;
 
     --shadow-1:
       0 1px 2px rgb(0 0 0 / 40%),
@@ -101,19 +101,19 @@
 }
 
 :root[data-theme="dark"] {
-  --canvas: #141311;
-  --canvas-deep: #0d0c0b;
-  --canvas-ink: #ece8e1;
-  --paper: #211f1c;
-  --paper-shade: #272521;
-  --paper-edge: #343029;
-  --ink: #f2efe9;
-  --ink-soft: #c3bcb1;
-  --ink-faint: #a69e92;
-  --rule: #363229;
-  --stamp: #e8876a;
-  --stamp-soft: #f0a289;
-  --seal: #f0a289;
+  --canvas: #121110;
+  --canvas-deep: #0a0909;
+  --canvas-ink: #efebe4;
+  --paper: #262320;
+  --paper-shade: #2d2a26;
+  --paper-edge: #3b362f;
+  --ink: #f4f1eb;
+  --ink-soft: #c7c0b5;
+  --ink-faint: #a49c90;
+  --rule: #3b362f;
+  --stamp: #ea8a68;
+  --stamp-soft: #f2a98d;
+  --seal: #f2a98d;
   --edge-light: inset 0 1px 0 rgb(255 255 255 / 7%);
 }
 
@@ -153,30 +153,6 @@ body {
   color: var(--canvas-ink);
   font-family: var(--font-soft), -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--canvas);
-  /* A wide, faint warm bloom from the top, so the page is lit, not flat. */
-  background-image: radial-gradient(
-    ellipse 140% 70% at 50% -20%,
-    color-mix(in oklab, var(--canvas) 86%, white) 0%,
-    transparent 70%
-  );
-  background-attachment: fixed;
-}
-
-/* Fine grain over everything, so large flat areas have tooth rather than
-   looking like a flat fill. Fixed and non-interactive, so it never moves
-   with scroll and never swallows a click. No image request. */
-body::before {
-  content:"";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  background-image: repeating-conic-gradient(
-    rgb(140 120 100 / 3.5%) 0% 25%,
-    transparent 0% 50%
-  );
-  background-size: 3px 3px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -198,41 +174,6 @@ body::before {
   box-shadow:
     var(--edge-light),
     var(--shadow-3);
-}
-
-/* A baseline grid behind long explanations, barely there. */
-/* ---------------------------------------------------------------------------
-   Type
---------------------------------------------------------------------------- */
-
-h1,
-h2,
-.display {
-  font-family: var(--font-display), var(--font-soft), sans-serif;
-  /* Bricolage sets loose by default; headings want to be set tight, and the
-     larger they are the tighter they want to be. */
-  letter-spacing: -0.02em;
-}
-
-h1 {
-  letter-spacing: -0.03em;
-}
-
-/* Large type wants tighter tracking than small type; on a phone the
-   headline is a third of the size it is on a desktop, so it loosens. */
-@media (max-width: 480px) {
-  h1 {
-    letter-spacing: -0.02em;
-  }
-}
-
-.sheet-ruled {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 calc(1.75rem - 1px),
-    color-mix(in oklab, var(--rule) 60%, transparent) calc(1.75rem - 1px) 1.75rem
-  );
-  background-position: 0 0.4rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -478,16 +419,23 @@ input:not([type="checkbox"]):not([type="radio"]),
 }
 
 .underline-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1.5px;
-  transition: background-size 0.32s var(--ease-soft);
+  position: relative;
 }
 
-.underline-draw:hover,
-.underline-draw:focus-visible {
-  background-size: 100% 1.5px;
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-soft);
+}
+
+.underline-draw:hover::after,
+.underline-draw:focus-visible::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

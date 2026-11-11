@@ -16,21 +16,7 @@ export default function Logo({className}: {className?: string}) {
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id="explain-mark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c25535" />
-          <stop offset="1" stopColor="#a23a23" />
-        </linearGradient>
-      </defs>
-
-      <rect
-        x="2"
-        y="2"
-        width="28"
-        height="28"
-        rx="8"
-        fill="url(#explain-mark)"
-      />
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="#b0432b" />
 
       <g fill="#fbfaf8">
         <rect x="8" y="9.5" width="16" height="2.6" rx="1.3" />

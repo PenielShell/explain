@@ -25,7 +25,7 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           gap: 14,
-          backgroundImage: "linear-gradient(180deg, #c25535 0%, #a23a23 100%)",
+          background: "#b0432b",
         }}
       >
         {/* Two uneven lines, then the solid bar they resolve into. */}

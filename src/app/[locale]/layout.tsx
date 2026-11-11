@@ -67,7 +67,7 @@ const monoUi = Spline_Sans_Mono({
 export const viewport: Viewport = {
   themeColor: [
     {media: "(prefers-color-scheme: light)", color: "#f1efea"},
-    {media: "(prefers-color-scheme: dark)", color: "#141311"},
+    {media: "(prefers-color-scheme: dark)", color: "#121110"},
   ],
   colorScheme: "light dark",
 };

@@ -7,14 +7,9 @@
     Geometry, not type: a letter collapses to mush at favicon size. Every
     edge lands on or near a whole pixel at both 16 and 32.
   -->
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c25535" />
-      <stop offset="1" stop-color="#a23a23" />
-    </linearGradient>
-  </defs>
 
   <style>
+    .tile { fill: #b0432b; }
     .line { fill: #fbfaf8; }
 
     /* Browser chrome is often dark. The tile lifts rather than dims, so the
@@ -24,7 +19,7 @@
     }
   </style>
 
-  <rect class="tile" x="2" y="2" width="28" height="28" rx="8" fill="url(#tile)" />
+  <rect class="tile" x="2" y="2" width="28" height="28" rx="8" />
 
   <g class="line">
     <rect x="8" y="9.5" width="16" height="2.6" rx="1.3" />
