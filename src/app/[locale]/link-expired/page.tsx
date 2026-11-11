@@ -33,7 +33,7 @@ export default async function LinkExpiredPage({
         {/* A franked stamp: the letter arrived, just too late to be any use. */}
         <p className="stamp stamp-press text-[0.65rem]">{t("eyebrow")}</p>
 
-        <h1 className="mt-6 text-3xl font-medium tracking-tight">
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight">
           {t("title")}
         </h1>
 

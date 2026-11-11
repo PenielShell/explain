@@ -1,6 +1,10 @@
 import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
-import {DM_Sans, IBM_Plex_Mono} from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Schibsted_Grotesk,
+  Spline_Sans_Mono,
+} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
@@ -16,26 +20,45 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-// DM Sans: geometric but round-shouldered, with open counters that hold up
-// at the small sizes an explanation is actually read at. The previous
-// grotesque was built to shout at 72px; this one is built to be read.
-// Variable, so the weight range costs no extra request.
+// Three faces, each doing one job, and none of them a default.
 //
-// IBM Plex Mono stays for anything the reader should treat as data:
-// reference numbers, dates, section markers, deadlines.
+// Bricolage Grotesque sets the headings. It is wilful - uneven widths,
+// a tight angular bowl on the "a", terminals that do not match - which is
+// exactly what the previous face lacked: DM Sans and Inter are the two most
+// used sans on the web, and a page set in either reads as nobody's decision.
+// Variable, with an optical-size axis, so the display cut is drawn for
+// display rather than being body type enlarged.
 //
-// latin-ext matters here and not only for German: the app also runs in
-// Spanish and French.
-const soft = DM_Sans({
-  variable: "--font-soft",
-  subsets: ["latin", "latin-ext"],
+// Schibsted Grotesk sets the body. Humanist and slightly warm, with open
+// counters that survive being read on a cracked phone by someone who is
+// worried. Character belongs in the headline; the explanation itself should
+// get out of the way.
+//
+// Spline Sans Mono marks anything to be read as data - reference numbers,
+// dates, deadlines - and is narrow enough that a long German reference does
+// not wrap.
+//
+// The latin subset only. Every accented character these four languages use
+// is Latin-1 - ä ö ü ß, é è ç, ñ, ¿ ¡ - so latin-ext would buy nothing and
+// cost a second file per family.
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
+  weight: ["600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
-const monoUi = IBM_Plex_Mono({
+const soft = Schibsted_Grotesk({
+  variable: "--font-soft",
+  weight: ["400", "600"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const monoUi = Spline_Sans_Mono({
   variable: "--font-mono-ui",
-  weight: ["400", "500", "600"],
-  subsets: ["latin", "latin-ext"],
+  weight: ["600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -121,7 +144,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${soft.variable} ${monoUi.variable} h-full antialiased`}
+      className={`${display.variable} ${soft.variable} ${monoUi.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

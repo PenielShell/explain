@@ -195,7 +195,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
 
   return (
     <div className="sheet settle px-6 py-9 sm:px-10 sm:py-12">
-      <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         {t("title")}
       </h1>
       <p className="mt-3 max-w-xl text-lg/relaxed text-ink-soft">
@@ -283,7 +283,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
               role="status"
               className="border border-dashed border-stamp/45 p-5"
             >
-              <p className="font-medium">{tRetake("title")}</p>
+              <p className="font-semibold">{tRetake("title")}</p>
               {state.reason ? (
                 <p className="mt-1.5 text-sm opacity-80">{state.reason}</p>
               ) : null}

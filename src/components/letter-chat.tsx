@@ -91,7 +91,7 @@ export default function LetterChat({
             >
               <p
                 className={`text-sm/relaxed whitespace-pre-line ${
-                  turn.role ==="user" ?"font-medium" :""
+                  turn.role ==="user" ?"font-semibold" :""
                 }`}
               >
                 {turn.content}

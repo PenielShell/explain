@@ -137,6 +137,7 @@
   --font-serif: var(--font-soft);
   --font-mono: var(--font-mono-ui);
   --font-hand: var(--font-soft);
+  --font-display: var(--font-display);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -200,6 +201,31 @@ body::before {
 }
 
 /* A baseline grid behind long explanations, barely there. */
+/* ---------------------------------------------------------------------------
+   Type
+--------------------------------------------------------------------------- */
+
+h1,
+h2,
+.display {
+  font-family: var(--font-display), var(--font-soft), sans-serif;
+  /* Bricolage sets loose by default; headings want to be set tight, and the
+     larger they are the tighter they want to be. */
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+/* Large type wants tighter tracking than small type; on a phone the
+   headline is a third of the size it is on a desktop, so it loosens. */
+@media (max-width: 480px) {
+  h1 {
+    letter-spacing: -0.02em;
+  }
+}
+
 .sheet-ruled {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -216,7 +242,7 @@ body::before {
 .letterhead {
   font-family: var(--font-mono-ui), ui-monospace, monospace;
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-faint);

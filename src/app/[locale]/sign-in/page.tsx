@@ -30,7 +30,7 @@ export default async function SignInPage({
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-6 py-16">
       <div className="sheet px-7 py-9">
-        <h1 className="text-3xl font-medium tracking-tight">
+        <h1 className="text-3xl font-semibold tracking-tight">
           {t("signInTitle")}
         </h1>
         <p className="mt-3 text-base/relaxed text-ink-soft">

@@ -99,7 +99,7 @@ function ConfirmDialogPanel({
       className="sheet m-auto w-[calc(100%-2rem)] max-w-md p-0 text-ink backdrop:bg-black/80"
     >
       <div className="p-6">
-        <h2 id={titleId} className="text-2xl font-medium tracking-tight">
+        <h2 id={titleId} className="text-2xl font-semibold tracking-tight">
           {title}
         </h2>
         <p id={bodyId} className="mt-3 text-sm/relaxed opacity-75">

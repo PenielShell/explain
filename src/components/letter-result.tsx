@@ -81,7 +81,7 @@ export default function LetterResult({
             </p>
           ) : null}
           {analysis.letter_type ? (
-            <p className="mt-1 text-xl/snug font-medium tracking-tight sm:text-2xl">
+            <p className="mt-1 text-xl/snug font-semibold tracking-tight sm:text-2xl">
               {analysis.letter_type}
             </p>
           ) : null}
@@ -99,13 +99,13 @@ export default function LetterResult({
           {analysis.reference_number ? (
             <div className="flex gap-2">
               <dt className="text-ink-faint uppercase">{t("referenceHeading")}</dt>
-              <dd className="font-bold">{analysis.reference_number}</dd>
+              <dd className="font-semibold">{analysis.reference_number}</dd>
             </div>
           ) : null}
           {analysis.amount_value !== null ? (
             <div className="flex gap-2">
               <dt className="text-ink-faint uppercase">{t("amountHeading")}</dt>
-              <dd className="font-bold">
+              <dd className="font-semibold">
                 {analysis.amount_currency
                   ? format.number(analysis.amount_value, {
                       style:"currency",
@@ -140,7 +140,7 @@ export default function LetterResult({
         {deadline ? (
           <>
             <p
-              className={`mt-1 font-mono text-2xl font-bold tracking-tight sm:text-3xl ${
+              className={`mt-1 font-mono text-2xl font-semibold tracking-tight sm:text-3xl ${
                 urgent ?"text-stamp" :""
               }`}
             >
@@ -149,7 +149,7 @@ export default function LetterResult({
             <p
               className={`font-mono text-xs uppercase tracking-wider ${
                 deadline.days < 0
-                  ?"text-stamp font-bold"
+                  ?"text-stamp font-semibold"
                   : urgent
                     ?"text-stamp"
                     :"text-ink-faint"
@@ -260,7 +260,7 @@ export default function LetterResult({
           links: nothing official backs these steps. */}
       {!analysis.grounded ? (
         <section className="mt-8 border border-dashed border-stamp/40 p-5">
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-stamp">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-stamp">
             {t("noSourcesTitle")}
           </h2>
           <p className="mt-2 text-base/relaxed text-ink-soft">
