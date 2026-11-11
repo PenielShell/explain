@@ -1,8 +1,8 @@
 import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
 import {
-  Bricolage_Grotesque,
   Schibsted_Grotesk,
+  Space_Grotesk,
   Spline_Sans_Mono,
 } from "next/font/google";
 import {notFound} from "next/navigation";
@@ -22,12 +22,10 @@ import "../globals.css";
 
 // Three faces, each doing one job, and none of them a default.
 //
-// Bricolage Grotesque sets the headings. It is wilful - uneven widths,
-// a tight angular bowl on the "a", terminals that do not match - which is
-// exactly what the previous face lacked: DM Sans and Inter are the two most
-// used sans on the web, and a page set in either reads as nobody's decision.
-// Variable, with an optical-size axis, so the display cut is drawn for
-// display rather than being body type enlarged.
+// Space Grotesk sets the headings. Its shapes are deliberately engineered -
+// a single-storey "a", a flat-topped "g", squared-off bowls - which gives a
+// headline a point of view instead of the anonymous neutrality of the two
+// most-used sans on the web.
 //
 // Schibsted Grotesk sets the body. Humanist and slightly warm, with open
 // counters that survive being read on a cracked phone by someone who is
@@ -41,7 +39,7 @@ import "../globals.css";
 // The latin subset only. Every accented character these four languages use
 // is Latin-1 - ä ö ü ß, é è ç, ñ, ¿ ¡ - so latin-ext would buy nothing and
 // cost a second file per family.
-const display = Bricolage_Grotesque({
+const display = Space_Grotesk({
   variable: "--font-display",
   weight: ["600"],
   subsets: ["latin"],

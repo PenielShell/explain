@@ -1,8 +1,8 @@
 import type {Metadata} from "next";
 import {headers} from "next/headers";
 import {
-  Bricolage_Grotesque,
   Schibsted_Grotesk,
+  Space_Grotesk,
   Spline_Sans_Mono,
 } from "next/font/google";
 import {hasLocale} from "next-intl";
@@ -17,7 +17,7 @@ import "./globals.css";
 // vintage theme - through two redesigns. Nothing pointed at them any more,
 // but being declared here put three unused families into the shared bundle
 // and eleven font files into every page's preloads.
-const display = Bricolage_Grotesque({
+const display = Space_Grotesk({
   variable: "--font-display",
   weight: ["600"],
   subsets: ["latin"],
