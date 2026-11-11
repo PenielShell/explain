@@ -1,8 +1,8 @@
 "use client";
 
-import {useMemo, useState} from "react";
-import {useFormatter, useTranslations} from "next-intl";
-import type {LetterAnalysis, Urgency} from "@/lib/letter-analysis";
+import {useMemo, useState} from"react";
+import {useFormatter, useTranslations} from"next-intl";
+import type {LetterAnalysis, Urgency} from"@/lib/letter-analysis";
 
 /**
  * The explanation, presented as a letter.
@@ -15,11 +15,11 @@ import type {LetterAnalysis, Urgency} from "@/lib/letter-analysis";
 
 /** Urgency is a rubber stamp. Colour carries no meaning on its own. */
 const URGENCY_STAMP: Record<Urgency, string> = {
-  none: "text-ink-faint",
-  low: "text-ink-faint",
-  medium: "text-stamp-soft",
-  high: "text-stamp",
-  critical: "text-stamp stamp-strong",
+  none:"text-ink-faint",
+  low:"text-ink-faint",
+  medium:"text-stamp-soft",
+  high:"text-stamp",
+  critical:"text-stamp stamp-strong",
 };
 
 function daysBetween(from: Date, to: Date): number {
@@ -31,7 +31,7 @@ function daysBetween(from: Date, to: Date): number {
 /** Links are labelled by host: a reader recognises the authority, not a slug. */
 function hostOf(url: string): string {
   try {
-    return new URL(url).host.replace(/^www\./, "");
+    return new URL(url).host.replace(/^www\./,"");
   } catch {
     return url;
   }
@@ -71,7 +71,7 @@ export default function LetterResult({
   }
 
   return (
-    <article className="sheet sheet-ruled settle rounded-sm px-6 py-8 sm:px-10 sm:py-12">
+    <article className="sheet sheet-ruled settle px-6 py-8 sm:px-10 sm:py-12">
       {/* Letterhead: who wrote, what it is, what it refers to. */}
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -108,7 +108,7 @@ export default function LetterResult({
               <dd className="font-bold">
                 {analysis.amount_currency
                   ? format.number(analysis.amount_value, {
-                      style: "currency",
+                      style:"currency",
                       currency: analysis.amount_currency,
                     })
                   : format.number(analysis.amount_value)}
@@ -132,7 +132,7 @@ export default function LetterResult({
           it is the one thing a reader must not miss. */}
       <section
         className={`mt-8 flex flex-col items-start gap-1 border-y-2 py-5 ${
-          urgent ? "border-stamp/50" : "border-ink-faint/30"
+          urgent ?"border-stamp/50" :"border-ink-faint/30"
         }`}
       >
         <h2 className="letterhead text-[0.7rem]">{t("deadlineHeading")}</h2>
@@ -141,18 +141,18 @@ export default function LetterResult({
           <>
             <p
               className={`mt-1 font-mono text-2xl font-bold tracking-tight sm:text-3xl ${
-                urgent ? "text-stamp" : ""
+                urgent ?"text-stamp" :""
               }`}
             >
-              {format.dateTime(deadline.date, {dateStyle: "long"})}
+              {format.dateTime(deadline.date, {dateStyle:"long"})}
             </p>
             <p
               className={`font-mono text-xs uppercase tracking-wider ${
                 deadline.days < 0
-                  ? "text-stamp font-bold"
+                  ?"text-stamp font-bold"
                   : urgent
-                    ? "text-stamp"
-                    : "text-ink-faint"
+                    ?"text-stamp"
+                    :"text-ink-faint"
               }`}
             >
               {deadline.days < 0
@@ -204,8 +204,8 @@ export default function LetterResult({
                     <span
                       className={`text-base/relaxed ${
                         done.has(index)
-                          ? "text-ink-faint line-through decoration-stamp/60"
-                          : ""
+                          ?"text-ink-faint line-through decoration-stamp/60"
+                          :""
                       }`}
                     >
                       {step.step}

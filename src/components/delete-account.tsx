@@ -1,9 +1,9 @@
 "use client";
 
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {useLocale, useTranslations} from "next-intl";
-import ConfirmDialog from "./confirm-dialog";
+import {useState} from"react";
+import {useRouter} from"next/navigation";
+import {useLocale, useTranslations} from"next-intl";
+import ConfirmDialog from"./confirm-dialog";
 
 export default function DeleteAccount() {
   const t = useTranslations("Account");
@@ -21,7 +21,7 @@ export default function DeleteAccount() {
     setError(null);
 
     try {
-      const response = await fetch("/api/account", {method: "DELETE"});
+      const response = await fetch("/api/account", {method:"DELETE"});
 
       if (!response.ok) {
         setError(tError("generic"));
@@ -50,7 +50,7 @@ export default function DeleteAccount() {
   }
 
   return (
-    <section className="sheet rounded-sm border-2 border-stamp/40 p-6">
+    <section className="sheet border-2 border-stamp/40 p-6">
       <h2 className="text-base font-semibold">{t("deleteTitle")}</h2>
       <p className="mt-2 text-base/relaxed text-ink-soft">{t("deleteWarning")}</p>
 

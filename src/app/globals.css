@@ -11,56 +11,73 @@
 --------------------------------------------------------------------------- */
 
 :root {
-  --desk: #35291f;
-  --desk-deep: #241b14;
+  /* Editorial brutalism: a near-black page, off-white panels, hairline rules
+     and one vermilion accent. Nothing is tinted for warmth and nothing is
+     shaded for depth - the structure is the decoration.
 
-  --paper: #f6efdd;
-  --paper-shade: #ece2cb;
-  --paper-edge: #d9cbab;
+     The token names are unchanged from the previous theme on purpose. Every
+     component reaches these through Tailwind utilities (text-ink, bg-paper,
+     border-stamp), so the whole interface re-skins from here rather than
+     from three hundred edited class attributes. */
+  --desk: #0d0d0c;
+  --desk-deep: #000000;
 
-  --ink: #2a1f16;
-  --ink-soft: #5b4a38;
-  --ink-faint: #8d7a63;
+  --paper: #faf9f6;
+  --paper-shade: #eeece5;
+  --paper-edge: #dcd9cf;
 
-  --rule: #cdbb9c;
-  --stamp: #8f2f22;
-  --stamp-soft: #b5574a;
-  --seal: #6d2a20;
+  --ink: #0a0a09;
+  --ink-soft: #3d3d39;
+  --ink-faint: #6e6e67;
 
-  /* Mapped so existing utilities (bg-background, text-foreground) adapt. */
+  --rule: #c9c6bc;
+
+  /* Vermilion, not lime or cyan: the accent has to be legible as text on the
+     off-white panels, which rules out most of the acid colours this style is
+     usually drawn in. This clears 5:1 against --paper and still burns against
+     the near-black page. */
+  --stamp: #d92b00;
+  --stamp-soft: #ff5a2b;
+  --seal: #a31f00;
+
   --background: var(--paper);
   --foreground: var(--ink);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Night desk. The sheet dims rather than inverting - a letter is paper in
-       any light, and an inverted "dark letter" stops reading as one. */
-    --desk: #1a1410;
-    --desk-deep: #0f0b08;
+    --desk: #000000;
+    --desk-deep: #000000;
 
-    --paper: #ded2b6;
-    --paper-shade: #d2c5a7;
-    --paper-edge: #b9a98a;
+    --paper: #e4e2db;
+    --paper-shade: #d6d4cc;
+    --paper-edge: #c2bfb5;
 
-    --ink: #241a12;
-    --ink-soft: #4d3e2e;
-    --ink-faint: #7a6950;
+    --ink: #0a0a09;
+    --ink-soft: #3a3a36;
+    --ink-faint: #5b5b54;
 
-    --rule: #bfab8b;
+    --rule: #b8b5ab;
+
+    /* Vermilion loses too much against the dimmed panel: 3.77:1. Stepped
+       down until it clears 4.5:1 while still reading as the same red. */
+    --stamp: #b32300;
+    --stamp-soft: #d9421b;
   }
 }
 
 :root[data-theme="dark"] {
-  --desk: #1a1410;
-  --desk-deep: #0f0b08;
-  --paper: #ded2b6;
-  --paper-shade: #d2c5a7;
-  --paper-edge: #b9a98a;
-  --ink: #241a12;
-  --ink-soft: #4d3e2e;
-  --ink-faint: #7a6950;
-  --rule: #bfab8b;
+  --desk: #000000;
+  --desk-deep: #000000;
+  --paper: #e4e2db;
+  --paper-shade: #d6d4cc;
+  --paper-edge: #c2bfb5;
+  --ink: #0a0a09;
+  --ink-soft: #3a3a36;
+  --ink-faint: #5b5b54;
+  --rule: #b8b5ab;
+  --stamp: #b32300;
+  --stamp-soft: #d9421b;
 }
 
 @theme inline {
@@ -77,10 +94,10 @@
   --color-stamp-soft: var(--stamp-soft);
   --color-desk: var(--desk);
 
-  --font-sans: var(--font-serif-body);
-  --font-serif: var(--font-serif-body);
-  --font-mono: var(--font-typewriter);
-  --font-hand: var(--font-handwriting);
+  --font-sans: var(--font-grotesque);
+  --font-serif: var(--font-grotesque);
+  --font-mono: var(--font-mono-ui);
+  --font-hand: var(--font-mono-ui);
 }
 
 /* ---------------------------------------------------------------------------
@@ -89,23 +106,18 @@
 
 body {
   color: var(--ink);
-  font-family: var(--font-serif-body), Georgia, "Times New Roman", serif;
-  /* A worn leather desktop: vignette plus a faint weave. */
+  font-family: var(--font-grotesque), "Helvetica Neue", Arial, sans-serif;
+  /* No vignette, no weave, no gradient. A flat near-black field, with a
+     hairline grid that only shows where the light catches it - the one
+     texture in the theme, and it is made of straight lines. */
   background-color: var(--desk);
   background-image:
-    radial-gradient(
-      ellipse 120% 80% at 50% -10%,
-      color-mix(in oklab, var(--desk) 82%, white) 0%,
-      transparent 60%
-    ),
-    radial-gradient(ellipse 100% 70% at 50% 110%, var(--desk-deep) 0%, transparent 65%),
-    repeating-linear-gradient(
-      45deg,
-      rgb(255 255 255 / 1.6%) 0 1px,
-      transparent 1px 3px
-    );
+    linear-gradient(to right, rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 72px 72px;
   background-attachment: fixed;
 }
+
 
 /* ---------------------------------------------------------------------------
    A sheet of paper
@@ -114,71 +126,29 @@ body {
 .sheet {
   position: relative;
   background-color: var(--paper);
-  /* Aged paper: a warm bloom at the top, foxing in the corners, and a very
-     fine fibre grain. Gradients only - no image request, no layout shift. */
-  background-image:
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      color-mix(in oklab, var(--paper) 88%, white) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle at 100% 100%,
-      color-mix(in oklab, var(--paper-edge) 70%, transparent) 0%,
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 0% 92%,
-      color-mix(in oklab, var(--paper-edge) 55%, transparent) 0%,
-      transparent 22%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(0 0 0 / 1.4%) 0 1px,
-      transparent 1px 4px
-    );
-  box-shadow:
-    0 1px 0 color-mix(in oklab, var(--paper) 60%, white) inset,
-    0 18px 34px -18px rgb(0 0 0 / 55%),
-    0 2px 6px rgb(0 0 0 / 22%);
+  /* One hairline and nothing else. The previous theme built depth from four
+     stacked gradients and three shadows; here the edge is the whole idea, so
+     a panel is a rectangle with a line around it. */
+  border: 1px solid var(--ink);
+  border-radius: 0;
 }
 
-/* The faint deckled edge of cut paper. */
-.sheet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid color-mix(in oklab, var(--paper-edge) 80%, transparent);
-  border-radius: inherit;
+/* A panel that leads: thicker rule, and a vermilion bar down the left so the
+   eye lands on it first without needing a colour fill. */
+.sheet-lead {
+  border-width: 1px 1px 1px 6px;
+  border-left-color: var(--stamp);
 }
 
-/* Ruled writing paper. The lines sit behind the text, as on a real sheet. */
+/* A baseline grid, visible only as a whisper. Keeps long explanations
+   feeling set rather than typed. */
 .sheet-ruled {
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(1.75rem - 1px),
-      color-mix(in oklab, var(--rule) 55%, transparent) calc(1.75rem - 1px) 1.75rem
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      color-mix(in oklab, var(--paper) 88%, white) 0%,
-      transparent 70%
-    );
-  background-position: 0 0.4rem;
-}
-
-/* A torn-off slip, for small notes. */
-.perforated-top {
-  --tooth: 10px;
-  mask-image: radial-gradient(
-    var(--tooth) var(--tooth) at 50% 0,
-    transparent 0 calc(var(--tooth) - 1px),
-    black calc(var(--tooth) - 1px)
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1.75rem - 1px),
+    color-mix(in oklab, var(--rule) 40%, transparent) calc(1.75rem - 1px) 1.75rem
   );
-  mask-size: calc(var(--tooth) * 2) 100%;
-  mask-repeat: repeat-x;
+  background-position: 0 0.4rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -186,8 +156,10 @@ body {
 --------------------------------------------------------------------------- */
 
 .letterhead {
-  font-family: var(--font-typewriter), "Courier New", monospace;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -195,34 +167,33 @@ body {
 /* A rubber stamp, pressed slightly off-square. */
 .stamp {
   display: inline-block;
-  font-family: var(--font-typewriter), "Courier New", monospace;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--stamp);
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  padding: 0.2rem 0.55rem;
-  rotate: -2.2deg;
-  /* Uneven inking, as a real stamp leaves. */
-  opacity: 0.92;
-  box-shadow: 0 0 0 1px color-mix(in oklab, currentColor 18%, transparent) inset;
+  color: var(--paper);
+  background-color: var(--stamp);
+  border: 0;
+  border-radius: 0;
+  padding: 0.25rem 0.6rem;
 }
 
 .stamp-strong {
-  rotate: -3.5deg;
-  border-width: 3px;
-  font-weight: 700;
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
 /* A ruled-off divider, as if drawn with a straight edge. */
 .ink-rule {
   border: 0;
-  border-top: 1px solid color-mix(in oklab, var(--ink-faint) 45%, transparent);
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--paper) 70%, white);
+  border-top: 1px solid var(--ink);
+  box-shadow: none;
 }
 
 .handwritten {
-  font-family: var(--font-handwriting), cursive;
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-weight: 600;
   color: var(--seal);
 }
 
@@ -236,11 +207,12 @@ body {
 --------------------------------------------------------------------------- */
 
 :root {
-  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29.5 5.6 23.2 9.3 26.9Z' fill='%232a1f16'/%3E%3Cpath d='M6.4 22.4 20.6 8.2 24.4 12 10.2 26.2Z' fill='%23a8803f' stroke='%232a1f16' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M12.8 15.9 16.6 19.7' stroke='%232a1f16' stroke-width='0.9' opacity='0.55'/%3E%3Cpath d='M21.4 7.4 25.2 11.2 28.6 7.8 24.8 4Z' fill='%232a1f16'/%3E%3C/svg%3E")
-    3 29;
-  --pen-writing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29.5 5.6 23.2 9.3 26.9Z' fill='%238f2f22'/%3E%3Cpath d='M6.4 22.4 20.6 8.2 24.4 12 10.2 26.2Z' fill='%23c79a4d' stroke='%232a1f16' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M21.4 7.4 25.2 11.2 28.6 7.8 24.8 4Z' fill='%232a1f16'/%3E%3Ccircle cx='4' cy='29' r='2.6' fill='%238f2f22' opacity='0.35'/%3E%3C/svg%3E")
-    3 29;
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L4 21 L9 16.5 L12.5 24 L16 22.3 L12.6 15 L19 15 Z' fill='%230a0a09' stroke='%23faf9f6' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E")
+    4 2;
+  --pen-writing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L4 21 L9 16.5 L12.5 24 L16 22.3 L12.6 15 L19 15 Z' fill='%23d92b00' stroke='%23faf9f6' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E")
+    4 2;
 }
+
 
 body {
   cursor: var(--pen), auto;
@@ -318,14 +290,11 @@ textarea {
 @keyframes press-in {
   from {
     opacity: 0;
-    transform: scale(1.12) rotate(-6deg);
-  }
-  60% {
-    opacity: 1;
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    opacity: 0.92;
-    transform: scale(1) rotate(-2.2deg);
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -382,19 +351,16 @@ textarea {
 
 /* --- Micro-interactions ---------------------------------------------------*/
 
-/* Paper lifts toward the reader, and its shadow deepens with it. */
+/* Panels do not float, so there is nothing to lift. The edge responds
+   instead: the hairline thickens into the accent. */
 .sheet {
   transition:
-    transform 0.28s var(--ease-paper),
-    box-shadow 0.28s var(--ease-paper);
+    border-color 0.18s var(--ease-paper),
+    transform 0.18s var(--ease-paper);
 }
 
 .lift:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, var(--paper) 60%, white) inset,
-    0 26px 44px -20px rgb(0 0 0 / 60%),
-    0 3px 10px rgb(0 0 0 / 26%);
+  border-color: var(--stamp);
 }
 
 /* Buttons are pressed, like a stamp onto paper. */

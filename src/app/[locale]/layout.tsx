@@ -1,6 +1,6 @@
 import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
-import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
+import {Archivo, IBM_Plex_Mono} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
@@ -16,25 +16,25 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-// A letter press, not a UI. Garamond for the body because it is what printed
-// correspondence actually looked like; Courier Prime for anything that would
-// have been typed or stamped - reference numbers, letterheads, urgency stamps;
-// Caveat for the few marks a person would have made by hand.
-const bodySerif = EB_Garamond({
-  variable: "--font-serif-body",
+// Two faces, no ornament. Archivo is a grotesque that holds together from a
+// 12px label to a 72px headline, which is what carries this layout - the type
+// is the design, so it has to be strong at display size and still plain at
+// reading size. Variable, so the weight jump costs no extra request.
+//
+// IBM Plex Mono labels anything the reader should treat as data: reference
+// numbers, dates, section markers, deadlines.
+//
+// latin-ext matters here and not only for German: the app also runs in
+// Spanish and French.
+const grotesque = Archivo({
+  variable: "--font-grotesque",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const typewriter = Courier_Prime({
-  variable: "--font-typewriter",
-  weight: ["400", "700"],
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const handwriting = Caveat({
-  variable: "--font-handwriting",
+const monoUi = IBM_Plex_Mono({
+  variable: "--font-mono-ui",
+  weight: ["400", "500", "600"],
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -45,8 +45,8 @@ const handwriting = Caveat({
  */
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#35291f"},
-    {media: "(prefers-color-scheme: dark)", color: "#1a1410"},
+    {media: "(prefers-color-scheme: light)", color: "#0d0d0c"},
+    {media: "(prefers-color-scheme: dark)", color: "#000000"},
   ],
   colorScheme: "light dark",
 };
@@ -121,7 +121,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${bodySerif.variable} ${typewriter.variable} ${handwriting.variable} h-full antialiased`}
+      className={`${grotesque.variable} ${monoUi.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

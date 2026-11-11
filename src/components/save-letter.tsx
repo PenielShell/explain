@@ -1,30 +1,30 @@
 "use client";
 
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {useLocale, useTranslations} from "next-intl";
-import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
-import type {LetterAnalysis} from "@/lib/letter-analysis";
-import {Link} from "@/i18n/navigation";
-import {clearPendingLetter, storePendingLetter} from "@/lib/pending-letter";
+import {useState} from"react";
+import {useRouter} from"next/navigation";
+import {useLocale, useTranslations} from"next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
+import type {LetterAnalysis} from"@/lib/letter-analysis";
+import {Link} from"@/i18n/navigation";
+import {clearPendingLetter, storePendingLetter} from"@/lib/pending-letter";
 
 type State =
-  | {name: "offer"}
-  | {name: "saving"}
-  | {name: "saved"}
-  | {name: "sending"}
-  | {name: "sent"; email: string}
+  | {name:"offer"}
+  | {name:"saving"}
+  | {name:"saved"}
+  | {name:"sending"}
+  | {name:"sent"; email: string}
   | {
-      name: "error";
+      name:"error";
       key:
-        | "badEmail"
-        | "emailRateLimited"
-        | "rateLimited"
-        | "sendFailed"
-        | "saveFailed"
-        | "generic";
+        |"badEmail"
+        |"emailRateLimited"
+        |"rateLimited"
+        |"sendFailed"
+        |"saveFailed"
+        |"generic";
     }
-  | {name: "dismissed"};
+  | {name:"dismissed"};
 
 /**
  * Offered right after the first result, when the reader can see what they'd be
@@ -49,42 +49,42 @@ export default function SaveLetter({
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
   const locale = useLocale();
-  const [state, setState] = useState<State>({name: "offer"});
+  const [state, setState] = useState<State>({name:"offer"});
   const [email, setEmail] = useState("");
   const router = useRouter();
 
-  if (state.name === "dismissed") return null;
+  if (state.name ==="dismissed") return null;
 
   /** Signed in: no email, no link, just write it to their archive. */
   async function saveNow() {
-    setState({name: "saving"});
+    setState({name:"saving"});
 
     try {
       const response = await fetch("/api/letters", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({analysis, letterTypeKey, language: locale}),
       });
 
       if (!response.ok) {
-        setState({name: "error", key: "saveFailed"});
+        setState({name:"error", key:"saveFailed"});
         return;
       }
 
       // Nothing is left pending, so a later visit to the archive does not try
       // to claim a letter that is already in it.
       clearPendingLetter();
-      setState({name: "saved"});
+      setState({name:"saved"});
       // The archive is server-rendered, so it has to be told this exists.
       router.refresh();
     } catch {
-      setState({name: "error", key: "saveFailed"});
+      setState({name:"error", key:"saveFailed"});
     }
   }
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    setState({name: "sending"});
+    setState({name:"sending"});
 
     // Stored before the link is sent: the reader leaves this page to open
     // their email, and the analysis only exists in memory until then.
@@ -92,13 +92,13 @@ export default function SaveLetter({
 
     try {
       const response = await fetch("/api/auth/magic-link", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({email, locale, next: "/letters"}),
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({email, locale, next:"/letters"}),
       });
 
       if (response.ok) {
-        setState({name: "sent", email});
+        setState({name:"sent", email});
         return;
       }
 
@@ -106,24 +106,24 @@ export default function SaveLetter({
         code?: string;
       };
       const key =
-        failure.code === "bad_email"
-          ? "badEmail"
-          : failure.code === "email_rate_limited"
-            ? "emailRateLimited"
-            : failure.code === "rate_limited"
-              ? "rateLimited"
-            : failure.code === "send_failed"
-              ? "sendFailed"
-              : "generic";
-      setState({name: "error", key});
+        failure.code ==="bad_email"
+          ?"badEmail"
+          : failure.code ==="email_rate_limited"
+            ?"emailRateLimited"
+            : failure.code ==="rate_limited"
+              ?"rateLimited"
+            : failure.code ==="send_failed"
+              ?"sendFailed"
+              :"generic";
+      setState({name:"error", key});
     } catch {
-      setState({name: "error", key: "generic"});
+      setState({name:"error", key:"generic"});
     }
   }
 
-  if (state.name === "saved") {
+  if (state.name ==="saved") {
     return (
-      <section role="status" className="sheet rounded-sm p-6">
+      <section role="status" className="sheet p-6">
         <h2 className="text-base font-semibold">{t("savedTitle")}</h2>
         <p className="mt-2 text-base/relaxed text-ink-soft">
           {t("savedDetail")}
@@ -140,7 +140,7 @@ export default function SaveLetter({
 
   if (signedIn) {
     return (
-      <section className="sheet rounded-sm p-6">
+      <section className="sheet p-6">
         <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
         <p className="mt-2 text-base/relaxed text-ink-soft">
           {t("savePromptSignedIn")}
@@ -150,21 +150,21 @@ export default function SaveLetter({
           <button
             type="button"
             onClick={saveNow}
-            disabled={state.name === "saving"}
+            disabled={state.name ==="saving"}
             className="press border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp disabled:opacity-50"
           >
-            {state.name === "saving" ? t("saving") : t("saveCta")}
+            {state.name ==="saving" ? t("saving") : t("saveCta")}
           </button>
           <button
             type="button"
-            onClick={() => setState({name: "dismissed"})}
+            onClick={() => setState({name:"dismissed"})}
             className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
           >
             {t("notNow")}
           </button>
         </div>
 
-        {state.name === "error" ? (
+        {state.name ==="error" ? (
           <p role="alert" className="mt-3 text-base text-stamp">
             {tError(state.key)}
           </p>
@@ -173,11 +173,11 @@ export default function SaveLetter({
     );
   }
 
-  if (state.name === "sent") {
+  if (state.name ==="sent") {
     return (
       <section
         role="status"
-        className="sheet rounded-sm p-6"
+        className="sheet p-6"
       >
         <h2 className="text-base font-semibold">{t("sent")}</h2>
         <p className="mt-2 text-base/relaxed text-ink-soft">
@@ -191,7 +191,7 @@ export default function SaveLetter({
   }
 
   return (
-    <section className="sheet rounded-sm p-6">
+    <section className="sheet p-6">
       <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
       <p className="mt-2 text-base/relaxed text-ink-soft">{t("savePrompt")}</p>
 
@@ -214,21 +214,21 @@ export default function SaveLetter({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={state.name === "sending"}
+            disabled={state.name ==="sending"}
             className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
           >
-            {state.name === "sending" ? t("sending") : t("sendLink")}
+            {state.name ==="sending" ? t("sending") : t("sendLink")}
           </button>
           <button
             type="button"
-            onClick={() => setState({name: "dismissed"})}
+            onClick={() => setState({name:"dismissed"})}
             className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
           >
             {t("notNow")}
           </button>
         </div>
 
-        {state.name === "error" ? (
+        {state.name ==="error" ? (
           <p role="alert" className="text-base text-stamp">
             {tError(state.key)}
           </p>

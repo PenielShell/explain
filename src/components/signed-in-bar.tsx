@@ -1,5 +1,5 @@
-import SignedInNav from "@/components/signed-in-nav";
-import {getCurrentUser} from "@/lib/supabase-server";
+import SignedInNav from"@/components/signed-in-nav";
+import {getCurrentUser} from"@/lib/supabase-server";
 
 /**
  * A standing indication that the reader is signed in, on every page.
@@ -27,7 +27,7 @@ export default async function SignedInBar() {
         >
           <span
             aria-hidden="true"
-            className="grid size-5 shrink-0 place-items-center rounded-full border border-paper/40 text-[0.6rem] text-paper/70"
+            className="grid size-5 shrink-0 place-items-center border border-paper/40 text-[0.6rem] text-paper/70"
           >
             {/* Their initial, as a stamped monogram. */}
             {user.email.slice(0, 1).toUpperCase()}

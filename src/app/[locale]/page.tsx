@@ -69,13 +69,20 @@ export default function HomePage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-6 pb-16">
-        {/* The headline letter, lying very slightly askew as paper does. */}
-        <article className="sheet settle rotate-[-0.35deg] rounded-sm px-7 py-10 sm:px-14 sm:py-16">
+        {/* The headline panel. Flush, square, and led by the accent rule. */}
+        <article className="sheet sheet-lead settle px-7 py-12 sm:px-14 sm:py-20">
           <p className="stamp stamp-press text-[0.65rem]">{t("eyebrow")}</p>
 
-          <h1 className="mt-6 max-w-2xl text-4xl/[1.1] font-medium tracking-tight text-balance sm:text-6xl/[1.05]">
+          {/* Display type this large has to be told it may break. German
+              sets the limit - "Behördenbriefe" and friends do not fit a
+              320px screen at this size, and uppercase cannot be hyphenated
+              by eye. hyphens-auto uses the lang on <html>, which is why the
+              break lands in the right place in all four languages. */}
+          <h1 className="mt-7 max-w-3xl text-[2.25rem]/[1] font-extrabold tracking-[-0.03em] text-balance uppercase hyphens-auto [overflow-wrap:anywhere] sm:text-6xl/[0.95] lg:text-7xl/[0.92]">
             {t("title")}
           </h1>
+
+          <hr className="ink-rule mt-8" />
 
           <p className="mt-6 max-w-xl text-lg/relaxed text-ink-soft sm:text-xl/relaxed">
             {t("subtitle")}
@@ -109,9 +116,7 @@ export default function HomePage() {
             {t("accountWhy")}
           </p>
 
-          <hr className="ink-rule mt-12" />
-
-          <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
+          <p className="mt-12 font-mono text-[0.65rem] uppercase tracking-wider text-ink-faint">
             {t("lastUpdated", {date: LAST_UPDATED})}
           </p>
         </article>
@@ -124,22 +129,28 @@ export default function HomePage() {
           {/* Index cards in a tray. The slight, alternating tilt is capped so
               ten cards never read as a mess, and is dropped entirely on narrow
               screens where rotation would push a card off the edge. */}
-          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* A single bordered block divided by hairlines, rather than ten
+              floating cards: the grid itself is the structure. Negative
+              margins collapse the shared edges so no rule is drawn twice. */}
+          {/* The rules between cells are the grid's own 1px gaps showing the
+              dark container through, rather than borders on each cell. With
+              borders, the count of columns decides which edges to draw and
+              the last short row always gets it wrong; this is correct at
+              one, two or three columns with no per-cell logic at all. */}
+          <ul className="mt-5 grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_KEYS.map((key, index) => (
               <li
                 key={key}
-                className="sheet reveal lift rounded-sm px-5 py-6 sm:rotate-(--tilt)"
-                style={
-                  {
-                    "--tilt": `${((index % 3) - 1) * 0.35}deg`,
-                    "--i": index % 3,
-                  } as React.CSSProperties
-                }
+                className="reveal bg-paper px-6 py-7"
+                style={{"--i": index % 3} as React.CSSProperties}
               >
-                <h3 className="letterhead text-[0.7rem]">
+                <span className="letterhead block tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-bold tracking-tight uppercase">
                   {tFeatures(`${key}.title`)}
                 </h3>
-                <p className="mt-2.5 text-base/relaxed text-ink-soft">
+                <p className="mt-2 text-base/relaxed text-ink-soft">
                   {tFeatures(`${key}.description`)}
                 </p>
               </li>

@@ -1,7 +1,7 @@
 "use client";
 
-import {useEffect, useId, useRef, useState} from "react";
-import {useTranslations} from "next-intl";
+import {useEffect, useId, useRef, useState} from"react";
+import {useTranslations} from"next-intl";
 
 /**
  * A confirmation dialog for destructive actions.
@@ -63,7 +63,7 @@ function ConfirmDialogPanel({
     if (!dialog) return;
 
     // Guarded: happy-dom and older browsers may not implement showModal.
-    if (typeof dialog.showModal === "function" && !dialog.open) {
+    if (typeof dialog.showModal ==="function" && !dialog.open) {
       dialog.showModal();
     }
 
@@ -74,7 +74,7 @@ function ConfirmDialogPanel({
   // Keep the page behind from scrolling under the dialog.
   useEffect(() => {
     const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow ="hidden";
     return () => {
       document.body.style.overflow = previous;
     };
@@ -96,7 +96,7 @@ function ConfirmDialogPanel({
         // the panel stops at the panel.
         if (event.target === dialogRef.current && !busy) onCancel();
       }}
-      className="sheet m-auto w-[calc(100%-2rem)] max-w-md rotate-[-0.5deg] rounded-sm p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-[1px]"
+      className="sheet m-auto w-[calc(100%-2rem)] max-w-md p-0 text-ink backdrop:bg-black/80"
     >
       <div className="p-6">
         <h2 id={titleId} className="text-2xl font-medium tracking-tight">

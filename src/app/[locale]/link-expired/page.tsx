@@ -1,6 +1,6 @@
-import {getTranslations} from "next-intl/server";
-import {Link} from "@/i18n/navigation";
-import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
+import {getTranslations} from"next-intl/server";
+import {Link} from"@/i18n/navigation";
+import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
 
 // A dead end in a sign-in flow, so there is nothing here worth indexing.
 // robots.txt disallows it too; this is the belt to that braces, since a
@@ -25,11 +25,11 @@ export default async function LinkExpiredPage({
 
   // Carried through so a fresh link returns them where the first one would
   // have: usually the letter they were part-way through saving.
-  const destination = next?.startsWith("/") ? next : "/letters";
+  const destination = next?.startsWith("/") ? next :"/letters";
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-6 py-16">
-      <article className="sheet settle rounded-sm px-7 py-9">
+      <article className="sheet settle px-7 py-9">
         {/* A franked stamp: the letter arrived, just too late to be any use. */}
         <p className="stamp stamp-press text-[0.65rem]">{t("eyebrow")}</p>
 
@@ -49,7 +49,7 @@ export default async function LinkExpiredPage({
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
-            href={{pathname: "/sign-in", query: {next: destination}}}
+            href={{pathname:"/sign-in", query: {next: destination}}}
             className="press border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
           >
             {t("requestNew")}

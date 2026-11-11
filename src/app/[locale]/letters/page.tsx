@@ -1,15 +1,15 @@
-import type {Metadata} from "next";
-import {getTranslations} from "next-intl/server";
-import {hasLocale} from "next-intl";
-import {redirect} from "next/navigation";
-import ClaimPendingLetter from "@/components/claim-pending-letter";
-import SignedInBar from "@/components/signed-in-bar";
-import {Link} from "@/i18n/navigation";
-import {routing} from "@/i18n/routing";
-import {groupBySender, listLetters} from "@/lib/letters-repo";
-import {createServerSupabase, getCurrentUser} from "@/lib/supabase-server";
+import type {Metadata} from"next";
+import {getTranslations} from"next-intl/server";
+import {hasLocale} from"next-intl";
+import {redirect} from"next/navigation";
+import ClaimPendingLetter from"@/components/claim-pending-letter";
+import SignedInBar from"@/components/signed-in-bar";
+import {Link} from"@/i18n/navigation";
+import {routing} from"@/i18n/routing";
+import {groupBySender, listLetters} from"@/lib/letters-repo";
+import {createServerSupabase, getCurrentUser} from"@/lib/supabase-server";
 
-export const dynamic = "force-dynamic";
+export const dynamic ="force-dynamic";
 
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const {locale} = await params;
   const t = await getTranslations({
     locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
-    namespace: "Archive",
+    namespace:"Archive",
   });
   return {
     title: t("title"),
@@ -77,7 +77,7 @@ export default async function ArchivePage({
             <input
               type="search"
               name="q"
-              defaultValue={q ?? ""}
+              defaultValue={q ??""}
               placeholder={t("searchPlaceholder")}
               className="w-full border-0 border-b-2 border-paper/30 bg-transparent px-1 py-2 text-base text-paper placeholder:text-paper/40 focus-visible:border-paper focus-visible:outline-none"
             />
@@ -105,7 +105,7 @@ export default async function ArchivePage({
         ) : (
           <div className="mt-10 flex flex-col gap-8">
             {groups.map((group) => (
-              <section key={group.sender} className="sheet reveal rounded-sm px-6 py-5">
+              <section key={group.sender} className="sheet reveal px-6 py-5">
                 <div className="flex items-baseline justify-between gap-3 border-b border-ink-faint/30 pb-2">
                   <h2 className="letterhead truncate text-[0.75rem]">
                     {group.sender}

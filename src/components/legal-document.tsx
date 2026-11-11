@@ -1,6 +1,6 @@
-import {useTranslations} from "next-intl";
-import type {LegalDocument} from "@/lib/legal/content";
-import {missingOperatorFields} from "@/lib/legal/operator";
+import {useTranslations} from"next-intl";
+import type {LegalDocument} from"@/lib/legal/content";
+import {missingOperatorFields} from"@/lib/legal/operator";
 
 /**
  * Renders one legal document on a sheet.
@@ -14,7 +14,7 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
   const missing = missingOperatorFields();
 
   return (
-    <article className="sheet settle rounded-sm px-6 py-9 sm:px-10 sm:py-12">
+    <article className="sheet settle px-6 py-9 sm:px-10 sm:py-12">
       <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
         {document.title}
       </h1>
@@ -37,7 +37,7 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
             {t("incompleteFields", {
               fields: missing
                 .map((field) => t(`field.${field}`))
-                .join(", "),
+                .join(","),
             })}
           </p>
         </section>

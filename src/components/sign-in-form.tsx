@@ -1,15 +1,15 @@
 "use client";
 
-import {useState} from "react";
-import {useLocale, useTranslations} from "next-intl";
-import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
+import {useState} from"react";
+import {useLocale, useTranslations} from"next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
 
 export default function SignInForm({
   next,
   linkProblem,
 }: {
   next: string;
-  linkProblem?: "link" | "browser";
+  linkProblem?:"link" |"browser";
 }) {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
@@ -17,60 +17,60 @@ export default function SignInForm({
 
   const [email, setEmail] = useState("");
   const [state, setState] = useState<
-    | {name: "idle"}
-    | {name: "sending"}
-    | {name: "sent"}
+    | {name:"idle"}
+    | {name:"sending"}
+    | {name:"sent"}
     | {
-        name: "error";
+        name:"error";
         key:
-          | "badEmail"
-          | "emailRateLimited"
-          | "rateLimited"
-          | "sendFailed"
-          | "generic";
+          |"badEmail"
+          |"emailRateLimited"
+          |"rateLimited"
+          |"sendFailed"
+          |"generic";
       }
-  >({name: "idle"});
+  >({name:"idle"});
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    setState({name: "sending"});
+    setState({name:"sending"});
 
     try {
       const response = await fetch("/api/auth/magic-link", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({email, locale, next}),
       });
 
       if (response.ok) {
-        setState({name: "sent"});
+        setState({name:"sent"});
         return;
       }
 
       const failure = (await response.json().catch(() => ({}))) as {code?: string};
       setState({
-        name: "error",
+        name:"error",
         key:
-          failure.code === "bad_email"
-            ? "badEmail"
-            : failure.code === "email_rate_limited"
-              ? "emailRateLimited"
-              : failure.code === "rate_limited"
-                ? "rateLimited"
-              : failure.code === "send_failed"
-                ? "sendFailed"
-                : "generic",
+          failure.code ==="bad_email"
+            ?"badEmail"
+            : failure.code ==="email_rate_limited"
+              ?"emailRateLimited"
+              : failure.code ==="rate_limited"
+                ?"rateLimited"
+              : failure.code ==="send_failed"
+                ?"sendFailed"
+                :"generic",
       });
     } catch {
-      setState({name: "error", key: "generic"});
+      setState({name:"error", key:"generic"});
     }
   }
 
-  if (state.name === "sent") {
+  if (state.name ==="sent") {
     return (
       <p
         role="status"
-        className="rounded-xl border-2 border-black/10 p-5 text-sm/relaxed dark:border-white/15"
+        className="border-2 border-black/10 p-5 text-sm/relaxed dark:border-white/15"
       >
         {t("sentDetail", {email, minutes: MAGIC_LINK_TTL_MINUTES})}
       </p>
@@ -81,7 +81,7 @@ export default function SignInForm({
     <form onSubmit={send} className="flex flex-col gap-4">
       {linkProblem ? (
         <p role="alert" className="border-2 border-dashed border-stamp/45 p-4 text-sm">
-          {tError(linkProblem === "browser" ? "otherBrowser" : "link")}
+          {tError(linkProblem ==="browser" ?"otherBrowser" :"link")}
         </p>
       ) : null}
 
@@ -100,13 +100,13 @@ export default function SignInForm({
 
       <button
         type="submit"
-        disabled={state.name === "sending"}
+        disabled={state.name ==="sending"}
         className="self-start border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
       >
-        {state.name === "sending" ? t("sending") : t("sendLink")}
+        {state.name ==="sending" ? t("sending") : t("sendLink")}
       </button>
 
-      {state.name === "error" ? (
+      {state.name ==="error" ? (
         <p role="alert" className="text-base text-stamp">
           {tError(state.key)}
         </p>

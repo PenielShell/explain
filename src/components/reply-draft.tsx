@@ -1,14 +1,14 @@
 "use client";
 
-import {useState} from "react";
-import {useLocale, useTranslations} from "next-intl";
-import {ALLOWED_REPLY_TYPES, type ReplyType} from "@/lib/reply-guardrails";
+import {useState} from"react";
+import {useLocale, useTranslations} from"next-intl";
+import {ALLOWED_REPLY_TYPES, type ReplyType} from"@/lib/reply-guardrails";
 
 type Result =
-  | {kind: "none"}
-  | {kind: "refused"; reason: string | null}
+  | {kind:"none"}
+  | {kind:"refused"; reason: string | null}
   | {
-      kind: "draft";
+      kind:"draft";
       subject: string;
       official: string;
       translated: string;
@@ -25,19 +25,19 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const [result, setResult] = useState<Result>({kind: "none"});
+  const [result, setResult] = useState<Result>({kind:"none"});
   const [copied, setCopied] = useState(false);
 
   async function draft(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(false);
-    setResult({kind: "none"});
+    setResult({kind:"none"});
 
     try {
       const response = await fetch(`/api/letters/${letterId}/draft`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({replyType, notes, locale}),
       });
 
@@ -56,15 +56,15 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
       }
 
       if (data.refused) {
-        setResult({kind: "refused", reason: data.reason ?? null});
+        setResult({kind:"refused", reason: data.reason ?? null});
         return;
       }
 
       setResult({
-        kind: "draft",
-        subject: data.subject ?? "",
-        official: data.draftOfficial ?? "",
-        translated: data.draftTranslated ?? "",
+        kind:"draft",
+        subject: data.subject ??"",
+        official: data.draftOfficial ??"",
+        translated: data.draftTranslated ??"",
         placeholders: data.placeholders ?? [],
       });
     } catch {
@@ -85,7 +85,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
   }
 
   return (
-    <section className="sheet rounded-sm p-6">
+    <section className="sheet p-6">
       <h2 className="text-base font-semibold">{t("draftTitle")}</h2>
       {/* The limit is stated before they choose, not after they ask for
           something we refuse. */}
@@ -127,7 +127,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         </button>
       </form>
 
-      {result.kind === "refused" ? (
+      {result.kind ==="refused" ? (
         <div
           role="status"
           className="mt-5 border-2 border-dashed border-stamp/45 p-5"
@@ -139,7 +139,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         </div>
       ) : null}
 
-      {result.kind === "draft" ? (
+      {result.kind ==="draft" ? (
         <div className="mt-5 flex flex-col gap-4">
           {result.subject ? (
             <p className="text-sm">
@@ -155,7 +155,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
               <h3 className="letterhead text-[0.7rem]">
                 {t("draftOfficial")}
               </h3>
-              <pre className="mt-2 rounded-xl border border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap dark:border-white/15">
+              <pre className="mt-2 border border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap dark:border-white/15">
                 {result.official}
               </pre>
               <button
@@ -172,7 +172,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
                 <h3 className="letterhead text-[0.7rem]">
                   {t("draftTranslated")}
                 </h3>
-                <pre className="mt-2 rounded-xl border border-dashed border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap opacity-80 dark:border-white/15">
+                <pre className="mt-2 border border-dashed border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap opacity-80 dark:border-white/15">
                   {result.translated}
                 </pre>
               </div>
@@ -181,7 +181,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
 
           {result.placeholders.length > 0 ? (
             <p className="font-mono text-[0.65rem] text-ink-faint">
-              {t("placeholdersNote")} {result.placeholders.join(", ")}
+              {t("placeholdersNote")} {result.placeholders.join(",")}
             </p>
           ) : null}
         </div>
