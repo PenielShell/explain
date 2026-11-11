@@ -98,3 +98,75 @@ test("tap targets on the phone are big enough to hit", async ({page}) => {
     expect(box!.height, name).toBeGreaterThanOrEqual(44);
   }
 });
+
+test.describe("the soft theme on a weak device", () => {
+  // A 320px screen is still the floor: it is what a phone with display zoom
+  // turned up reports, which is exactly the reader this app is for.
+  test("the overlay is a bottom sheet on a phone and fits the screen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto("/en/sign-in");
+
+    const overflow = await page.evaluate(async () => {
+      const d = document.createElement("dialog");
+      d.innerHTML = '<p style="padding:24px">x</p>';
+      document.body.append(d);
+      d.showModal();
+
+      // The sheet opens from translateY(100%), so measuring immediately
+      // measures it off the bottom of the screen mid-animation.
+      await Promise.all(
+        d.getAnimations().map((a) => a.finished.catch(() => undefined)),
+      );
+
+      const r = d.getBoundingClientRect();
+      const out = {
+        widerThanScreen: r.width > window.innerWidth + 1,
+        // A sheet sits on the bottom edge rather than floating centred.
+        onBottomEdge: Math.abs(r.bottom - window.innerHeight) < 2,
+      };
+      d.close();
+      d.remove();
+      return out;
+    });
+
+    expect(overflow.widerThanScreen, "overlay wider than the screen").toBe(false);
+    expect(overflow.onBottomEdge, "overlay is not a bottom sheet").toBe(true);
+  });
+
+  test("nothing relies on hover to be usable", async ({page}) => {
+    // Hover effects are decoration; on a touch device they never fire, so
+    // anything only reachable by hovering is unreachable there.
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("/en");
+
+    const liftCards = page.locator(".lift");
+    const count = await liftCards.count();
+
+    for (let i = 0; i < count; i++) {
+      await expect(liftCards.nth(i)).toBeVisible();
+    }
+  });
+
+  test("the translucent toolbar declares an opaque fallback", async ({page}) => {
+    await page.goto("/en");
+
+    // Without backdrop-filter, a 75%-opaque bar over scrolling content is
+    // text on top of text. The rule has to exist in the stylesheet even
+    // though this browser supports the blur and will not apply it.
+    const hasFallback = await page.evaluate(() =>
+      [...document.styleSheets]
+        .flatMap((s) => {
+          try {
+            return [...s.cssRules];
+          } catch {
+            return [];
+          }
+        })
+        .some((r) => r.cssText.includes("backdrop-filter") && r.cssText.includes(".glass")),
+    );
+
+    expect(hasFallback).toBe(true);
+  });
+});

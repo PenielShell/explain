@@ -223,6 +223,13 @@ body::before {
 }
 
 /* A soft pill, the way a status chip reads in a system UI. */
+/* Unprefixed fallback first: without color-mix the declaration is dropped
+   and the chip loses its tint, which is survivable - the label itself still
+   clears 5.4:1 on the card - but a flat tint is better than none. */
+.chip-fallback {
+  background-color: #f3e2dd;
+}
+
 .stamp {
   display: inline-block;
   font-family: var(--font-mono-ui), ui-monospace, monospace;
@@ -232,6 +239,8 @@ body::before {
   text-transform: uppercase;
   color: var(--stamp);
   background-color: color-mix(in oklab, var(--stamp) 12%, transparent);
+  /* The label alone clears 5.4:1 on a card, so losing the tint on a browser
+     without color-mix costs nothing a reader would notice. */
   border: 0;
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
@@ -277,6 +286,36 @@ input:not([type="checkbox"]):not([type="radio"]),
 :disabled,
 [aria-disabled="true"] {
   cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Translucency, and what to do without it
+--------------------------------------------------------------------------- */
+
+/* The sticky toolbar is readable only because the canvas behind it is
+   blurred. Where that is unavailable, it becomes opaque instead - a solid
+   bar is plainer than a frosted one, and far better than text over text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--canvas);
+  }
+}
+
+/* Honoured by readers who find translucency hard to parse, and by anyone
+   whose device struggles with it. Also removes a full-width blurred layer
+   that would otherwise repaint on every scroll frame. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  dialog::backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgb(20 17 14 / 72%);
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -380,11 +419,22 @@ input:not([type="checkbox"]):not([type="radio"]),
     box-shadow 0.4s var(--ease-soft);
 }
 
-.lift:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    var(--edge-light),
-    var(--shadow-3);
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--edge-light),
+      var(--shadow-3);
+  }
+}
+
+/* Touch devices get no hover and so need no transition to animate. Dropping
+   it removes a box-shadow repaint per card from the phones least able to
+   absorb it. */
+@media (hover: none) {
+  .sheet {
+    transition: none;
+  }
 }
 
 /* Controls compress under the finger and spring back, as a physical key

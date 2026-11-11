@@ -17,7 +17,7 @@ export default async function SignedInBar() {
   if (!user?.email) return null;
 
   return (
-    <div className="sticky top-0 z-20 border-b border-paper-edge/70 bg-canvas/75 backdrop-blur-xl backdrop-saturate-150">
+    <div className="glass sticky top-0 z-20 border-b border-paper-edge/70 bg-canvas/75 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-6 py-2">
         {/* The address, not just an icon: on a shared or household device,
             which account you are in matters more than that you are in one. */}

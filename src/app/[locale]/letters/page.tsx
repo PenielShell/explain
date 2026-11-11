@@ -54,7 +54,7 @@ export default async function ArchivePage({
       <SignedInBar />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-canvas-ink/80">
             {t("title")}
           </h1>
