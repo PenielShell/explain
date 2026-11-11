@@ -37,7 +37,7 @@ export default async function Image({
           display:"flex",
           alignItems:"center",
           justifyContent:"center",
-          background:"#35291f",
+          background:"#f1efea",
           padding: 56,
         }}
       >
@@ -48,10 +48,10 @@ export default async function Image({
             display:"flex",
             flexDirection:"column",
             justifyContent:"center",
-            background:"#f6efdd",
+            background:"#fbfaf8",
             padding:"64px 72px",
-            borderRadius: 4,
-            boxShadow:"0 20px 60px rgba(0,0,0,0.45)",
+            borderRadius: 22,
+            boxShadow:"0 2px 4px rgba(40,34,26,0.07), 0 18px 40px rgba(40,34,26,0.16)",
           }}
         >
           <div
@@ -59,7 +59,7 @@ export default async function Image({
               fontSize: 22,
               letterSpacing: 6,
               textTransform:"uppercase",
-              color:"#8d7a63",
+              color:"#6c665e",
             }}
           >
             {tMeta("title")}
@@ -69,7 +69,7 @@ export default async function Image({
               marginTop: 28,
               fontSize: 68,
               lineHeight: 1.1,
-              color:"#2a1f16",
+              color:"#1d1b18",
               maxWidth: 900,
             }}
           >
@@ -80,7 +80,7 @@ export default async function Image({
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.4,
-              color:"#5b4a38",
+              color:"#55504a",
               maxWidth: 820,
             }}
           >
@@ -95,11 +95,11 @@ export default async function Image({
               fontSize: 20,
               letterSpacing: 3,
               textTransform:"uppercase",
-              color:"#8f2f22",
-              border:"3px solid #8f2f22",
+              color:"#b0432b",
+              background:"rgba(176,67,43,0.12)",
               padding:"10px 20px",
               alignSelf:"flex-start",
-              borderRadius: 3,
+              borderRadius: 999,
             }}
           >
             {t("eyebrow")}
