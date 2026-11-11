@@ -65,7 +65,7 @@ export default function ClaimPendingLetter() {
     return (
       <p
         role="alert"
-        className="sheet border-2 border-stamp/50 p-4 text-sm text-ink"
+        className="sheet border border-stamp/50 p-4 text-sm text-ink"
       >
         {tError("saveFailed")}
       </p>

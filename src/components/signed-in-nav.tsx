@@ -40,8 +40,8 @@ export default function SignedInNav() {
             aria-current={active ? "page" : undefined}
             className={
               active
-                ? "font-mono text-[0.65rem] uppercase tracking-wider text-paper underline decoration-stamp decoration-2 underline-offset-4"
-                : "font-mono text-[0.65rem] uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-paper"
+                ? "font-mono text-[0.65rem] uppercase tracking-wider text-canvas-ink underline decoration-stamp decoration-2 underline-offset-4"
+                : "font-mono text-[0.65rem] uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 transition-colors hover:text-canvas-ink"
             }
           >
             {link.label}

@@ -259,7 +259,7 @@ export default function LetterResult({
       {/* Said plainly rather than left for the reader to infer from absent
           links: nothing official backs these steps. */}
       {!analysis.grounded ? (
-        <section className="mt-8 border-2 border-dashed border-stamp/40 p-5">
+        <section className="mt-8 border border-dashed border-stamp/40 p-5">
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-stamp">
             {t("noSourcesTitle")}
           </h2>

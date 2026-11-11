@@ -226,7 +226,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
         <div className="mt-8 flex flex-col gap-4">
           {/* An envelope: the flap is drawn with a border, so the affordance
               reads as"put the letter in here". */}
-          <div className="relative overflow-hidden border-2 border-dashed border-ink-faint/45 px-6 pt-14 pb-7">
+          <div className="relative overflow-hidden border border-dashed border-ink-faint/45 px-6 pt-14 pb-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-12 border-b-2 border-dashed border-ink-faint/35 [clip-path:polygon(0_0,100%_0,50%_100%)] bg-paper-shade/50"
@@ -235,14 +235,14 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
             <button
               type="button"
               onClick={() => cameraInput.current?.click()}
-              className="press border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
+              className="press bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp"
             >
               {t("takePhoto")}
             </button>
             <button
               type="button"
               onClick={() => fileInput.current?.click()}
-              className="press border-2 border-ink/70 px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-stamp hover:text-stamp"
+              className="press border border-paper-edge px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-stamp hover:text-stamp"
             >
               {t("chooseFile")}
             </button>
@@ -271,7 +271,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
               <button
                 type="button"
                 onClick={() => analyze(state.file)}
-                className="border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
+                className="bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp"
               >
                 {t("analyze")}
               </button>
@@ -281,7 +281,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
           {state.name ==="retake" ? (
             <div
               role="status"
-              className="border-2 border-dashed border-stamp/45 p-5"
+              className="border border-dashed border-stamp/45 p-5"
             >
               <p className="font-medium">{tRetake("title")}</p>
               {state.reason ? (
@@ -298,7 +298,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
               <button
                 type="button"
                 onClick={() => cameraInput.current?.click()}
-                className="mt-5 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
+                className="mt-5 bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp"
               >
                 {tRetake("tryAgain")}
               </button>
@@ -306,7 +306,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
           ) : null}
 
           {state.name ==="error" ? (
-            <div role="alert" className="border-2 border-stamp/50 p-5">
+            <div role="alert" className="border border-stamp/50 p-5">
               <p className="text-sm">
                 {tError(state.messageKey, {megabytes: MAX_MEGABYTES})}
               </p>
@@ -359,23 +359,23 @@ function WorkingPanel({phase, summary}: {phase: Phase; summary: string}) {
 /** Maps a server error code onto an `UploadError` message key. */
 function mapCode(code: string | undefined): UploadErrorKey {
   switch (code) {
-    case"too_large":
-      return"tooLarge";
-    case"bad_type":
-      return"badType";
-    case"empty_file":
-      return"empty";
-    case"declined":
-      return"declined";
-    case"invalid_result":
-      return"invalidResult";
-    case"rate_limited":
-      return"rateLimited";
-    case"unreachable":
-      return"unreachable";
-    case"no_api_key":
-      return"noApiKey";
+ case"too_large":
+ return"tooLarge";
+ case"bad_type":
+ return"badType";
+ case"empty_file":
+ return"empty";
+ case"declined":
+ return"declined";
+ case"invalid_result":
+ return"invalidResult";
+ case"rate_limited":
+ return"rateLimited";
+ case"unreachable":
+ return"unreachable";
+ case"no_api_key":
+ return"noApiKey";
     default:
-      return"generic";
+ return"generic";
   }
 }

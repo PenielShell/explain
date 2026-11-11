@@ -25,7 +25,7 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
       {missing.length > 0 ? (
         <section
           role="alert"
-          className="mt-6 border-2 border-dashed border-stamp/60 p-5"
+          className="mt-6 border border-dashed border-stamp/60 p-5"
         >
           <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-stamp">
             {t("incompleteTitle")}

@@ -1,28 +1,28 @@
-import type {Metadata} from "next";
-import {headers} from "next/headers";
-import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
-import {hasLocale} from "next-intl";
-import {getTranslations} from "next-intl/server";
-import {routing} from "@/i18n/routing";
-import "./globals.css";
+import type {Metadata} from"next";
+import {headers} from"next/headers";
+import {Caveat, Courier_Prime, EB_Garamond} from"next/font/google";
+import {hasLocale} from"next-intl";
+import {getTranslations} from"next-intl/server";
+import {routing} from"@/i18n/routing";
+import"./globals.css";
 
 const bodySerif = EB_Garamond({
-  variable: "--font-serif-body",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
+  variable:"--font-serif-body",
+  subsets: ["latin","latin-ext"],
+  display:"swap",
 });
 
 const typewriter = Courier_Prime({
-  variable: "--font-typewriter",
-  weight: ["400", "700"],
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
+  variable:"--font-typewriter",
+  weight: ["400","700"],
+  subsets: ["latin","latin-ext"],
+  display:"swap",
 });
 
 const handwriting = Caveat({
-  variable: "--font-handwriting",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
+  variable:"--font-handwriting",
+  subsets: ["latin","latin-ext"],
+  display:"swap",
 });
 
 // This file owns the whole 404 document, including `<html>`. It renders outside
@@ -36,7 +36,7 @@ async function getLocale() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({
     locale: await getLocale(),
-    namespace: "NotFound",
+    namespace:"NotFound",
   });
 
   return {title: t("title")};
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function GlobalNotFound() {
   const locale = await getLocale();
-  const t = await getTranslations({locale, namespace: "NotFound"});
+  const t = await getTranslations({locale, namespace:"NotFound"});
 
   return (
     <html
@@ -59,7 +59,7 @@ export default async function GlobalNotFound() {
           <p className="mt-4 max-w-md text-lg opacity-70">{t("description")}</p>
           <a
             href={`/${locale}`}
-            className="mt-8 border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp"
+            className="mt-8 bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp"
           >
             {t("back")}
           </a>

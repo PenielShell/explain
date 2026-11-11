@@ -80,7 +80,7 @@ export default function SignInForm({
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
       {linkProblem ? (
-        <p role="alert" className="border-2 border-dashed border-stamp/45 p-4 text-sm">
+        <p role="alert" className="border border-dashed border-stamp/45 p-4 text-sm">
           {tError(linkProblem ==="browser" ?"otherBrowser" :"link")}
         </p>
       ) : null}
@@ -101,7 +101,7 @@ export default function SignInForm({
       <button
         type="submit"
         disabled={state.name ==="sending"}
-        className="self-start border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+        className="self-start bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
       >
         {state.name ==="sending" ? t("sending") : t("sendLink")}
       </button>

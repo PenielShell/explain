@@ -55,12 +55,12 @@ export default async function ArchivePage({
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
+          <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-canvas-ink/80">
             {t("title")}
           </h1>
           <Link
             href="/letters/new"
-            className="border-2 border-paper/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper/80 transition-colors hover:border-paper hover:text-paper"
+            className="border-2 border-canvas-ink/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-canvas-ink/80 transition-colors hover:border-canvas-ink hover:text-canvas-ink"
           >
             {t("explainOne")}
           </Link>
@@ -79,19 +79,19 @@ export default async function ArchivePage({
               name="q"
               defaultValue={q ??""}
               placeholder={t("searchPlaceholder")}
-              className="w-full border-0 border-b-2 border-paper/30 bg-transparent px-1 py-2 text-base text-paper placeholder:text-paper/40 focus-visible:border-paper focus-visible:outline-none"
+              className="w-full border-0 border-b-2 border-canvas-ink/30 bg-transparent px-1 py-2 text-base text-canvas-ink placeholder:text-canvas-ink/40 focus-visible:border-canvas-ink focus-visible:outline-none"
             />
           </label>
           <button
             type="submit"
-            className="border-2 border-paper/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper/80 transition-colors hover:border-paper hover:text-paper"
+            className="border-2 border-canvas-ink/40 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-canvas-ink/80 transition-colors hover:border-canvas-ink hover:text-canvas-ink"
           >
             {t("search")}
           </button>
           {q ? (
             <Link
               href="/letters"
-              className="self-center font-mono text-xs uppercase tracking-wider text-paper/60 underline decoration-dotted underline-offset-4 hover:text-paper"
+              className="self-center font-mono text-xs uppercase tracking-wider text-canvas-ink/60 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
             >
               {t("clear")}
             </Link>
@@ -99,7 +99,7 @@ export default async function ArchivePage({
         </form>
 
         {groups.length === 0 ? (
-          <p className="mt-10 font-mono text-sm text-paper/60">
+          <p className="mt-10 font-mono text-sm text-canvas-ink/60">
             {q ? t("emptySearch", {query: q}) : t("empty")}
           </p>
         ) : (

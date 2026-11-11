@@ -50,7 +50,7 @@ export default async function LinkExpiredPage({
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
             href={{pathname:"/sign-in", query: {next: destination}}}
-            className="press border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
+            className="press bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp"
           >
             {t("requestNew")}
           </Link>

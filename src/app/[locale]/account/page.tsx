@@ -32,17 +32,17 @@ export default async function AccountPage({
       <SignedInBar />
 
       <main className="mx-auto w-full max-w-xl flex-1 px-6 py-12">
-        <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-paper/80">
+        <h1 className="font-mono text-sm uppercase tracking-[0.2em] text-canvas-ink/80">
           {t("title")}
         </h1>
-        <p className="mt-3 font-mono text-xs text-paper/60">
+        <p className="mt-3 font-mono text-xs text-canvas-ink/60">
           {t("email", {email: user.email ?? ""})}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
             href="/letters"
-            className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
+            className="font-mono text-xs uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
           >
             {tArchive("title")}
           </Link>

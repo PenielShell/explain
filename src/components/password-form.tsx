@@ -1,23 +1,23 @@
 "use client";
 
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {useLocale, useTranslations} from "next-intl";
-import {MIN_PASSWORD_LENGTH, checkPassword} from "@/lib/password";
+import {useState} from"react";
+import {useRouter} from"next/navigation";
+import {useLocale, useTranslations} from"next-intl";
+import {MIN_PASSWORD_LENGTH, checkPassword} from"@/lib/password";
 
-type Mode = "signIn" | "signUp";
+type Mode ="signIn" |"signUp";
 
 type ErrorKey =
-  | "invalidCredentials"
-  | "emailNotConfirmed"
-  | "rateLimited"
-  | "passwordTooShort"
-  | "passwordTooLong"
-  | "passwordTooCommon"
-  | "passwordRejected"
-  | "signUpFailed"
-  | "noAuth"
-  | "generic";
+  |"invalidCredentials"
+  |"emailNotConfirmed"
+  |"rateLimited"
+  |"passwordTooShort"
+  |"passwordTooLong"
+  |"passwordTooCommon"
+  |"passwordRejected"
+  |"signUpFailed"
+  |"noAuth"
+  |"generic";
 
 /**
  * Signing in, or opening an account, with an email address and a password.
@@ -39,21 +39,21 @@ export default function PasswordForm({
   const locale = useLocale();
   const router = useRouter();
 
-  const [mode, setMode] = useState<Mode>(startInSignUp ? "signUp" : "signIn");
+  const [mode, setMode] = useState<Mode>(startInSignUp ?"signUp" :"signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [reveal, setReveal] = useState(false);
   const [state, setState] = useState<
-    | {name: "idle"}
-    | {name: "working"}
-    | {name: "confirm"}
-    | {name: "error"; key: ErrorKey}
-  >({name: "idle"});
+    | {name:"idle"}
+    | {name:"working"}
+    | {name:"confirm"}
+    | {name:"error"; key: ErrorKey}
+  >({name:"idle"});
 
   function switchTo(next: Mode) {
     setMode(next);
     // A failure from the other mode says nothing about this one.
-    setState({name: "idle"});
+    setState({name:"idle"});
   }
 
   async function submit(event: React.FormEvent) {
@@ -61,25 +61,25 @@ export default function PasswordForm({
 
     // Only when opening an account. Checking a password being used to sign in
     // would lock out anyone whose existing password predates these rules.
-    if (mode === "signUp") {
+    if (mode ==="signUp") {
       const problem = checkPassword(password);
       if (problem) {
         setState({
-          name: "error",
+          name:"error",
           key: `password${problem[0].toUpperCase()}${problem.slice(1)}` as ErrorKey,
         });
         return;
       }
     }
 
-    setState({name: "working"});
+    setState({name:"working"});
 
     try {
       const response = await fetch(
-        mode === "signUp" ? "/api/auth/sign-up" : "/api/auth/sign-in",
+        mode ==="signUp" ?"/api/auth/sign-up" :"/api/auth/sign-in",
         {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
+          method:"POST",
+          headers: {"Content-Type":"application/json"},
           body: JSON.stringify({email, password, locale, next}),
         },
       );
@@ -100,21 +100,21 @@ export default function PasswordForm({
       }
 
       if (response.ok && body.confirmationSent) {
-        setState({name: "confirm"});
+        setState({name:"confirm"});
         return;
       }
 
-      setState({name: "error", key: mapCode(body.code)});
+      setState({name:"error", key: mapCode(body.code)});
     } catch {
-      setState({name: "error", key: "generic"});
+      setState({name:"error", key:"generic"});
     }
   }
 
-  if (state.name === "confirm") {
+  if (state.name ==="confirm") {
     return (
       <p
         role="status"
-        className="border-2 border-dashed border-ink-faint/40 p-5 text-sm/relaxed"
+        className="border border-dashed border-ink-faint/40 p-5 text-sm/relaxed"
       >
         {t("confirmSent", {email})}
       </p>
@@ -130,7 +130,7 @@ export default function PasswordForm({
         aria-label={t("modeLabel")}
         className="flex gap-5 border-b border-ink-faint/25 pb-3"
       >
-        {(["signIn", "signUp"] as const).map((option) => (
+        {(["signIn","signUp"] as const).map((option) => (
           <button
             key={option}
             type="button"
@@ -138,8 +138,8 @@ export default function PasswordForm({
             onClick={() => switchTo(option)}
             className={
               mode === option
-                ? "font-mono text-xs uppercase tracking-wider text-ink underline decoration-stamp decoration-2 underline-offset-4"
-                : "font-mono text-xs uppercase tracking-wider text-ink-faint transition-colors hover:text-ink"
+                ?"font-mono text-xs uppercase tracking-wider text-ink underline decoration-stamp decoration-2 underline-offset-4"
+                :"font-mono text-xs uppercase tracking-wider text-ink-faint transition-colors hover:text-ink"
             }
           >
             {t(option)}
@@ -163,7 +163,7 @@ export default function PasswordForm({
         <label className="flex flex-col gap-1.5">
           <span className="letterhead text-[0.7rem]">{t("passwordLabel")}</span>
           <input
-            type={reveal ? "text" : "password"}
+            type={reveal ?"text" :"password"}
             required
             // Deliberately no minLength: native validation would block submit
             // and show the browser's own tooltip, so the reader would get our
@@ -172,7 +172,7 @@ export default function PasswordForm({
             // Tells a password manager whether to offer a saved password or to
             // generate one, which it cannot work out from the markup alone.
             autoComplete={
-              mode === "signUp" ? "new-password" : "current-password"
+              mode ==="signUp" ?"new-password" :"current-password"
             }
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -190,7 +190,7 @@ export default function PasswordForm({
             {reveal ? t("hidePassword") : t("showPassword")}
           </button>
 
-          {mode === "signUp" ? (
+          {mode ==="signUp" ? (
             <p className="font-mono text-[0.65rem] text-ink-faint">
               {t("passwordHint", {count: MIN_PASSWORD_LENGTH})}
             </p>
@@ -199,17 +199,17 @@ export default function PasswordForm({
 
         <button
           type="submit"
-          disabled={state.name === "working"}
-          className="press self-start border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp disabled:opacity-50"
+          disabled={state.name ==="working"}
+          className="press self-start bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
         >
-          {state.name === "working"
+          {state.name ==="working"
             ? t("working")
-            : mode === "signUp"
+            : mode ==="signUp"
               ? t("createAccount")
               : t("signInAction")}
         </button>
 
-        {state.name === "error" ? (
+        {state.name ==="error" ? (
           <p role="alert" className="text-base text-stamp">
             {tError(state.key)}
           </p>
@@ -222,25 +222,25 @@ export default function PasswordForm({
 /** Maps a server error code onto an `AuthError` message key. */
 function mapCode(code: string | undefined): ErrorKey {
   switch (code) {
-    case "invalid_credentials":
-      return "invalidCredentials";
-    case "email_not_confirmed":
-      return "emailNotConfirmed";
-    case "rate_limited":
-      return "rateLimited";
-    case "password_tooShort":
-      return "passwordTooShort";
-    case "password_tooLong":
-      return "passwordTooLong";
-    case "password_tooCommon":
-      return "passwordTooCommon";
-    case "password_rejected":
-      return "passwordRejected";
-    case "sign_up_failed":
-      return "signUpFailed";
-    case "no_auth":
-      return "noAuth";
+    case"invalid_credentials":
+      return"invalidCredentials";
+    case"email_not_confirmed":
+      return"emailNotConfirmed";
+    case"rate_limited":
+      return"rateLimited";
+    case"password_tooShort":
+      return"passwordTooShort";
+    case"password_tooLong":
+      return"passwordTooLong";
+    case"password_tooCommon":
+      return"passwordTooCommon";
+    case"password_rejected":
+      return"passwordRejected";
+    case"sign_up_failed":
+      return"signUpFailed";
+    case"no_auth":
+      return"noAuth";
     default:
-      return "generic";
+      return"generic";
   }
 }

@@ -121,7 +121,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         <button
           type="submit"
           disabled={busy}
-          className="self-start border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+          className="self-start bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
         >
           {busy ? t("drafting") : t("draftGenerate")}
         </button>
@@ -130,7 +130,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
       {result.kind ==="refused" ? (
         <div
           role="status"
-          className="mt-5 border-2 border-dashed border-stamp/45 p-5"
+          className="mt-5 border border-dashed border-stamp/45 p-5"
         >
           <p className="text-sm font-semibold">{t("draftRefusedTitle")}</p>
           {result.reason ? (

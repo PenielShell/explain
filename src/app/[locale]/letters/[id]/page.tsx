@@ -44,7 +44,7 @@ export default async function LetterPage({
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
       <Link
         href="/letters"
-        className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
+        className="font-mono text-xs uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
       >
         {t("back")}
       </Link>

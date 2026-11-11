@@ -1,6 +1,6 @@
 import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
-import {Archivo, IBM_Plex_Mono} from "next/font/google";
+import {DM_Sans, IBM_Plex_Mono} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
@@ -16,18 +16,18 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-// Two faces, no ornament. Archivo is a grotesque that holds together from a
-// 12px label to a 72px headline, which is what carries this layout - the type
-// is the design, so it has to be strong at display size and still plain at
-// reading size. Variable, so the weight jump costs no extra request.
+// DM Sans: geometric but round-shouldered, with open counters that hold up
+// at the small sizes an explanation is actually read at. The previous
+// grotesque was built to shout at 72px; this one is built to be read.
+// Variable, so the weight range costs no extra request.
 //
-// IBM Plex Mono labels anything the reader should treat as data: reference
-// numbers, dates, section markers, deadlines.
+// IBM Plex Mono stays for anything the reader should treat as data:
+// reference numbers, dates, section markers, deadlines.
 //
 // latin-ext matters here and not only for German: the app also runs in
 // Spanish and French.
-const grotesque = Archivo({
-  variable: "--font-grotesque",
+const soft = DM_Sans({
+  variable: "--font-soft",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -45,8 +45,8 @@ const monoUi = IBM_Plex_Mono({
  */
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#0d0d0c"},
-    {media: "(prefers-color-scheme: dark)", color: "#000000"},
+    {media: "(prefers-color-scheme: light)", color: "#f1efea"},
+    {media: "(prefers-color-scheme: dark)", color: "#141311"},
   ],
   colorScheme: "light dark",
 };
@@ -121,7 +121,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${grotesque.variable} ${monoUi.variable} h-full antialiased`}
+      className={`${soft.variable} ${monoUi.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

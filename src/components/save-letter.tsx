@@ -130,7 +130,7 @@ export default function SaveLetter({
         </p>
         <Link
           href="/letters"
-          className="press mt-4 inline-block border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp"
+          className="press mt-4 inline-block bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp"
         >
           {t("viewArchive")}
         </Link>
@@ -151,7 +151,7 @@ export default function SaveLetter({
             type="button"
             onClick={saveNow}
             disabled={state.name ==="saving"}
-            className="press border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp disabled:opacity-50"
+            className="press bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
           >
             {state.name ==="saving" ? t("saving") : t("saveCta")}
           </button>
@@ -215,7 +215,7 @@ export default function SaveLetter({
           <button
             type="submit"
             disabled={state.name ==="sending"}
-            className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+            className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
           >
             {state.name ==="sending" ? t("sending") : t("sendLink")}
           </button>

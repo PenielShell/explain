@@ -17,17 +17,17 @@ export default async function SignedInBar() {
   if (!user?.email) return null;
 
   return (
-    <div className="border-b border-paper/15 bg-ink/20">
+    <div className="sticky top-0 z-20 border-b border-paper-edge/70 bg-canvas/75 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-6 py-2">
         {/* The address, not just an icon: on a shared or household device,
             which account you are in matters more than that you are in one. */}
         <span
-          className="mr-auto flex min-w-0 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-wider text-paper/60"
+          className="mr-auto flex min-w-0 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-wider text-canvas-ink/60"
           title={user.email}
         >
           <span
             aria-hidden="true"
-            className="grid size-5 shrink-0 place-items-center border border-paper/40 text-[0.6rem] text-paper/70"
+            className="grid size-6 shrink-0 place-items-center rounded-full bg-stamp/12 text-[0.62rem] font-semibold text-stamp"
           >
             {/* Their initial, as a stamped monogram. */}
             {user.email.slice(0, 1).toUpperCase()}

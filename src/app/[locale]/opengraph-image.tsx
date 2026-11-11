@@ -1,11 +1,11 @@
-import {ImageResponse} from "next/og";
-import {getTranslations} from "next-intl/server";
-import {hasLocale} from "next-intl";
-import {routing} from "@/i18n/routing";
+import {ImageResponse} from"next/og";
+import {getTranslations} from"next-intl/server";
+import {hasLocale} from"next-intl";
+import {routing} from"@/i18n/routing";
 
 export const size = {width: 1200, height: 630};
-export const contentType = "image/png";
-export const alt = "Explain";
+export const contentType ="image/png";
+export const alt ="Explain";
 
 /**
  * The social card, drawn as a letter on a desk so a shared link looks like the
@@ -22,44 +22,44 @@ export default async function Image({
     ? locale
     : routing.defaultLocale;
 
-  const t = await getTranslations({locale: resolved, namespace: "HomePage"});
+  const t = await getTranslations({locale: resolved, namespace:"HomePage"});
   const tMeta = await getTranslations({
     locale: resolved,
-    namespace: "Metadata",
+    namespace:"Metadata",
   });
 
   return new ImageResponse(
     (
       <div
         style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#35291f",
+          width:"100%",
+          height:"100%",
+          display:"flex",
+          alignItems:"center",
+          justifyContent:"center",
+          background:"#35291f",
           padding: 56,
         }}
       >
         <div
           style={{
             flex: 1,
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            background: "#f6efdd",
-            padding: "64px 72px",
+            height:"100%",
+            display:"flex",
+            flexDirection:"column",
+            justifyContent:"center",
+            background:"#f6efdd",
+            padding:"64px 72px",
             borderRadius: 4,
-            boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
+            boxShadow:"0 20px 60px rgba(0,0,0,0.45)",
           }}
         >
           <div
             style={{
               fontSize: 22,
               letterSpacing: 6,
-              textTransform: "uppercase",
-              color: "#8d7a63",
+              textTransform:"uppercase",
+              color:"#8d7a63",
             }}
           >
             {tMeta("title")}
@@ -69,7 +69,7 @@ export default async function Image({
               marginTop: 28,
               fontSize: 68,
               lineHeight: 1.1,
-              color: "#2a1f16",
+              color:"#2a1f16",
               maxWidth: 900,
             }}
           >
@@ -80,7 +80,7 @@ export default async function Image({
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.4,
-              color: "#5b4a38",
+              color:"#5b4a38",
               maxWidth: 820,
             }}
           >
@@ -88,17 +88,17 @@ export default async function Image({
           </div>
           <div
             style={{
-              marginTop: "auto",
-              display: "flex",
-              alignItems: "center",
+              marginTop:"auto",
+              display:"flex",
+              alignItems:"center",
               gap: 18,
               fontSize: 20,
               letterSpacing: 3,
-              textTransform: "uppercase",
-              color: "#8f2f22",
-              border: "3px solid #8f2f22",
-              padding: "10px 20px",
-              alignSelf: "flex-start",
+              textTransform:"uppercase",
+              color:"#8f2f22",
+              border:"3px solid #8f2f22",
+              padding:"10px 20px",
+              alignSelf:"flex-start",
               borderRadius: 3,
             }}
           >

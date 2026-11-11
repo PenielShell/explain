@@ -1,11 +1,11 @@
 "use client";
 
-import {useState} from "react";
-import {useTranslations} from "next-intl";
-import PasswordForm from "./password-form";
-import SignInForm from "./sign-in-form";
+import {useState} from"react";
+import {useTranslations} from"next-intl";
+import PasswordForm from"./password-form";
+import SignInForm from"./sign-in-form";
 
-type Method = "password" | "link";
+type Method ="password" |"link";
 
 /**
  * The two ways in, one at a time.
@@ -22,7 +22,7 @@ export default function AuthPanel({
   startInSignUp,
 }: {
   next: string;
-  linkProblem?: "link" | "browser";
+  linkProblem?:"link" |"browser";
   startInSignUp?: boolean;
 }) {
   const t = useTranslations("Password");
@@ -31,7 +31,7 @@ export default function AuthPanel({
   // the method to start on - unless they came to open an account, which is a
   // password by definition.
   const [method, setMethod] = useState<Method>(
-    linkProblem && !startInSignUp ? "link" : "password",
+    linkProblem && !startInSignUp ?"link" :"password",
   );
 
   return (
@@ -41,7 +41,7 @@ export default function AuthPanel({
         aria-label={t("methodLabel")}
         className="flex flex-wrap gap-3"
       >
-        {(["password", "link"] as const).map((option) => (
+        {(["password","link"] as const).map((option) => (
           <button
             key={option}
             type="button"
@@ -49,16 +49,16 @@ export default function AuthPanel({
             onClick={() => setMethod(option)}
             className={
               method === option
-                ? "border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.7rem] uppercase tracking-wider text-paper"
-                : "border-2 border-ink-faint/40 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-wider text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                ?" bg-ink px-4 py-2 font-mono text-[0.7rem] uppercase tracking-wider text-paper"
+                :"border border-paper-edge-faint/40 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-wider text-ink-soft transition-colors hover:border-ink hover:text-ink"
             }
           >
-            {t(option === "password" ? "methodPassword" : "methodLink")}
+            {t(option ==="password" ?"methodPassword" :"methodLink")}
           </button>
         ))}
       </div>
 
-      {method === "password" ? (
+      {method ==="password" ? (
         <PasswordForm next={next} startInSignUp={startInSignUp} />
       ) : (
         <SignInForm next={next} linkProblem={linkProblem} />

@@ -133,7 +133,7 @@ export default function LetterChat({
           <button
             type="submit"
             disabled={busy || question.trim().length === 0}
-            className="border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-40"
+            className="bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-40"
           >
             {busy ? t("asking") : t("ask")}
           </button>
