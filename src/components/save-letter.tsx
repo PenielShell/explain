@@ -6,7 +6,11 @@ import {useLocale, useTranslations} from"next-intl";
 import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
 import type {LetterAnalysis} from"@/lib/letter-analysis";
 import {Link} from"@/i18n/navigation";
-import {clearPendingLetter, storePendingLetter} from"@/lib/pending-letter";
+import {
+  clearPendingLetter,
+  readPendingLetter,
+  storePendingLetter,
+} from "@/lib/pending-letter";
 
 type State =
   | {name:"offer"}
@@ -71,9 +75,19 @@ export default function SaveLetter({
         return;
       }
 
-      // Nothing is left pending, so a later visit to the archive does not try
-      // to claim a letter that is already in it.
-      clearPendingLetter();
+      // Only when the pending slot holds *this* letter. It is a single slot,
+      // written solely by the signed-out flow below, and ClaimPendingLetter
+      // deliberately leaves a letter in it when the save fails so it can be
+      // retried. Clearing unconditionally threw that away: save one letter
+      // while signed out, let the claim fail, then save a different letter
+      // directly, and the first was gone for good.
+      const pending = readPendingLetter();
+      if (
+        pending &&
+        JSON.stringify(pending.analysis) === JSON.stringify(analysis)
+      ) {
+        clearPendingLetter();
+      }
       setState({name:"saved"});
       // The archive is server-rendered, so it has to be told this exists.
       router.refresh();

@@ -134,6 +134,73 @@ describe("saving a letter while signed in", () => {
     expect(screen.getByRole("alert").textContent).toMatch(/couldn't save/i);
   });
 
+  describe("the pending-letter slot", () => {
+    const PENDING = "explain.pendingLetter";
+
+    const seed = (analysisValue: unknown) =>
+      localStorage.setItem(
+        PENDING,
+        JSON.stringify({
+          analysis: analysisValue,
+          letterTypeKey: "other",
+          locale: "en",
+          storedAt: Date.now(),
+        }),
+      );
+
+    afterEach(() => localStorage.clear());
+
+    it("leaves a different letter alone", async () => {
+      // The slot is shared with the signed-out flow, and
+      // ClaimPendingLetter keeps a letter there when its save fails so it
+      // can be retried. Saving an unrelated letter directly must not throw
+      // that away - it was never saved anywhere.
+      seed({summary: "a completely different letter", action_steps: []});
+      vi.mocked(fetch).mockResolvedValue(
+        new Response(JSON.stringify({id: "abc"}), {status: 201}),
+      );
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(screen.getByRole("status")).toBeTruthy());
+      expect(localStorage.getItem(PENDING)).not.toBeNull();
+    });
+
+    it("clears it when it holds the very letter just saved", async () => {
+      // Otherwise the archive would claim it a second time and the reader
+      // would find the same letter twice.
+      seed(analysis);
+      vi.mocked(fetch).mockResolvedValue(
+        new Response(JSON.stringify({id: "abc"}), {status: 201}),
+      );
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(localStorage.getItem(PENDING)).toBeNull());
+    });
+
+    it("leaves it alone when the save failed", async () => {
+      seed({summary: "a completely different letter", action_steps: []});
+      vi.mocked(fetch).mockResolvedValue(
+        new Response(JSON.stringify({code: "save_failed"}), {status: 500}),
+      );
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+      expect(localStorage.getItem(PENDING)).not.toBeNull();
+    });
+  });
+
   it("can be dismissed", async () => {
     const {container} = renderSave(true);
 
