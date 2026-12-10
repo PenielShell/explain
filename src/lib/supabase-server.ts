@@ -1,3 +1,4 @@
+import {cache} from "react";
 import {createServerClient} from "@supabase/ssr";
 import {cookies} from "next/headers";
 import type {SupabaseClient} from "@supabase/supabase-js";
@@ -44,8 +45,18 @@ export async function createServerSupabase(): Promise<SupabaseClient> {
   });
 }
 
-/** The signed-in user, or null. Never throws on a missing session. */
-export async function getCurrentUser() {
+/**
+ * The signed-in user, or null. Never throws on a missing session.
+ *
+ * Wrapped in React's `cache`, which dedupes by argument for the lifetime of
+ * one request. Every page that renders SignedInBar already awaits this, and
+ * the bar awaits it again - two serial round trips to Supabase per page, and
+ * two chances to disagree if one of them failed. They now share one call.
+ *
+ * Note this is per-request only. Nothing is held between requests, so a
+ * sign-out is still seen immediately by the next one.
+ */
+export const getCurrentUser = cache(async function getCurrentUser() {
   if (!isAuthConfigured()) return null;
 
   try {
@@ -58,4 +69,4 @@ export async function getCurrentUser() {
   } catch {
     return null;
   }
-}
+});

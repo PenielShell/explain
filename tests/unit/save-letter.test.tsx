@@ -239,13 +239,50 @@ describe("saving a letter while signed in", () => {
       ).toBeNull();
     });
 
-    it("parks the letter so signing in picks it up", async () => {
-      // Otherwise the reader re-authenticates and finds the letter gone.
+    it("does not touch a letter someone else is holding", async () => {
+      // The slot holds one letter and ClaimPendingLetter may be keeping an
+      // earlier one for retry. Writing on a 401 - before the reader has
+      // chosen anything - would destroy it. This was a regression in the
+      // first fix for this 401 path.
+      localStorage.setItem(
+        "explain.pendingLetter",
+        JSON.stringify({
+          analysis: {summary: "an earlier letter awaiting retry", action_steps: []},
+          letterTypeKey: "other",
+          locale: "en",
+          storedAt: Date.now(),
+        }),
+      );
       unauthorised();
       renderSave(true);
 
       await userEvent.click(
         screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(screen.getByLabelText(/email/i)).toBeTruthy());
+      const held = JSON.parse(
+        localStorage.getItem("explain.pendingLetter") ?? "{}",
+      );
+      expect(held.analysis?.summary).toBe("an earlier letter awaiting retry");
+    });
+
+    it("stores the letter once the reader submits the sign-in form", async () => {
+      // Replacing what is in the slot is their decision, taken here.
+      unauthorised();
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+      await waitFor(() => expect(screen.getByLabelText(/email/i)).toBeTruthy());
+
+      vi.mocked(fetch).mockResolvedValue(
+        new Response(JSON.stringify({sent: true}), {status: 200}),
+      );
+      await userEvent.type(screen.getByLabelText(/email/i), "reader@example.org");
+      await userEvent.click(
+        screen.getByRole("button", {name: /email me a link/i}),
       );
 
       await waitFor(() =>

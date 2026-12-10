@@ -114,4 +114,45 @@ test.describe(() => {
     await page.goto("/en/letters");
     await expect(page).toHaveURL(/\/en\/sign-in/);
   });
+
+  // A nested block so the context is created at phone size. Resizing after
+  // the page has loaded left the trigger unclickable.
+  test.describe(() => {
+    test.use({viewport: {width: 390, height: 780}});
+
+    test("is a bottom sheet on a phone, not a floating box", async ({page}) => {
+      // The component used to carry .sheet. A class beats an element
+      // selector, so its 22px radius and position:relative overrode the
+      // overlay rules and the sheet rendered as a rounded box. A bare
+      // <dialog> in a fixture would not have caught that - only the real
+      // component does.
+      await page
+        .getByRole("button", {name: "Delete my account permanently"})
+        .click();
+
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await page.waitForTimeout(700);
+
+      const shape = await dialog.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return {
+          onBottomEdge: Math.abs(r.bottom - window.innerHeight) < 2,
+          fullWidth: Math.abs(r.width - window.innerWidth) < 2,
+          bottomLeftRadius: cs.borderBottomLeftRadius,
+          topLeftRadius: cs.borderTopLeftRadius,
+          position: cs.position,
+        };
+      });
+
+      expect(shape.onBottomEdge, "not flush to the bottom edge").toBe(true);
+      expect(shape.fullWidth, "not full width").toBe(true);
+      // Square at the bottom, rounded at the top: that is what makes it read
+      // as rising from the edge rather than floating.
+      expect(shape.bottomLeftRadius).toBe("0px");
+      expect(shape.topLeftRadius).not.toBe("0px");
+      expect(shape.position).toBe("fixed");
+    });
+  });
 });

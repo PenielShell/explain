@@ -96,7 +96,11 @@ function ConfirmDialogPanel({
         // the panel stops at the panel.
         if (event.target === dialogRef.current && !busy) onCancel();
       }}
-      className="sheet m-auto w-[calc(100%-2rem)] max-w-md p-0 text-ink backdrop:bg-black/80"
+      // Deliberately no .sheet: it is a class and `dialog` is an element, so
+      // its radius, position and transform transition would all beat the
+      // overlay rules in globals.css - turning the bottom sheet back into a
+      // rounded box. The dialog rules already supply the surface.
+      className="p-0 text-ink"
     >
       <div className="p-6">
         <h2 id={titleId} className="text-2xl font-semibold tracking-tight">

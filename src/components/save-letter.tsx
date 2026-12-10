@@ -79,11 +79,16 @@ export default function SaveLetter({
 
       if (response.status === 401) {
         // A session can expire, or be signed out in another tab, between
-        // this page rendering and this click. Retrying cannot succeed, and
-        // navigating away would lose the analysis, which exists only in
-        // memory. Park it where the sign-in flow will collect it, then hand
-        // the reader the sign-in form instead of a button that cannot work.
-        storePendingLetter({analysis, letterTypeKey, locale});
+        // this page rendering and this click. Retrying cannot succeed, so
+        // hand the reader the sign-in form instead of a button that cannot
+        // work.
+        //
+        // Deliberately does *not* store the letter here. The slot holds one
+        // letter, and ClaimPendingLetter may be keeping an earlier one for
+        // retry; writing on a 401 would destroy it before the reader has
+        // chosen to do anything. The sign-in form below stores the letter
+        // when they actually submit it, which is the point at which
+        // replacing what is in the slot is their decision.
         setSessionLost(true);
         setState({name: "error", key: "sessionExpired"});
         return;

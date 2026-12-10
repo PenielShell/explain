@@ -1,6 +1,7 @@
 import {createServerClient} from "@supabase/ssr";
 import {cookies} from "next/headers";
 import {NextResponse, type NextRequest} from "next/server";
+import {classifyConfirmError} from "@/lib/auth-error";
 import {SENT_AT_PARAM, isLinkExpired} from "@/lib/auth-links";
 import {routing} from "@/i18n/routing";
 
@@ -86,21 +87,17 @@ export async function GET(request: NextRequest) {
   if (error) {
     console.error("[auth] could not establish a session:", error.message);
 
-    // Supabase says "Email link is invalid or has expired" for both, so a
-    // link that got past the stamp check and still fails this way is treated
-    // as expired: it is far the likelier of the two, and the page offers a
-    // fresh link either way.
-    if (/expired/i.test(error.message)) return expired();
-
-    // Supabase says precisely what this one is: the verifier cookie set when
-    // the link was requested is not in this browser. That means the link was
-    // opened somewhere else - typically a mail app's in-app viewer rather
-    // than the browser the reader asked from. Calling it expired would send
-    // them round the same loop for ever, because a new link fails the same
-    // way until they change *where* they open it.
-    if (/verifier/i.test(error.message)) return failure("browser");
-
-    return failure("link");
+    // One string covers several different situations with different
+    // remedies, so the classification lives in src/lib/auth-error.ts where
+    // it can be tested without a network round trip.
+    switch (classifyConfirmError(error.message)) {
+      case "expired":
+        return expired();
+      case "browser":
+        return failure("browser");
+      default:
+        return failure("link");
+    }
   }
 
   return response;
