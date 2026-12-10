@@ -5,7 +5,7 @@ import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import {MIN_PASSWORD_LENGTH, checkPassword} from "@/lib/password";
 
-type Mode = "signIn" | "signUp";
+type Mode ="signIn" |"signUp";
 
 type ErrorKey =
   | "invalidCredentials"
@@ -39,7 +39,7 @@ export default function PasswordForm({
   const locale = useLocale();
   const router = useRouter();
 
-  const [mode, setMode] = useState<Mode>(startInSignUp ? "signUp" : "signIn");
+  const [mode, setMode] = useState<Mode>(startInSignUp ?"signUp" :"signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [reveal, setReveal] = useState(false);
@@ -76,10 +76,10 @@ export default function PasswordForm({
 
     try {
       const response = await fetch(
-        mode === "signUp" ? "/api/auth/sign-up" : "/api/auth/sign-in",
+        mode === "signUp" ?"/api/auth/sign-up" :"/api/auth/sign-in",
         {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
+          headers: {"Content-Type":"application/json"},
           body: JSON.stringify({email, password, locale, next}),
         },
       );
@@ -110,14 +110,26 @@ export default function PasswordForm({
     }
   }
 
-  if (state.name === "confirm") {
+  if (state.name  === "confirm") {
     return (
-      <p
+      <div
         role="status"
-        className="border-2 border-dashed border-ink-faint/40 p-5 text-sm/relaxed"
+        className="border border-dashed border-ink-faint/40 p-5 text-sm/relaxed"
       >
-        {t("confirmSent", {email})}
-      </p>
+        <p>{t("confirmSent", {email})}</p>
+
+        {/* The message tells an existing account holder to go back and sign
+            in, so there has to be something to go back with. Changing state
+            pushes no history entry, so the browser's own Back button leaves
+            the page entirely. */}
+        <button
+          type="button"
+          onClick={() => switchTo("signIn")}
+          className="press mt-4 border border-paper-edge px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-ink"
+        >
+          {t("signIn")}
+        </button>
+      </div>
     );
   }
 
@@ -130,7 +142,7 @@ export default function PasswordForm({
         aria-label={t("modeLabel")}
         className="flex gap-5 border-b border-ink-faint/25 pb-3"
       >
-        {(["signIn", "signUp"] as const).map((option) => (
+        {(["signIn","signUp"] as const).map((option) => (
           <button
             key={option}
             type="button"
@@ -138,8 +150,8 @@ export default function PasswordForm({
             onClick={() => switchTo(option)}
             className={
               mode === option
-                ? "font-mono text-xs uppercase tracking-wider text-ink underline decoration-stamp decoration-2 underline-offset-4"
-                : "font-mono text-xs uppercase tracking-wider text-ink-faint transition-colors hover:text-ink"
+                ?"font-mono text-xs uppercase tracking-wider text-ink underline decoration-stamp decoration-2 underline-offset-4"
+                :"font-mono text-xs uppercase tracking-wider text-ink-faint transition-colors hover:text-ink"
             }
           >
             {t(option)}
@@ -163,7 +175,7 @@ export default function PasswordForm({
         <label className="flex flex-col gap-1.5">
           <span className="letterhead text-[0.7rem]">{t("passwordLabel")}</span>
           <input
-            type={reveal ? "text" : "password"}
+            type={reveal ?"text" :"password"}
             required
             // Deliberately no minLength: native validation would block submit
             // and show the browser's own tooltip, so the reader would get our
@@ -172,7 +184,7 @@ export default function PasswordForm({
             // Tells a password manager whether to offer a saved password or to
             // generate one, which it cannot work out from the markup alone.
             autoComplete={
-              mode === "signUp" ? "new-password" : "current-password"
+              mode === "signUp" ?"new-password" :"current-password"
             }
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -200,7 +212,7 @@ export default function PasswordForm({
         <button
           type="submit"
           disabled={state.name === "working"}
-          className="press self-start border-2 border-ink bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:border-stamp hover:bg-stamp disabled:opacity-50"
+          className="press self-start bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
         >
           {state.name === "working"
             ? t("working")

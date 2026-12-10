@@ -6,10 +6,10 @@ import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 
 export default function SignInForm({
   next,
-  linkError,
+  linkProblem,
 }: {
   next: string;
-  linkError?: boolean;
+  linkProblem?:"link" |"browser";
 }) {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
@@ -38,7 +38,7 @@ export default function SignInForm({
     try {
       const response = await fetch("/api/auth/magic-link", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({email, locale, next}),
       });
 
@@ -52,14 +52,14 @@ export default function SignInForm({
         name: "error",
         key:
           failure.code === "bad_email"
-            ? "badEmail"
+            ?"badEmail"
             : failure.code === "email_rate_limited"
-              ? "emailRateLimited"
+              ?"emailRateLimited"
               : failure.code === "rate_limited"
-                ? "rateLimited"
+                ?"rateLimited"
               : failure.code === "send_failed"
-                ? "sendFailed"
-                : "generic",
+                ?"sendFailed"
+                :"generic",
       });
     } catch {
       setState({name: "error", key: "generic"});
@@ -70,7 +70,7 @@ export default function SignInForm({
     return (
       <p
         role="status"
-        className="rounded-xl border-2 border-black/10 p-5 text-sm/relaxed dark:border-white/15"
+        className="border-2 border-black/10 p-5 text-sm/relaxed dark:border-white/15"
       >
         {t("sentDetail", {email, minutes: MAGIC_LINK_TTL_MINUTES})}
       </p>
@@ -79,9 +79,9 @@ export default function SignInForm({
 
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
-      {linkError ? (
-        <p role="alert" className="border-2 border-dashed border-stamp/45 p-4 text-sm">
-          {tError("link")}
+      {linkProblem ? (
+        <p role="alert" className="border border-dashed border-stamp/45 p-4 text-sm">
+          {tError(linkProblem === "browser" ?"otherBrowser" :"link")}
         </p>
       ) : null}
 
@@ -101,7 +101,7 @@ export default function SignInForm({
       <button
         type="submit"
         disabled={state.name === "sending"}
-        className="self-start border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+        className="self-start bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
       >
         {state.name === "sending" ? t("sending") : t("sendLink")}
       </button>

@@ -14,8 +14,8 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
   const missing = missingOperatorFields();
 
   return (
-    <article className="sheet settle rounded-sm px-6 py-9 sm:px-10 sm:py-12">
-      <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+    <article className="sheet settle px-6 py-9 sm:px-10 sm:py-12">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         {document.title}
       </h1>
       <p className="letterhead mt-2 text-[0.7rem]">
@@ -25,9 +25,9 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
       {missing.length > 0 ? (
         <section
           role="alert"
-          className="mt-6 border-2 border-dashed border-stamp/60 p-5"
+          className="mt-6 border border-dashed border-stamp/60 p-5"
         >
-          <h2 className="font-mono text-xs font-bold tracking-wider uppercase text-stamp">
+          <h2 className="font-mono text-xs font-semibold tracking-wider uppercase text-stamp">
             {t("incompleteTitle")}
           </h2>
           <p className="mt-2 text-base/relaxed text-ink-soft">
@@ -37,7 +37,7 @@ export default function LegalDocumentView({document}: {document: LegalDocument})
             {t("incompleteFields", {
               fields: missing
                 .map((field) => t(`field.${field}`))
-                .join(", "),
+                .join(","),
             })}
           </p>
         </section>

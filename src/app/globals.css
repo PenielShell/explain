@@ -1,66 +1,120 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Vintage letter theme
+   Soft neo-tactile
    ---------------------------------------------------------------------------
-   The app is a desk with paper on it. Two surfaces only: the desk (dark, matte)
-   and the sheet (warm, aged). Everything else is ink on the sheet.
+   Two surfaces, both soft: a warm canvas and the cards that sit on it. Depth
+   comes from layered light - a wide faint shadow, plus a one-pixel highlight
+   along the top edge - rather than from borders. Nothing is pure black or
+   pure white; the palette is warm and slightly desaturated, because a screen
+   of #fff is glare and this app is read by people who are already tense.
 
-   Colours are warm and slightly desaturated on purpose - pure black on pure
-   white reads as a screen, not as paper.
+   Four token roles, and keeping them straight is what makes dark mode work:
+
+     --canvas / --canvas-ink   the page, and text on the page
+     --paper  / --ink          a card, and text on a card
+
+   Dark mode swaps the lightness of both pairs rather than nudging them, so
+   `bg-ink text-paper` is a dark button in light mode and a light button in
+   dark mode without a single component knowing about it.
 --------------------------------------------------------------------------- */
 
 :root {
-  --desk: #35291f;
-  --desk-deep: #241b14;
+  --canvas: #f1efea;
+  --canvas-deep: #e7e4dd;
+  --canvas-ink: #2b2925;
 
-  --paper: #f6efdd;
-  --paper-shade: #ece2cb;
-  --paper-edge: #d9cbab;
+  --paper: #fbfaf8;
+  --paper-shade: #f3f1ec;
+  --paper-edge: #e6e2d9;
 
-  --ink: #2a1f16;
-  --ink-soft: #5b4a38;
-  --ink-faint: #8d7a63;
+  --ink: #1d1b18;
+  --ink-soft: #55504a;
+  --ink-faint: #6c665e;
 
-  --rule: #cdbb9c;
-  --stamp: #8f2f22;
-  --stamp-soft: #b5574a;
-  --seal: #6d2a20;
+  --rule: #e2ded4;
 
-  /* Mapped so existing utilities (bg-background, text-foreground) adapt. */
-  --background: var(--paper);
-  --foreground: var(--ink);
+  /* One accent, for attention rather than decoration: deadlines, errors, the
+     thing on the page that cannot wait. Muted terracotta rather than a signal
+     red, so it reads as urgent without reading as alarming. */
+  --stamp: #b0432b;
+  --stamp-soft: #c96a51;
+  --seal: #8c341f;
+
+  /* Radii. Large and consistent - the strongest single cue of this style. */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  /* Elevation. Two shadows each: a tight contact shadow so the card touches
+     the canvas, and a wide soft one so it floats above it. */
+  --shadow-1:
+    0 1px 2px rgb(40 34 26 / 6%),
+    0 6px 16px -6px rgb(40 34 26 / 10%);
+  --shadow-2:
+    0 2px 4px rgb(40 34 26 / 7%),
+    0 18px 40px -16px rgb(40 34 26 / 16%);
+  --shadow-3:
+    0 4px 10px rgb(40 34 26 / 9%),
+    0 40px 80px -24px rgb(40 34 26 / 26%);
+  /* The highlight that sells a surface as lit from above. */
+  --edge-light: inset 0 1px 0 rgb(255 255 255 / 70%);
+
+  --background: var(--canvas);
+  --foreground: var(--canvas-ink);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Night desk. The sheet dims rather than inverting - a letter is paper in
-       any light, and an inverted "dark letter" stops reading as one. */
-    --desk: #1a1410;
-    --desk-deep: #0f0b08;
+    --canvas: #121110;
+    --canvas-deep: #0a0909;
+    --canvas-ink: #efebe4;
 
-    --paper: #ded2b6;
-    --paper-shade: #d2c5a7;
-    --paper-edge: #b9a98a;
+    --paper: #262320;
+    --paper-shade: #2d2a26;
+    --paper-edge: #3b362f;
 
-    --ink: #241a12;
-    --ink-soft: #4d3e2e;
-    --ink-faint: #7a6950;
+    --ink: #f4f1eb;
+    --ink-soft: #c7c0b5;
+    --ink-faint: #a49c90;
 
-    --rule: #bfab8b;
+    --rule: #3b362f;
+
+    /* Terracotta is far too dark to read on a dark card, so it lifts. */
+    --stamp: #ea8a68;
+    --stamp-soft: #f2a98d;
+    --seal: #f2a98d;
+
+    --shadow-1:
+      0 1px 2px rgb(0 0 0 / 40%),
+      0 6px 16px -6px rgb(0 0 0 / 50%);
+    --shadow-2:
+      0 2px 4px rgb(0 0 0 / 45%),
+      0 18px 40px -16px rgb(0 0 0 / 60%);
+    --shadow-3:
+      0 4px 10px rgb(0 0 0 / 50%),
+      0 40px 80px -24px rgb(0 0 0 / 70%);
+    --edge-light: inset 0 1px 0 rgb(255 255 255 / 7%);
   }
 }
 
 :root[data-theme="dark"] {
-  --desk: #1a1410;
-  --desk-deep: #0f0b08;
-  --paper: #ded2b6;
-  --paper-shade: #d2c5a7;
-  --paper-edge: #b9a98a;
-  --ink: #241a12;
-  --ink-soft: #4d3e2e;
-  --ink-faint: #7a6950;
-  --rule: #bfab8b;
+  --canvas: #121110;
+  --canvas-deep: #0a0909;
+  --canvas-ink: #efebe4;
+  --paper: #262320;
+  --paper-shade: #2d2a26;
+  --paper-edge: #3b362f;
+  --ink: #f4f1eb;
+  --ink-soft: #c7c0b5;
+  --ink-faint: #a49c90;
+  --rule: #3b362f;
+  --stamp: #ea8a68;
+  --stamp-soft: #f2a98d;
+  --seal: #f2a98d;
+  --edge-light: inset 0 1px 0 rgb(255 255 255 / 7%);
 }
 
 @theme inline {
@@ -75,194 +129,125 @@
   --color-rule: var(--rule);
   --color-stamp: var(--stamp);
   --color-stamp-soft: var(--stamp-soft);
-  --color-desk: var(--desk);
+  --color-desk: var(--canvas);
+  --color-canvas: var(--canvas);
+  --color-canvas-ink: var(--canvas-ink);
 
-  --font-sans: var(--font-serif-body);
-  --font-serif: var(--font-serif-body);
-  --font-mono: var(--font-typewriter);
-  --font-hand: var(--font-handwriting);
+  --font-sans: var(--font-soft);
+  --font-serif: var(--font-soft);
+  --font-mono: var(--font-mono-ui);
+  --font-hand: var(--font-soft);
+  --font-display: var(--font-display);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
 }
 
 /* ---------------------------------------------------------------------------
-   The desk
+   The canvas
 --------------------------------------------------------------------------- */
 
 body {
-  color: var(--ink);
-  font-family: var(--font-serif-body), Georgia, "Times New Roman", serif;
-  /* A worn leather desktop: vignette plus a faint weave. */
-  background-color: var(--desk);
-  background-image:
-    radial-gradient(
-      ellipse 120% 80% at 50% -10%,
-      color-mix(in oklab, var(--desk) 82%, white) 0%,
-      transparent 60%
-    ),
-    radial-gradient(ellipse 100% 70% at 50% 110%, var(--desk-deep) 0%, transparent 65%),
-    repeating-linear-gradient(
-      45deg,
-      rgb(255 255 255 / 1.6%) 0 1px,
-      transparent 1px 3px
-    );
-  background-attachment: fixed;
+  color: var(--canvas-ink);
+  font-family: var(--font-soft), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--canvas);
 }
 
 /* ---------------------------------------------------------------------------
-   A sheet of paper
+   Surfaces
 --------------------------------------------------------------------------- */
 
 .sheet {
   position: relative;
+  z-index: 1;
   background-color: var(--paper);
-  /* Aged paper: a warm bloom at the top, foxing in the corners, and a very
-     fine fibre grain. Gradients only - no image request, no layout shift. */
-  background-image:
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      color-mix(in oklab, var(--paper) 88%, white) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle at 100% 100%,
-      color-mix(in oklab, var(--paper-edge) 70%, transparent) 0%,
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 0% 92%,
-      color-mix(in oklab, var(--paper-edge) 55%, transparent) 0%,
-      transparent 22%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(0 0 0 / 1.4%) 0 1px,
-      transparent 1px 4px
-    );
+  border-radius: var(--r-lg);
   box-shadow:
-    0 1px 0 color-mix(in oklab, var(--paper) 60%, white) inset,
-    0 18px 34px -18px rgb(0 0 0 / 55%),
-    0 2px 6px rgb(0 0 0 / 22%);
+    var(--edge-light),
+    var(--shadow-2);
 }
 
-/* The faint deckled edge of cut paper. */
-.sheet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid color-mix(in oklab, var(--paper-edge) 80%, transparent);
-  border-radius: inherit;
-}
-
-/* Ruled writing paper. The lines sit behind the text, as on a real sheet. */
-.sheet-ruled {
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(1.75rem - 1px),
-      color-mix(in oklab, var(--rule) 55%, transparent) calc(1.75rem - 1px) 1.75rem
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      color-mix(in oklab, var(--paper) 88%, white) 0%,
-      transparent 70%
-    );
-  background-position: 0 0.4rem;
-}
-
-/* A torn-off slip, for small notes. */
-.perforated-top {
-  --tooth: 10px;
-  mask-image: radial-gradient(
-    var(--tooth) var(--tooth) at 50% 0,
-    transparent 0 calc(var(--tooth) - 1px),
-    black calc(var(--tooth) - 1px)
-  );
-  mask-size: calc(var(--tooth) * 2) 100%;
-  mask-repeat: repeat-x;
+/* A card that leads, lifted a step further off the canvas. */
+.sheet-lead {
+  box-shadow:
+    var(--edge-light),
+    var(--shadow-3);
 }
 
 /* ---------------------------------------------------------------------------
-   Ink marks
+   Marks
 --------------------------------------------------------------------------- */
 
 .letterhead {
-  font-family: var(--font-typewriter), "Courier New", monospace;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
 
-/* A rubber stamp, pressed slightly off-square. */
+/* A soft pill, the way a status chip reads in a system UI. */
+/* Unprefixed fallback first: without color-mix the declaration is dropped
+   and the chip loses its tint, which is survivable - the label itself still
+   clears 5.4:1 on the card - but a flat tint is better than none. */
+.chip-fallback {
+  background-color: #f3e2dd;
+}
+
 .stamp {
   display: inline-block;
-  font-family: var(--font-typewriter), "Courier New", monospace;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono-ui), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--stamp);
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  padding: 0.2rem 0.55rem;
-  rotate: -2.2deg;
-  /* Uneven inking, as a real stamp leaves. */
-  opacity: 0.92;
-  box-shadow: 0 0 0 1px color-mix(in oklab, currentColor 18%, transparent) inset;
+  background-color: color-mix(in oklab, var(--stamp) 12%, transparent);
+  /* The label alone clears 5.4:1 on a card, so losing the tint on a browser
+     without color-mix costs nothing a reader would notice. */
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
 }
 
 .stamp-strong {
-  rotate: -3.5deg;
-  border-width: 3px;
-  font-weight: 700;
+  color: var(--paper);
+  background-color: var(--stamp);
 }
 
-/* A ruled-off divider, as if drawn with a straight edge. */
 .ink-rule {
   border: 0;
-  border-top: 1px solid color-mix(in oklab, var(--ink-faint) 45%, transparent);
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--paper) 70%, white);
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
 }
 
 .handwritten {
-  font-family: var(--font-handwriting), cursive;
+  font-weight: 600;
   color: var(--seal);
 }
 
 /* ---------------------------------------------------------------------------
-   The pen
+   Controls
    ---------------------------------------------------------------------------
-   A dip pen, nib at the lower left, so the hotspot sits where the ink would
-   land. `auto`/`pointer`/`text` trail every rule as a fallback: Safari has
-   historically been unreliable with SVG cursors, and a page you cannot point
-   at is worse than a page without a themed cursor.
+   Radius is set here rather than per component, so every control is
+   consistent and a new one is soft by default.
 --------------------------------------------------------------------------- */
 
-:root {
-  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29.5 5.6 23.2 9.3 26.9Z' fill='%232a1f16'/%3E%3Cpath d='M6.4 22.4 20.6 8.2 24.4 12 10.2 26.2Z' fill='%23a8803f' stroke='%232a1f16' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M12.8 15.9 16.6 19.7' stroke='%232a1f16' stroke-width='0.9' opacity='0.55'/%3E%3Cpath d='M21.4 7.4 25.2 11.2 28.6 7.8 24.8 4Z' fill='%232a1f16'/%3E%3C/svg%3E")
-    3 29;
-  --pen-writing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29.5 5.6 23.2 9.3 26.9Z' fill='%238f2f22'/%3E%3Cpath d='M6.4 22.4 20.6 8.2 24.4 12 10.2 26.2Z' fill='%23c79a4d' stroke='%232a1f16' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M21.4 7.4 25.2 11.2 28.6 7.8 24.8 4Z' fill='%232a1f16'/%3E%3Ccircle cx='4' cy='29' r='2.6' fill='%238f2f22' opacity='0.35'/%3E%3C/svg%3E")
-    3 29;
-}
-
-body {
-  cursor: var(--pen), auto;
-}
-
-/* The nib inks up over anything you can act on, so the affordance survives. */
-a,
 button,
-summary,
-label,
 select,
-[role="button"],
-[type="checkbox"],
-[type="submit"] {
-  cursor: var(--pen-writing), pointer;
+textarea,
+input:not([type="checkbox"]):not([type="radio"]),
+.press {
+  border-radius: var(--r-sm);
 }
 
-/* Typing needs a caret. A pen hovering over a text field hides where the
-   insertion point is, which is exactly when you need to see it. */
-input:not([type="checkbox"]):not([type="submit"]),
-textarea {
-  cursor: text;
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
 }
 
 :disabled,
@@ -270,62 +255,74 @@ textarea {
   cursor: not-allowed;
 }
 
-/* A pen is a pointing device; people navigating by keyboard still need to see
-   where they are, and the theme must not swallow that. */
-:focus-visible {
-  outline: 2px solid var(--stamp);
-  outline-offset: 2px;
+/* ---------------------------------------------------------------------------
+   Translucency, and what to do without it
+--------------------------------------------------------------------------- */
+
+/* The sticky toolbar is readable only because the canvas behind it is
+   blurred. Where that is unavailable, it becomes opaque instead - a solid
+   bar is plainer than a frosted one, and far better than text over text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--canvas);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Honoured by readers who find translucency hard to parse, and by anyone
+   whose device struggles with it. Also removes a full-width blurred layer
+   that would otherwise repaint on every scroll frame. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--canvas);
+    /* Unprefixed only: the build adds the -webkit- form. Writing both
+       here, in this order, makes it drop the standard property. */
+    backdrop-filter: none;
   }
 }
 
 /* ---------------------------------------------------------------------------
    Motion
    ---------------------------------------------------------------------------
-   Paper has weight. It settles, it does not bounce - so the easing eases out
-   with no overshoot, and nothing springs.
+   Springs, not slides. The easing overshoots a little and settles, which is
+   what makes a surface feel physical rather than animated; the overshoot is
+   small enough that text never appears to wobble.
 
-   All of it is CSS: scroll-driven animations and @starting-style rather than
-   an animation library, so there is no JavaScript to ship, nothing to
-   hydrate, and every effect runs on the compositor.
+   All of it is CSS - scroll-driven animations and @starting-style rather than
+   a library, so there is no JavaScript to ship and every effect runs on the
+   compositor.
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Decelerating, no overshoot: a sheet coming to rest on a desk. */
-  --ease-paper: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-press: cubic-bezier(0.3, 0, 0.1, 1);
+  --ease-spring: linear(
+    0, 0.0067 1.2%, 0.0265 2.5%, 0.1053 5.1%, 0.2379 7.9%, 0.4176 11%,
+    0.8042 16.8%, 0.9609 19.6%, 1.0637 22.4%, 1.1057 24.2%, 1.1222 26.1%,
+    1.1091 29%, 1.0625 33.6%, 1.0006 39.4%, 0.9719 44%, 0.9657 47.5%,
+    0.9803 55.6%, 1.0033 68.2%, 1.0013 85.4%, 1
+  );
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-paper: var(--ease-soft);
+  --ease-press: var(--ease-spring);
 }
 
 @keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.994);
+    transform: translateY(14px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes press-in {
   from {
     opacity: 0;
-    transform: scale(1.12) rotate(-6deg);
-  }
-  60% {
-    opacity: 1;
+    transform: scale(0.82);
   }
   to {
-    opacity: 0.92;
-    transform: scale(1) rotate(-2.2deg);
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -341,21 +338,18 @@ textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* A sheet being laid down. `--i` staggers siblings. */
   .settle {
-    animation: settle 0.5s var(--ease-paper) both;
+    animation: settle 0.62s var(--ease-soft) both;
     animation-delay: calc(var(--i, 0) * 70ms);
   }
 
-  /* The stamp lands last and hardest. */
   .stamp-press {
-    animation: press-in 0.45s var(--ease-press) both;
-    animation-delay: 0.22s;
+    animation: press-in 0.5s var(--ease-spring) both;
+    animation-delay: 0.18s;
   }
 
-  /* A caret at the end of streaming text, as if still being written. */
   .writing::after {
-    content: "";
+    content:"";
     display: inline-block;
     width: 0.5ch;
     height: 1em;
@@ -368,95 +362,164 @@ textarea {
 
 /* Reveal on scroll, driven by the scroll position itself rather than an
    observer. `both` fill means anything already past the range is simply
-   visible, so nothing can be stranded invisible - including on browsers where
-   the @supports test passes but the element never enters the range. */
+   visible, so nothing can be stranded invisible. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
-      animation: settle 0.6s var(--ease-paper) both;
+      animation: settle 0.6s var(--ease-soft) both;
       animation-timeline: view();
-      animation-range: entry 5% cover 22%;
+      animation-range: entry 0% entry 55%;
     }
   }
 }
 
 /* --- Micro-interactions ---------------------------------------------------*/
 
-/* Paper lifts toward the reader, and its shadow deepens with it. */
 .sheet {
   transition:
-    transform 0.28s var(--ease-paper),
-    box-shadow 0.28s var(--ease-paper);
+    transform 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft);
 }
 
-.lift:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, var(--paper) 60%, white) inset,
-    0 26px 44px -20px rgb(0 0 0 / 60%),
-    0 3px 10px rgb(0 0 0 / 26%);
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      var(--edge-light),
+      var(--shadow-3);
+  }
 }
 
-/* Buttons are pressed, like a stamp onto paper. */
+/* Touch devices get no hover and so need no transition to animate. Dropping
+   it removes a box-shadow repaint per card from the phones least able to
+   absorb it. */
+@media (hover: none) {
+  .sheet {
+    transition: none;
+  }
+}
+
+/* Controls compress under the finger and spring back, as a physical key
+   does. */
 .press {
   transition:
-    transform 0.12s var(--ease-press),
-    background-color 0.18s var(--ease-paper),
-    border-color 0.18s var(--ease-paper),
-    color 0.18s var(--ease-paper);
+    transform 0.24s var(--ease-spring),
+    background-color 0.24s var(--ease-soft),
+    box-shadow 0.24s var(--ease-soft),
+    opacity 0.24s var(--ease-soft);
 }
 
 .press:active:not(:disabled) {
-  transform: translateY(1.5px) scale(0.985);
+  transform: scale(0.96);
 }
 
-/* An underline drawn left to right, the way a pen would. */
 .underline-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.3s var(--ease-paper);
+  position: relative;
 }
 
-.underline-draw:hover,
-.underline-draw:focus-visible {
-  background-size: 100% 1px;
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-soft);
 }
 
-/* --- The dialog -----------------------------------------------------------*/
+.underline-draw:hover::after,
+.underline-draw:focus-visible::after {
+  transform: scaleX(1);
+}
 
-/* `@starting-style` plus `allow-discrete` gives a native open *and* close
-   transition on an element that toggles `display` - which used to be
-   impossible without JavaScript holding the element in the DOM. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Overlays
+   ---------------------------------------------------------------------------
+   A system sheet: it rises from the bottom edge on a phone and springs open
+   in place on a larger screen, over a blurred canvas.
+
+   `@starting-style` plus `allow-discrete` gives a native open *and* close
+   transition on an element that toggles `display`, with no JavaScript holding
+   it in the DOM.
+--------------------------------------------------------------------------- */
+
 dialog {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  box-shadow:
+    var(--edge-light),
+    var(--shadow-3);
+
+  /* Bottom sheet on a phone. */
+  margin: auto auto 0;
+  width: 100%;
+  max-width: none;
+
   opacity: 0;
-  transform: translateY(8px) scale(0.98);
+  transform: translateY(100%);
   transition:
-    opacity 0.26s var(--ease-paper),
-    transform 0.26s var(--ease-paper),
-    overlay 0.26s allow-discrete,
-    display 0.26s allow-discrete;
+    opacity 0.34s var(--ease-soft),
+    transform 0.44s var(--ease-soft),
+    overlay 0.44s allow-discrete,
+    display 0.44s allow-discrete;
 }
 
 dialog[open] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 @starting-style {
   dialog[open] {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(100%);
+  }
+}
+
+@media (min-width: 640px) {
+  dialog {
+    margin: auto;
+    width: calc(100% - 2rem);
+    max-width: 30rem;
+    border-radius: var(--r-xl);
+    transform: translateY(10px) scale(0.96);
+  }
+
+  dialog[open] {
+    transform: translateY(0) scale(1);
+    transition-timing-function: var(--ease-spring);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
   }
 }
 
 dialog::backdrop {
   opacity: 0;
+  background-color: rgb(20 17 14 / 40%);
+  backdrop-filter: blur(14px) saturate(130%);
   transition:
-    opacity 0.26s var(--ease-paper),
-    overlay 0.26s allow-discrete,
-    display 0.26s allow-discrete;
+    opacity 0.34s var(--ease-soft),
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
 }
 
 dialog[open]::backdrop {
@@ -466,5 +529,16 @@ dialog[open]::backdrop {
 @starting-style {
   dialog[open]::backdrop {
     opacity: 0;
+  }
+}
+
+/* After the base rule, not before it: @media carries no specificity, so an
+   override declared earlier simply loses to the rule it meant to override. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop {
+    /* Unprefixed only: the build adds the -webkit- form. Writing both
+       here, in this order, makes it drop the standard property. */
+    backdrop-filter: none;
+    background-color: rgb(20 17 14 / 82%);
   }
 }

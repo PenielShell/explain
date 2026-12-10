@@ -1,13 +1,21 @@
 "use client";
 
 import {useState} from "react";
+import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 import type {LetterAnalysis} from "@/lib/letter-analysis";
-import {storePendingLetter} from "@/lib/pending-letter";
+import {Link} from "@/i18n/navigation";
+import {
+  clearPendingLetter,
+  readPendingLetter,
+  storePendingLetter,
+} from "@/lib/pending-letter";
 
 type State =
   | {name: "offer"}
+  | {name: "saving"}
+  | {name: "saved"}
   | {name: "sending"}
   | {name: "sent"; email: string}
   | {
@@ -17,6 +25,8 @@ type State =
         | "emailRateLimited"
         | "rateLimited"
         | "sendFailed"
+        | "saveFailed"
+        | "sessionExpired"
         | "generic";
     }
   | {name: "dismissed"};
@@ -29,17 +39,81 @@ type State =
 export default function SaveLetter({
   analysis,
   letterTypeKey,
+  signedIn,
 }: {
   analysis: LetterAnalysis;
   letterTypeKey: string | null;
+  /**
+   * Whether the reader already has a session. Without it this asked a
+   * signed-in reader for their email address and sent them another sign-in
+   * link - so the letter was never saved, and they were told to go and
+   * authenticate when they already had.
+   */
+  signedIn?: boolean;
 }) {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
   const locale = useLocale();
   const [state, setState] = useState<State>({name: "offer"});
+  /**
+   * Set when the server says the session is gone. `signedIn` is a prop fixed
+   * at render, so without this the component would go on offering a direct
+   * save that can only ever fail.
+   */
+  const [sessionLost, setSessionLost] = useState(false);
   const [email, setEmail] = useState("");
+  const router = useRouter();
 
   if (state.name === "dismissed") return null;
+
+  /** Signed in: no email, no link, just write it to their archive. */
+  async function saveNow() {
+    setState({name: "saving"});
+
+    try {
+      const response = await fetch("/api/letters", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({analysis, letterTypeKey, language: locale}),
+      });
+
+      if (response.status === 401) {
+        // A session can expire, or be signed out in another tab, between
+        // this page rendering and this click. Retrying cannot succeed, and
+        // navigating away would lose the analysis, which exists only in
+        // memory. Park it where the sign-in flow will collect it, then hand
+        // the reader the sign-in form instead of a button that cannot work.
+        storePendingLetter({analysis, letterTypeKey, locale});
+        setSessionLost(true);
+        setState({name: "error", key: "sessionExpired"});
+        return;
+      }
+
+      if (!response.ok) {
+        setState({name: "error", key: "saveFailed"});
+        return;
+      }
+
+      // Only when the pending slot holds *this* letter. It is a single slot,
+      // written solely by the signed-out flow below, and ClaimPendingLetter
+      // deliberately leaves a letter in it when the save fails so it can be
+      // retried. Clearing unconditionally threw that away: save one letter
+      // while signed out, let the claim fail, then save a different letter
+      // directly, and the first was gone for good.
+      const pending = readPendingLetter();
+      if (
+        pending &&
+        JSON.stringify(pending.analysis) === JSON.stringify(analysis)
+      ) {
+        clearPendingLetter();
+      }
+      setState({name: "saved"});
+      // The archive is server-rendered, so it has to be told this exists.
+      router.refresh();
+    } catch {
+      setState({name: "error", key: "saveFailed"});
+    }
+  }
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -52,7 +126,7 @@ export default function SaveLetter({
     try {
       const response = await fetch("/api/auth/magic-link", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({email, locale, next: "/letters"}),
       });
 
@@ -66,25 +140,77 @@ export default function SaveLetter({
       };
       const key =
         failure.code === "bad_email"
-          ? "badEmail"
+          ?"badEmail"
           : failure.code === "email_rate_limited"
-            ? "emailRateLimited"
+            ?"emailRateLimited"
             : failure.code === "rate_limited"
-              ? "rateLimited"
+              ?"rateLimited"
             : failure.code === "send_failed"
-              ? "sendFailed"
-              : "generic";
+              ?"sendFailed"
+              :"generic";
       setState({name: "error", key});
     } catch {
       setState({name: "error", key: "generic"});
     }
   }
 
+  if (state.name === "saved") {
+    return (
+      <section role="status" className="sheet p-6">
+        <h2 className="text-base font-semibold">{t("savedTitle")}</h2>
+        <p className="mt-2 text-base/relaxed text-ink-soft">
+          {t("savedDetail")}
+        </p>
+        <Link
+          href="/letters"
+          className="press mt-4 inline-block bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp"
+        >
+          {t("viewArchive")}
+        </Link>
+      </section>
+    );
+  }
+
+  if (signedIn && !sessionLost) {
+    return (
+      <section className="sheet p-6">
+        <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
+        <p className="mt-2 text-base/relaxed text-ink-soft">
+          {t("savePromptSignedIn")}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={saveNow}
+            disabled={state.name === "saving"}
+            className="press bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
+          >
+            {state.name === "saving" ? t("saving") : t("saveCta")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setState({name: "dismissed"})}
+            className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
+          >
+            {t("notNow")}
+          </button>
+        </div>
+
+        {state.name === "error" ? (
+          <p role="alert" className="mt-3 text-base text-stamp">
+            {tError(state.key)}
+          </p>
+        ) : null}
+      </section>
+    );
+  }
+
   if (state.name === "sent") {
     return (
       <section
         role="status"
-        className="sheet rounded-sm p-6"
+        className="sheet p-6"
       >
         <h2 className="text-base font-semibold">{t("sent")}</h2>
         <p className="mt-2 text-base/relaxed text-ink-soft">
@@ -98,7 +224,7 @@ export default function SaveLetter({
   }
 
   return (
-    <section className="sheet rounded-sm p-6">
+    <section className="sheet p-6">
       <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
       <p className="mt-2 text-base/relaxed text-ink-soft">{t("savePrompt")}</p>
 
@@ -122,7 +248,7 @@ export default function SaveLetter({
           <button
             type="submit"
             disabled={state.name === "sending"}
-            className="border-2 border-ink bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+            className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
           >
             {state.name === "sending" ? t("sending") : t("sendLink")}
           </button>

@@ -3,11 +3,11 @@
 import {useState} from "react";
 import {useLocale, useTranslations} from "next-intl";
 
-type Turn = {role: "user" | "assistant"; content: string; citations: string[]};
+type Turn = {role: "user" |"assistant"; content: string; citations: string[]};
 
 function hostOf(url: string): string {
   try {
-    return new URL(url).host.replace(/^www\./, "");
+    return new URL(url).host.replace(/^www\./,"");
   } catch {
     return url;
   }
@@ -44,7 +44,7 @@ export default function LetterChat({
     try {
       const response = await fetch(`/api/letters/${letterId}/chat`, {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({question: asked, locale}),
       });
 
@@ -78,7 +78,7 @@ export default function LetterChat({
   }
 
   return (
-    <section className="sheet rounded-sm p-6">
+    <section className="sheet p-6">
       <h2 className="text-base font-semibold">{t("chatTitle")}</h2>
       <p className="mt-1.5 font-mono text-[0.65rem] text-ink-faint">{t("chatPrompt")}</p>
 
@@ -87,11 +87,11 @@ export default function LetterChat({
           {turns.map((turn, index) => (
             <li
               key={index}
-              className={turn.role === "user" ? "" : "border-l-2 border-black/10 pl-4 dark:border-white/15"}
+              className={turn.role === "user" ?"" :"border-l-2 border-black/10 pl-4 dark:border-white/15"}
             >
               <p
                 className={`text-sm/relaxed whitespace-pre-line ${
-                  turn.role === "user" ? "font-medium" : ""
+                  turn.role === "user" ?"font-semibold" :""
                 }`}
               >
                 {turn.content}
@@ -133,7 +133,7 @@ export default function LetterChat({
           <button
             type="submit"
             disabled={busy || question.trim().length === 0}
-            className="border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-40"
+            className="bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-40"
           >
             {busy ? t("asking") : t("ask")}
           </button>

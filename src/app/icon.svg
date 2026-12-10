@@ -1,39 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Explain">
   <!--
-    A sheet of paper with its corner turned, an ink E, and a stamp rule.
+    A rounded tile holding three lines: two short and uneven, then one solid
+    bar beneath them. Dense text resolving into something clear - which is
+    the whole of what the app does, and it survives being 16 pixels wide.
 
-    Built from geometry rather than type: a real serif E collapses to mush at
-    16px, where a favicon actually lives. Every edge here lands on or near a
-    whole pixel at 16 and 32.
+    Geometry, not type: a letter collapses to mush at favicon size. Every
+    edge lands on or near a whole pixel at both 16 and 32.
   -->
-  <style>
-    .paper { fill: #f6efdd; }
-    .fold  { fill: #d9cbab; }
-    .edge  { stroke: #b9a98a; }
-    .ink   { fill: #2a1f16; }
-    .stamp { fill: #8f2f22; }
 
-    /* Browser chrome is often dark; the sheet dims so the mark does not
-       glare, exactly as the app's own paper does. */
+  <style>
+    .tile { fill: #b0432b; }
+    .line { fill: #fbfaf8; }
+
+    /* Browser chrome is often dark. The tile lifts rather than dims, so the
+       mark keeps its weight instead of sinking into the bar. */
     @media (prefers-color-scheme: dark) {
-      .paper { fill: #e6dcc2; }
-      .fold  { fill: #c3b492; }
-      .edge  { stroke: #8d7a63; }
+      .tile { fill: #d4664a; }
     }
   </style>
 
-  <!-- The sheet, with the top-right corner cut away for the fold. -->
-  <path class="paper edge" stroke-width="1"
-        d="M5.5 3.5h14L26.5 10.5v18h-21z" />
-  <!-- The turned corner. -->
-  <path class="fold" d="M19.5 3.5 26.5 10.5h-7z" />
+  <rect class="tile" x="2" y="2" width="28" height="28" rx="8" />
 
-  <!-- E: stem plus three arms. -->
-  <rect class="ink" x="10" y="12" width="2.5" height="12" />
-  <rect class="ink" x="10" y="12" width="8"   height="2.5" />
-  <rect class="ink" x="10" y="16.75" width="6.5" height="2.25" />
-  <rect class="ink" x="10" y="21.5" width="8"   height="2.5" />
-
-  <!-- The stamp rule, the one note of red the app uses everywhere else. -->
-  <rect class="stamp" x="10" y="26" width="8" height="1.5" />
+  <g class="line">
+    <rect x="8" y="9.5" width="16" height="2.6" rx="1.3" />
+    <rect x="8" y="14.4" width="10.5" height="2.6" rx="1.3" />
+    <rect x="8" y="20" width="16" height="4.4" rx="2.2" />
+  </g>
 </svg>

@@ -74,7 +74,7 @@ function ConfirmDialogPanel({
   // Keep the page behind from scrolling under the dialog.
   useEffect(() => {
     const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow ="hidden";
     return () => {
       document.body.style.overflow = previous;
     };
@@ -96,10 +96,10 @@ function ConfirmDialogPanel({
         // the panel stops at the panel.
         if (event.target === dialogRef.current && !busy) onCancel();
       }}
-      className="sheet m-auto w-[calc(100%-2rem)] max-w-md rotate-[-0.5deg] rounded-sm p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-[1px]"
+      className="sheet m-auto w-[calc(100%-2rem)] max-w-md p-0 text-ink backdrop:bg-black/80"
     >
       <div className="p-6">
-        <h2 id={titleId} className="text-2xl font-medium tracking-tight">
+        <h2 id={titleId} className="text-2xl font-semibold tracking-tight">
           {title}
         </h2>
         <p id={bodyId} className="mt-3 text-sm/relaxed opacity-75">
@@ -126,7 +126,7 @@ function ConfirmDialogPanel({
         {error ? (
           <p
             role="alert"
-            className="mt-4 border-2 border-dashed border-stamp/50 px-4 py-3 text-base text-stamp"
+            className="mt-4 border border-dashed border-stamp/50 px-4 py-3 text-base text-stamp"
           >
             {error}
           </p>
@@ -140,7 +140,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="press border-2 border-ink/60 px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
+            className="press border border-paper-edge px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-ink hover:bg-ink hover:text-paper disabled:opacity-50"
           >
             {t("cancel")}
           </button>
@@ -148,7 +148,7 @@ function ConfirmDialogPanel({
             type="button"
             onClick={onConfirm}
             disabled={busy || !armed}
-            className="press border-2 border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:opacity-90 disabled:border-ink-faint/40 disabled:bg-transparent disabled:text-ink-faint"
+            className="press border border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper hover:opacity-90 disabled:border-ink-faint/40 disabled:bg-transparent disabled:text-ink-faint"
           >
             {busy ? t("working") : confirmLabel}
           </button>

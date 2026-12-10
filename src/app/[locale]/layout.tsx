@@ -1,6 +1,10 @@
 import {Analytics} from "@vercel/analytics/next";
 import type {Metadata, Viewport} from "next";
-import {Caveat, Courier_Prime, EB_Garamond} from "next/font/google";
+import {
+  Schibsted_Grotesk,
+  Space_Grotesk,
+  Spline_Sans_Mono,
+} from "next/font/google";
 import {notFound} from "next/navigation";
 import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getTranslations} from "next-intl/server";
@@ -16,26 +20,43 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-// A letter press, not a UI. Garamond for the body because it is what printed
-// correspondence actually looked like; Courier Prime for anything that would
-// have been typed or stamped - reference numbers, letterheads, urgency stamps;
-// Caveat for the few marks a person would have made by hand.
-const bodySerif = EB_Garamond({
-  variable: "--font-serif-body",
-  subsets: ["latin", "latin-ext"],
+// Three faces, each doing one job, and none of them a default.
+//
+// Space Grotesk sets the headings. Its shapes are deliberately engineered -
+// a single-storey "a", a flat-topped "g", squared-off bowls - which gives a
+// headline a point of view instead of the anonymous neutrality of the two
+// most-used sans on the web.
+//
+// Schibsted Grotesk sets the body. Humanist and slightly warm, with open
+// counters that survive being read on a cracked phone by someone who is
+// worried. Character belongs in the headline; the explanation itself should
+// get out of the way.
+//
+// Spline Sans Mono marks anything to be read as data - reference numbers,
+// dates, deadlines - and is narrow enough that a long German reference does
+// not wrap.
+//
+// The latin subset only. Every accented character these four languages use
+// is Latin-1 - ä ö ü ß, é è ç, ñ, ¿ ¡ - so latin-ext would buy nothing and
+// cost a second file per family.
+const display = Space_Grotesk({
+  variable: "--font-display",
+  weight: ["600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
-const typewriter = Courier_Prime({
-  variable: "--font-typewriter",
-  weight: ["400", "700"],
-  subsets: ["latin", "latin-ext"],
+const soft = Schibsted_Grotesk({
+  variable: "--font-soft",
+  weight: ["400", "600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
-const handwriting = Caveat({
-  variable: "--font-handwriting",
-  subsets: ["latin", "latin-ext"],
+const monoUi = Spline_Sans_Mono({
+  variable: "--font-mono-ui",
+  weight: ["600"],
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -45,8 +66,8 @@ const handwriting = Caveat({
  */
 export const viewport: Viewport = {
   themeColor: [
-    {media: "(prefers-color-scheme: light)", color: "#35291f"},
-    {media: "(prefers-color-scheme: dark)", color: "#1a1410"},
+    {media: "(prefers-color-scheme: light)", color: "#f1efea"},
+    {media: "(prefers-color-scheme: dark)", color: "#121110"},
   ],
   colorScheme: "light dark",
 };
@@ -121,7 +142,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${bodySerif.variable} ${typewriter.variable} ${handwriting.variable} h-full antialiased`}
+      className={`${display.variable} ${soft.variable} ${monoUi.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

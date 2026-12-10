@@ -37,7 +37,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
     try {
       const response = await fetch(`/api/letters/${letterId}/draft`, {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {"Content-Type":"application/json"},
         body: JSON.stringify({replyType, notes, locale}),
       });
 
@@ -62,9 +62,9 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
 
       setResult({
         kind: "draft",
-        subject: data.subject ?? "",
-        official: data.draftOfficial ?? "",
-        translated: data.draftTranslated ?? "",
+        subject: data.subject ??"",
+        official: data.draftOfficial ??"",
+        translated: data.draftTranslated ??"",
         placeholders: data.placeholders ?? [],
       });
     } catch {
@@ -85,7 +85,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
   }
 
   return (
-    <section className="sheet rounded-sm p-6">
+    <section className="sheet p-6">
       <h2 className="text-base font-semibold">{t("draftTitle")}</h2>
       {/* The limit is stated before they choose, not after they ask for
           something we refuse. */}
@@ -121,7 +121,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         <button
           type="submit"
           disabled={busy}
-          className="self-start border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:border-stamp hover:bg-stamp disabled:opacity-50"
+          className="self-start bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
         >
           {busy ? t("drafting") : t("draftGenerate")}
         </button>
@@ -130,7 +130,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
       {result.kind === "refused" ? (
         <div
           role="status"
-          className="mt-5 border-2 border-dashed border-stamp/45 p-5"
+          className="mt-5 border border-dashed border-stamp/45 p-5"
         >
           <p className="text-sm font-semibold">{t("draftRefusedTitle")}</p>
           {result.reason ? (
@@ -155,7 +155,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
               <h3 className="letterhead text-[0.7rem]">
                 {t("draftOfficial")}
               </h3>
-              <pre className="mt-2 rounded-xl border border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap dark:border-white/15">
+              <pre className="mt-2 border border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap dark:border-white/15">
                 {result.official}
               </pre>
               <button
@@ -172,7 +172,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
                 <h3 className="letterhead text-[0.7rem]">
                   {t("draftTranslated")}
                 </h3>
-                <pre className="mt-2 rounded-xl border border-dashed border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap opacity-80 dark:border-white/15">
+                <pre className="mt-2 border border-dashed border-black/10 p-4 text-sm/relaxed whitespace-pre-wrap opacity-80 dark:border-white/15">
                   {result.translated}
                 </pre>
               </div>
@@ -181,7 +181,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
 
           {result.placeholders.length > 0 ? (
             <p className="font-mono text-[0.65rem] text-ink-faint">
-              {t("placeholdersNote")} {result.placeholders.join(", ")}
+              {t("placeholdersNote")} {result.placeholders.join(",")}
             </p>
           ) : null}
         </div>

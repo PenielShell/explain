@@ -20,7 +20,7 @@ export default function SignOutButton() {
     <button
       type="button"
       onClick={signOut}
-      className="font-mono text-xs uppercase tracking-wider text-paper/70 underline decoration-dotted underline-offset-4 hover:text-paper"
+      className="font-mono text-xs uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
     >
       {t("signOut")}
     </button>

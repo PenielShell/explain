@@ -1,4 +1,4 @@
-import {expect, test} from "@playwright/test";
+import {expect, test, type Page} from "@playwright/test";
 
 /**
  * A sign-in link has to work wherever it lands.
@@ -191,5 +191,55 @@ test.describe("a link Supabase rejected itself", () => {
     // Scoped to main: Next's route announcer is also role="alert".
     await expect(page.locator('main [role="alert"]')).toBeVisible();
     expect(page.url()).toContain("/en/sign-in?error=link");
+  });
+});
+
+test.describe("telling a broken link from the wrong browser", () => {
+  const alert = (page: Page) => page.locator('main [role="alert"]');
+
+  test("a PKCE code with no verifier blames the browser, not expiry", async ({
+    page,
+  }) => {
+    // Supabase answers this with "PKCE code verifier not found in storage":
+    // the link was opened somewhere other than where it was requested. Saying
+    // it expired would send the reader round the same loop for ever, because
+    // a fresh link fails identically until they change where they open it.
+    await page.goto("/auth/confirm?code=abc123&locale=en");
+
+    await page.waitForURL(/\/en\/sign-in\?error=browser/);
+    await expect(alert(page)).toContainText(/different browser or app/i);
+    await expect(alert(page)).not.toContainText(/expired/i);
+  });
+
+  test("an unexplained failure still says it may have expired", async ({
+    page,
+  }) => {
+    await page.goto("/en/sign-in?error=link");
+
+    await expect(alert(page)).toContainText(/already have been used|expired/i);
+  });
+
+  test("the wrong-browser message says what to do about it", async ({page}) => {
+    await page.goto("/en/sign-in?error=browser");
+
+    // Useless without the remedy: open it in the browser you asked from.
+    await expect(alert(page)).toContainText(/open it in that browser/i);
+  });
+
+  test("it is translated", async ({page}) => {
+    await page.goto("/de/sign-in?error=browser");
+
+    await expect(alert(page)).toContainText(/anderen Browser/i);
+    expect(await page.locator("main").innerText()).not.toMatch(
+      /AuthError\.[a-z]/i,
+    );
+  });
+
+  test("an unknown error value shows no alert at all", async ({page}) => {
+    // Only the two codes the callback actually emits are honoured, so a
+    // stray parameter cannot put an alarming notice on the form.
+    await page.goto("/en/sign-in?error=whatever");
+
+    await expect(alert(page)).toHaveCount(0);
   });
 });

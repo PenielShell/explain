@@ -50,14 +50,14 @@ export default function DeleteAccount() {
   }
 
   return (
-    <section className="sheet rounded-sm border-2 border-stamp/40 p-6">
+    <section className="sheet border border-stamp/40 p-6">
       <h2 className="text-base font-semibold">{t("deleteTitle")}</h2>
       <p className="mt-2 text-base/relaxed text-ink-soft">{t("deleteWarning")}</p>
 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-5 border-2 border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-opacity hover:opacity-90"
+        className="mt-5 border border-stamp bg-stamp px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-opacity hover:opacity-90"
       >
         {t("delete")}
       </button>

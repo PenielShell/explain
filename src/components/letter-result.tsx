@@ -31,7 +31,7 @@ function daysBetween(from: Date, to: Date): number {
 /** Links are labelled by host: a reader recognises the authority, not a slug. */
 function hostOf(url: string): string {
   try {
-    return new URL(url).host.replace(/^www\./, "");
+    return new URL(url).host.replace(/^www\./,"");
   } catch {
     return url;
   }
@@ -71,7 +71,7 @@ export default function LetterResult({
   }
 
   return (
-    <article className="sheet sheet-ruled settle rounded-sm px-6 py-8 sm:px-10 sm:py-12">
+    <article className="sheet sheet-ruled settle px-6 py-8 sm:px-10 sm:py-12">
       {/* Letterhead: who wrote, what it is, what it refers to. */}
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -81,7 +81,7 @@ export default function LetterResult({
             </p>
           ) : null}
           {analysis.letter_type ? (
-            <p className="mt-1 text-xl/snug font-medium tracking-tight sm:text-2xl">
+            <p className="mt-1 text-xl/snug font-semibold tracking-tight sm:text-2xl">
               {analysis.letter_type}
             </p>
           ) : null}
@@ -99,13 +99,13 @@ export default function LetterResult({
           {analysis.reference_number ? (
             <div className="flex gap-2">
               <dt className="text-ink-faint uppercase">{t("referenceHeading")}</dt>
-              <dd className="font-bold">{analysis.reference_number}</dd>
+              <dd className="font-semibold">{analysis.reference_number}</dd>
             </div>
           ) : null}
           {analysis.amount_value !== null ? (
             <div className="flex gap-2">
               <dt className="text-ink-faint uppercase">{t("amountHeading")}</dt>
-              <dd className="font-bold">
+              <dd className="font-semibold">
                 {analysis.amount_currency
                   ? format.number(analysis.amount_value, {
                       style: "currency",
@@ -132,7 +132,7 @@ export default function LetterResult({
           it is the one thing a reader must not miss. */}
       <section
         className={`mt-8 flex flex-col items-start gap-1 border-y-2 py-5 ${
-          urgent ? "border-stamp/50" : "border-ink-faint/30"
+          urgent ?"border-stamp/50" :"border-ink-faint/30"
         }`}
       >
         <h2 className="letterhead text-[0.7rem]">{t("deadlineHeading")}</h2>
@@ -140,8 +140,8 @@ export default function LetterResult({
         {deadline ? (
           <>
             <p
-              className={`mt-1 font-mono text-2xl font-bold tracking-tight sm:text-3xl ${
-                urgent ? "text-stamp" : ""
+              className={`mt-1 font-mono text-2xl font-semibold tracking-tight sm:text-3xl ${
+                urgent ?"text-stamp" :""
               }`}
             >
               {format.dateTime(deadline.date, {dateStyle: "long"})}
@@ -149,10 +149,10 @@ export default function LetterResult({
             <p
               className={`font-mono text-xs uppercase tracking-wider ${
                 deadline.days < 0
-                  ? "text-stamp font-bold"
+                  ?"text-stamp font-semibold"
                   : urgent
-                    ? "text-stamp"
-                    : "text-ink-faint"
+                    ?"text-stamp"
+                    :"text-ink-faint"
               }`}
             >
               {deadline.days < 0
@@ -204,8 +204,8 @@ export default function LetterResult({
                     <span
                       className={`text-base/relaxed ${
                         done.has(index)
-                          ? "text-ink-faint line-through decoration-stamp/60"
-                          : ""
+                          ?"text-ink-faint line-through decoration-stamp/60"
+                          :""
                       }`}
                     >
                       {step.step}
@@ -259,8 +259,8 @@ export default function LetterResult({
       {/* Said plainly rather than left for the reader to infer from absent
           links: nothing official backs these steps. */}
       {!analysis.grounded ? (
-        <section className="mt-8 border-2 border-dashed border-stamp/40 p-5">
-          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-stamp">
+        <section className="mt-8 border border-dashed border-stamp/40 p-5">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-stamp">
             {t("noSourcesTitle")}
           </h2>
           <p className="mt-2 text-base/relaxed text-ink-soft">

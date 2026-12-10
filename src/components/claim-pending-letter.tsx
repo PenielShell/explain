@@ -16,8 +16,7 @@ export default function ClaimPendingLetter() {
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
   const router = useRouter();
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">(
-    "idle",
+  const [state, setState] = useState<"idle" |"saving" |"saved" |"error">("idle",
   );
   // React may mount an effect twice in development; one letter, one save.
   const started = useRef(false);
@@ -36,7 +35,7 @@ export default function ClaimPendingLetter() {
       try {
         const response = await fetch("/api/letters", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
+          headers: {"Content-Type":"application/json"},
           body: JSON.stringify({
             analysis: pending.analysis,
             letterTypeKey: pending.letterTypeKey,
@@ -64,7 +63,10 @@ export default function ClaimPendingLetter() {
 
   if (state === "error") {
     return (
-      <p role="alert" className="rounded-xl border-2 border-red-500/50 p-4 text-sm">
+      <p
+        role="alert"
+        className="sheet border border-stamp/50 p-4 text-sm text-ink"
+      >
         {tError("saveFailed")}
       </p>
     );
@@ -73,7 +75,7 @@ export default function ClaimPendingLetter() {
   return (
     <p
       role="status"
-      className="rounded-xl border border-black/10 p-4 text-sm dark:border-white/15"
+      className="sheet p-4 text-sm text-ink"
     >
       {state === "saving" ? t("saving") : `${t("savedTitle")} — ${t("savedDetail")}`}
     </p>
