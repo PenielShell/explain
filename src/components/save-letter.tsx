@@ -1,11 +1,11 @@
 "use client";
 
-import {useState} from"react";
-import {useRouter} from"next/navigation";
-import {useLocale, useTranslations} from"next-intl";
-import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
-import type {LetterAnalysis} from"@/lib/letter-analysis";
-import {Link} from"@/i18n/navigation";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {useLocale, useTranslations} from "next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
+import type {LetterAnalysis} from "@/lib/letter-analysis";
+import {Link} from "@/i18n/navigation";
 import {
   clearPendingLetter,
   readPendingLetter,
@@ -13,13 +13,13 @@ import {
 } from "@/lib/pending-letter";
 
 type State =
-  | {name:"offer"}
-  | {name:"saving"}
-  | {name:"saved"}
-  | {name:"sending"}
-  | {name:"sent"; email: string}
+  | {name: "offer"}
+  | {name: "saving"}
+  | {name: "saved"}
+  | {name: "sending"}
+  | {name: "sent"; email: string}
   | {
-      name:"error";
+      name: "error";
       key:
         |"badEmail"
         |"emailRateLimited"
@@ -28,7 +28,7 @@ type State =
         |"saveFailed"
         |"generic";
     }
-  | {name:"dismissed"};
+  | {name: "dismissed"};
 
 /**
  * Offered right after the first result, when the reader can see what they'd be
@@ -53,7 +53,7 @@ export default function SaveLetter({
   const t = useTranslations("Auth");
   const tError = useTranslations("AuthError");
   const locale = useLocale();
-  const [state, setState] = useState<State>({name:"offer"});
+  const [state, setState] = useState<State>({name: "offer"});
   const [email, setEmail] = useState("");
   const router = useRouter();
 
@@ -61,17 +61,17 @@ export default function SaveLetter({
 
   /** Signed in: no email, no link, just write it to their archive. */
   async function saveNow() {
-    setState({name:"saving"});
+    setState({name: "saving"});
 
     try {
       const response = await fetch("/api/letters", {
-        method:"POST",
+        method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({analysis, letterTypeKey, language: locale}),
       });
 
       if (!response.ok) {
-        setState({name:"error", key:"saveFailed"});
+        setState({name: "error", key: "saveFailed"});
         return;
       }
 
@@ -88,17 +88,17 @@ export default function SaveLetter({
       ) {
         clearPendingLetter();
       }
-      setState({name:"saved"});
+      setState({name: "saved"});
       // The archive is server-rendered, so it has to be told this exists.
       router.refresh();
     } catch {
-      setState({name:"error", key:"saveFailed"});
+      setState({name: "error", key: "saveFailed"});
     }
   }
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    setState({name:"sending"});
+    setState({name: "sending"});
 
     // Stored before the link is sent: the reader leaves this page to open
     // their email, and the analysis only exists in memory until then.
@@ -106,13 +106,13 @@ export default function SaveLetter({
 
     try {
       const response = await fetch("/api/auth/magic-link", {
-        method:"POST",
+        method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({email, locale, next:"/letters"}),
+        body: JSON.stringify({email, locale, next: "/letters"}),
       });
 
       if (response.ok) {
-        setState({name:"sent", email});
+        setState({name: "sent", email});
         return;
       }
 
@@ -129,9 +129,9 @@ export default function SaveLetter({
             : failure.code ==="send_failed"
               ?"sendFailed"
               :"generic";
-      setState({name:"error", key});
+      setState({name: "error", key});
     } catch {
-      setState({name:"error", key:"generic"});
+      setState({name: "error", key: "generic"});
     }
   }
 
@@ -171,7 +171,7 @@ export default function SaveLetter({
           </button>
           <button
             type="button"
-            onClick={() => setState({name:"dismissed"})}
+            onClick={() => setState({name: "dismissed"})}
             className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
           >
             {t("notNow")}
@@ -235,7 +235,7 @@ export default function SaveLetter({
           </button>
           <button
             type="button"
-            onClick={() => setState({name:"dismissed"})}
+            onClick={() => setState({name: "dismissed"})}
             className="font-mono text-xs uppercase tracking-wider text-ink-faint underline decoration-dotted underline-offset-4 hover:text-stamp"
           >
             {t("notNow")}

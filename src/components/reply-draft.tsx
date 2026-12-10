@@ -1,14 +1,14 @@
 "use client";
 
-import {useState} from"react";
-import {useLocale, useTranslations} from"next-intl";
-import {ALLOWED_REPLY_TYPES, type ReplyType} from"@/lib/reply-guardrails";
+import {useState} from "react";
+import {useLocale, useTranslations} from "next-intl";
+import {ALLOWED_REPLY_TYPES, type ReplyType} from "@/lib/reply-guardrails";
 
 type Result =
-  | {kind:"none"}
-  | {kind:"refused"; reason: string | null}
+  | {kind: "none"}
+  | {kind: "refused"; reason: string | null}
   | {
-      kind:"draft";
+      kind: "draft";
       subject: string;
       official: string;
       translated: string;
@@ -25,18 +25,18 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const [result, setResult] = useState<Result>({kind:"none"});
+  const [result, setResult] = useState<Result>({kind: "none"});
   const [copied, setCopied] = useState(false);
 
   async function draft(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(false);
-    setResult({kind:"none"});
+    setResult({kind: "none"});
 
     try {
       const response = await fetch(`/api/letters/${letterId}/draft`, {
-        method:"POST",
+        method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({replyType, notes, locale}),
       });
@@ -56,12 +56,12 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
       }
 
       if (data.refused) {
-        setResult({kind:"refused", reason: data.reason ?? null});
+        setResult({kind: "refused", reason: data.reason ?? null});
         return;
       }
 
       setResult({
-        kind:"draft",
+        kind: "draft",
         subject: data.subject ??"",
         official: data.draftOfficial ??"",
         translated: data.draftTranslated ??"",

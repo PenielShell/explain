@@ -1,13 +1,13 @@
-import type {Metadata} from"next";
-import {getTranslations} from"next-intl/server";
-import {hasLocale} from"next-intl";
-import {redirect} from"next/navigation";
-import ClaimPendingLetter from"@/components/claim-pending-letter";
-import SignedInBar from"@/components/signed-in-bar";
-import {Link} from"@/i18n/navigation";
-import {routing} from"@/i18n/routing";
-import {groupBySender, listLetters} from"@/lib/letters-repo";
-import {createServerSupabase, getCurrentUser} from"@/lib/supabase-server";
+import type {Metadata} from "next";
+import {getTranslations} from "next-intl/server";
+import {hasLocale} from "next-intl";
+import {redirect} from "next/navigation";
+import ClaimPendingLetter from "@/components/claim-pending-letter";
+import SignedInBar from "@/components/signed-in-bar";
+import {Link} from "@/i18n/navigation";
+import {routing} from "@/i18n/routing";
+import {groupBySender, listLetters} from "@/lib/letters-repo";
+import {createServerSupabase, getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic ="force-dynamic";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const {locale} = await params;
   const t = await getTranslations({
     locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
-    namespace:"Archive",
+    namespace: "Archive",
   });
   return {
     title: t("title"),

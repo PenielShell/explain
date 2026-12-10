@@ -1,6 +1,6 @@
-import {getTranslations} from"next-intl/server";
-import {Link} from"@/i18n/navigation";
-import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
+import {getTranslations} from "next-intl/server";
+import {Link} from "@/i18n/navigation";
+import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 
 // A dead end in a sign-in flow, so there is nothing here worth indexing.
 // robots.txt disallows it too; this is the belt to that braces, since a
@@ -49,7 +49,7 @@ export default async function LinkExpiredPage({
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
-            href={{pathname:"/sign-in", query: {next: destination}}}
+            href={{pathname: "/sign-in", query: {next: destination}}}
             className="press bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp"
           >
             {t("requestNew")}

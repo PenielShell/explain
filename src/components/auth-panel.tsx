@@ -1,9 +1,9 @@
 "use client";
 
-import {useState} from"react";
-import {useTranslations} from"next-intl";
-import PasswordForm from"./password-form";
-import SignInForm from"./sign-in-form";
+import {useState} from "react";
+import {useTranslations} from "next-intl";
+import PasswordForm from "./password-form";
+import SignInForm from "./sign-in-form";
 
 type Method ="password" |"link";
 

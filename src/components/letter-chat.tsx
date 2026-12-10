@@ -1,9 +1,9 @@
 "use client";
 
-import {useState} from"react";
-import {useLocale, useTranslations} from"next-intl";
+import {useState} from "react";
+import {useLocale, useTranslations} from "next-intl";
 
-type Turn = {role:"user" |"assistant"; content: string; citations: string[]};
+type Turn = {role: "user" |"assistant"; content: string; citations: string[]};
 
 function hostOf(url: string): string {
   try {
@@ -38,12 +38,12 @@ export default function LetterChat({
     setBusy(true);
     setError(false);
     // Shown immediately; the answer follows.
-    setTurns((current) => [...current, {role:"user", content: asked, citations: []}]);
+    setTurns((current) => [...current, {role: "user", content: asked, citations: []}]);
     setQuestion("");
 
     try {
       const response = await fetch(`/api/letters/${letterId}/chat`, {
-        method:"POST",
+        method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({question: asked, locale}),
       });
@@ -64,7 +64,7 @@ export default function LetterChat({
       setTurns((current) => [
         ...current,
         {
-          role:"assistant",
+          role: "assistant",
           // An unanswerable question gets a plain statement, not a guess.
           content: data.answered ? data.answer : `${t("notAnswered")} ${data.answer}`,
           citations: data.citations,

@@ -1,8 +1,8 @@
 "use client";
 
-import {useMemo, useState} from"react";
-import {useFormatter, useTranslations} from"next-intl";
-import type {LetterAnalysis, Urgency} from"@/lib/letter-analysis";
+import {useMemo, useState} from "react";
+import {useFormatter, useTranslations} from "next-intl";
+import type {LetterAnalysis, Urgency} from "@/lib/letter-analysis";
 
 /**
  * The explanation, presented as a letter.
@@ -15,11 +15,11 @@ import type {LetterAnalysis, Urgency} from"@/lib/letter-analysis";
 
 /** Urgency is a rubber stamp. Colour carries no meaning on its own. */
 const URGENCY_STAMP: Record<Urgency, string> = {
-  none:"text-ink-faint",
-  low:"text-ink-faint",
-  medium:"text-stamp-soft",
-  high:"text-stamp",
-  critical:"text-stamp stamp-strong",
+  none: "text-ink-faint",
+  low: "text-ink-faint",
+  medium: "text-stamp-soft",
+  high: "text-stamp",
+  critical: "text-stamp stamp-strong",
 };
 
 function daysBetween(from: Date, to: Date): number {
@@ -108,7 +108,7 @@ export default function LetterResult({
               <dd className="font-semibold">
                 {analysis.amount_currency
                   ? format.number(analysis.amount_value, {
-                      style:"currency",
+                      style: "currency",
                       currency: analysis.amount_currency,
                     })
                   : format.number(analysis.amount_value)}
@@ -144,7 +144,7 @@ export default function LetterResult({
                 urgent ?"text-stamp" :""
               }`}
             >
-              {format.dateTime(deadline.date, {dateStyle:"long"})}
+              {format.dateTime(deadline.date, {dateStyle: "long"})}
             </p>
             <p
               className={`font-mono text-xs uppercase tracking-wider ${

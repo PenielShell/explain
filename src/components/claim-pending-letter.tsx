@@ -1,9 +1,9 @@
 "use client";
 
-import {useEffect, useRef, useState} from"react";
-import {useRouter} from"next/navigation";
-import {useTranslations} from"next-intl";
-import {clearPendingLetter, readPendingLetter} from"@/lib/pending-letter";
+import {useEffect, useRef, useState} from "react";
+import {useRouter} from "next/navigation";
+import {useTranslations} from "next-intl";
+import {clearPendingLetter, readPendingLetter} from "@/lib/pending-letter";
 
 /**
  * Finishes the save the reader started before signing in.
@@ -34,7 +34,7 @@ export default function ClaimPendingLetter() {
       setState("saving");
       try {
         const response = await fetch("/api/letters", {
-          method:"POST",
+          method: "POST",
           headers: {"Content-Type":"application/json"},
           body: JSON.stringify({
             analysis: pending.analysis,

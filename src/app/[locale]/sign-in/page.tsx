@@ -1,7 +1,7 @@
-import {getTranslations} from"next-intl/server";
-import {redirect} from"next/navigation";
-import AuthPanel from"@/components/auth-panel";
-import {getCurrentUser} from"@/lib/supabase-server";
+import {getTranslations} from "next-intl/server";
+import {redirect} from "next/navigation";
+import AuthPanel from "@/components/auth-panel";
+import {getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic ="force-dynamic";
 

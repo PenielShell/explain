@@ -1,12 +1,12 @@
-import {getTranslations} from"next-intl/server";
-import {notFound, redirect} from"next/navigation";
-import DeleteLetterButton from"@/components/delete-letter-button";
-import LetterChat from"@/components/letter-chat";
-import LetterResult from"@/components/letter-result";
-import ReplyDraft from"@/components/reply-draft";
-import {Link} from"@/i18n/navigation";
-import {getLetter} from"@/lib/letters-repo";
-import {createServerSupabase, getCurrentUser} from"@/lib/supabase-server";
+import {getTranslations} from "next-intl/server";
+import {notFound, redirect} from "next/navigation";
+import DeleteLetterButton from "@/components/delete-letter-button";
+import LetterChat from "@/components/letter-chat";
+import LetterResult from "@/components/letter-result";
+import ReplyDraft from "@/components/reply-draft";
+import {Link} from "@/i18n/navigation";
+import {getLetter} from "@/lib/letters-repo";
+import {createServerSupabase, getCurrentUser} from "@/lib/supabase-server";
 
 export const dynamic ="force-dynamic";
 

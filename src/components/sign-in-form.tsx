@@ -1,8 +1,8 @@
 "use client";
 
-import {useState} from"react";
-import {useLocale, useTranslations} from"next-intl";
-import {MAGIC_LINK_TTL_MINUTES} from"@/lib/auth-links";
+import {useState} from "react";
+import {useLocale, useTranslations} from "next-intl";
+import {MAGIC_LINK_TTL_MINUTES} from "@/lib/auth-links";
 
 export default function SignInForm({
   next,
@@ -17,11 +17,11 @@ export default function SignInForm({
 
   const [email, setEmail] = useState("");
   const [state, setState] = useState<
-    | {name:"idle"}
-    | {name:"sending"}
-    | {name:"sent"}
+    | {name: "idle"}
+    | {name: "sending"}
+    | {name: "sent"}
     | {
-        name:"error";
+        name: "error";
         key:
           |"badEmail"
           |"emailRateLimited"
@@ -29,27 +29,27 @@ export default function SignInForm({
           |"sendFailed"
           |"generic";
       }
-  >({name:"idle"});
+  >({name: "idle"});
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    setState({name:"sending"});
+    setState({name: "sending"});
 
     try {
       const response = await fetch("/api/auth/magic-link", {
-        method:"POST",
+        method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({email, locale, next}),
       });
 
       if (response.ok) {
-        setState({name:"sent"});
+        setState({name: "sent"});
         return;
       }
 
       const failure = (await response.json().catch(() => ({}))) as {code?: string};
       setState({
-        name:"error",
+        name: "error",
         key:
           failure.code ==="bad_email"
             ?"badEmail"
@@ -62,7 +62,7 @@ export default function SignInForm({
                 :"generic",
       });
     } catch {
-      setState({name:"error", key:"generic"});
+      setState({name: "error", key: "generic"});
     }
   }
 

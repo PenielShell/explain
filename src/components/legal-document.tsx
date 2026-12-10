@@ -1,6 +1,6 @@
-import {useTranslations} from"next-intl";
-import type {LegalDocument} from"@/lib/legal/content";
-import {missingOperatorFields} from"@/lib/legal/operator";
+import {useTranslations} from "next-intl";
+import type {LegalDocument} from "@/lib/legal/content";
+import {missingOperatorFields} from "@/lib/legal/operator";
 
 /**
  * Renders one legal document on a sheet.

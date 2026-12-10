@@ -1,9 +1,9 @@
 "use client";
 
-import {useState} from"react";
-import {useRouter} from"next/navigation";
-import {useLocale, useTranslations} from"next-intl";
-import {MIN_PASSWORD_LENGTH, checkPassword} from"@/lib/password";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {useLocale, useTranslations} from "next-intl";
+import {MIN_PASSWORD_LENGTH, checkPassword} from "@/lib/password";
 
 type Mode ="signIn" |"signUp";
 
@@ -44,16 +44,16 @@ export default function PasswordForm({
   const [password, setPassword] = useState("");
   const [reveal, setReveal] = useState(false);
   const [state, setState] = useState<
-    | {name:"idle"}
-    | {name:"working"}
-    | {name:"confirm"}
-    | {name:"error"; key: ErrorKey}
-  >({name:"idle"});
+    | {name: "idle"}
+    | {name: "working"}
+    | {name: "confirm"}
+    | {name: "error"; key: ErrorKey}
+  >({name: "idle"});
 
   function switchTo(next: Mode) {
     setMode(next);
     // A failure from the other mode says nothing about this one.
-    setState({name:"idle"});
+    setState({name: "idle"});
   }
 
   async function submit(event: React.FormEvent) {
@@ -65,20 +65,20 @@ export default function PasswordForm({
       const problem = checkPassword(password);
       if (problem) {
         setState({
-          name:"error",
+          name: "error",
           key: `password${problem[0].toUpperCase()}${problem.slice(1)}` as ErrorKey,
         });
         return;
       }
     }
 
-    setState({name:"working"});
+    setState({name: "working"});
 
     try {
       const response = await fetch(
         mode ==="signUp" ?"/api/auth/sign-up" :"/api/auth/sign-in",
         {
-          method:"POST",
+          method: "POST",
           headers: {"Content-Type":"application/json"},
           body: JSON.stringify({email, password, locale, next}),
         },
@@ -100,13 +100,13 @@ export default function PasswordForm({
       }
 
       if (response.ok && body.confirmationSent) {
-        setState({name:"confirm"});
+        setState({name: "confirm"});
         return;
       }
 
-      setState({name:"error", key: mapCode(body.code)});
+      setState({name: "error", key: mapCode(body.code)});
     } catch {
-      setState({name:"error", key:"generic"});
+      setState({name: "error", key: "generic"});
     }
   }
 

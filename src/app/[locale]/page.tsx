@@ -1,7 +1,7 @@
-import {useTranslations} from"next-intl";
-import LocaleSwitcher from"@/components/locale-switcher";
-import Logo from"@/components/logo";
-import {Link} from"@/i18n/navigation";
+import {useTranslations} from "next-intl";
+import LocaleSwitcher from "@/components/locale-switcher";
+import Logo from "@/components/logo";
+import {Link} from "@/i18n/navigation";
 
 const FEATURE_KEYS = ["photo","clarity","structure","deadlines","sources","drafts","archive","questions","languages","privacy",
 ] as const;
@@ -95,7 +95,7 @@ export default function HomePage() {
               not depend on an emailed link arriving and still being valid. */}
           <p className="mt-6 text-base/relaxed text-ink-soft">
             <Link
-              href={{pathname:"/sign-in", query: {mode:"signup"}}}
+              href={{pathname: "/sign-in", query: {mode: "signup"}}}
               className="underline decoration-dotted underline-offset-4 transition-colors hover:text-stamp"
             >
               {t("createAccount")}

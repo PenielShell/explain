@@ -1,9 +1,9 @@
 "use client";
 
-import {useTransition} from"react";
-import {useLocale, useTranslations} from"next-intl";
-import {usePathname, useRouter} from"@/i18n/navigation";
-import {routing} from"@/i18n/routing";
+import {useTransition} from "react";
+import {useLocale, useTranslations} from "next-intl";
+import {usePathname, useRouter} from "@/i18n/navigation";
+import {routing} from "@/i18n/routing";
 
 // Swaps the locale prefix on the current path, keeping the reader in place.
 export default function LocaleSwitcher() {

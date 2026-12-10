@@ -1,5 +1,5 @@
-import SignedInNav from"@/components/signed-in-nav";
-import {getCurrentUser} from"@/lib/supabase-server";
+import SignedInNav from "@/components/signed-in-nav";
+import {getCurrentUser} from "@/lib/supabase-server";
 
 /**
  * A standing indication that the reader is signed in, on every page.
