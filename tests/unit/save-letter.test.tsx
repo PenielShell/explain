@@ -201,6 +201,59 @@ describe("saving a letter while signed in", () => {
     });
   });
 
+  describe("when the session has gone", () => {
+    // requireUser answers 401 once a session expires or is revoked in
+    // another tab. signedIn is a prop fixed at render, so without this the
+    // reader is left pressing a button that can never succeed, and the
+    // analysis only exists in memory.
+    const unauthorised = () =>
+      vi.mocked(fetch).mockResolvedValue(
+        new Response(JSON.stringify({error: "Unauthorized."}), {status: 401}),
+      );
+
+    afterEach(() => localStorage.clear());
+
+    it("says what happened rather than a generic failure", async () => {
+      unauthorised();
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+      expect(screen.getByRole("alert").textContent).toMatch(/session ended/i);
+    });
+
+    it("offers the sign-in form instead of the dead button", async () => {
+      unauthorised();
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() => expect(screen.getByLabelText(/email/i)).toBeTruthy());
+      expect(
+        screen.queryByRole("button", {name: /save to my letters/i}),
+      ).toBeNull();
+    });
+
+    it("parks the letter so signing in picks it up", async () => {
+      // Otherwise the reader re-authenticates and finds the letter gone.
+      unauthorised();
+      renderSave(true);
+
+      await userEvent.click(
+        screen.getByRole("button", {name: /save to my letters/i}),
+      );
+
+      await waitFor(() =>
+        expect(localStorage.getItem("explain.pendingLetter")).not.toBeNull(),
+      );
+    });
+  });
+
   it("can be dismissed", async () => {
     const {container} = renderSave(true);
 

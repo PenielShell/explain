@@ -274,14 +274,9 @@ input:not([type="checkbox"]):not([type="radio"]),
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     background-color: var(--canvas);
+    /* Unprefixed only: the build adds the -webkit- form. Writing both
+       here, in this order, makes it drop the standard property. */
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  dialog::backdrop {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: rgb(20 17 14 / 72%);
   }
 }
 
@@ -534,5 +529,16 @@ dialog[open]::backdrop {
 @starting-style {
   dialog[open]::backdrop {
     opacity: 0;
+  }
+}
+
+/* After the base rule, not before it: @media carries no specificity, so an
+   override declared earlier simply loses to the rule it meant to override. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop {
+    /* Unprefixed only: the build adds the -webkit- form. Writing both
+       here, in this order, makes it drop the standard property. */
+    backdrop-filter: none;
+    background-color: rgb(20 17 14 / 82%);
   }
 }

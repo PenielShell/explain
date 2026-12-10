@@ -59,9 +59,9 @@ export default function ClaimPendingLetter() {
     })();
   }, [router]);
 
-  if (state ==="idle") return null;
+  if (state === "idle") return null;
 
-  if (state ==="error") {
+  if (state === "error") {
     return (
       <p
         role="alert"
@@ -77,7 +77,7 @@ export default function ClaimPendingLetter() {
       role="status"
       className="sheet p-4 text-sm text-ink"
     >
-      {state ==="saving" ? t("saving") : `${t("savedTitle")} — ${t("savedDetail")}`}
+      {state === "saving" ? t("saving") : `${t("savedTitle")} — ${t("savedDetail")}`}
     </p>
   );
 }

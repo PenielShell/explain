@@ -23,11 +23,11 @@ export default function SignInForm({
     | {
         name: "error";
         key:
-          |"badEmail"
-          |"emailRateLimited"
-          |"rateLimited"
-          |"sendFailed"
-          |"generic";
+          | "badEmail"
+          | "emailRateLimited"
+          | "rateLimited"
+          | "sendFailed"
+          | "generic";
       }
   >({name: "idle"});
 
@@ -51,13 +51,13 @@ export default function SignInForm({
       setState({
         name: "error",
         key:
-          failure.code ==="bad_email"
+          failure.code === "bad_email"
             ?"badEmail"
-            : failure.code ==="email_rate_limited"
+            : failure.code === "email_rate_limited"
               ?"emailRateLimited"
-              : failure.code ==="rate_limited"
+              : failure.code === "rate_limited"
                 ?"rateLimited"
-              : failure.code ==="send_failed"
+              : failure.code === "send_failed"
                 ?"sendFailed"
                 :"generic",
       });
@@ -66,7 +66,7 @@ export default function SignInForm({
     }
   }
 
-  if (state.name ==="sent") {
+  if (state.name === "sent") {
     return (
       <p
         role="status"
@@ -81,7 +81,7 @@ export default function SignInForm({
     <form onSubmit={send} className="flex flex-col gap-4">
       {linkProblem ? (
         <p role="alert" className="border border-dashed border-stamp/45 p-4 text-sm">
-          {tError(linkProblem ==="browser" ?"otherBrowser" :"link")}
+          {tError(linkProblem === "browser" ?"otherBrowser" :"link")}
         </p>
       ) : null}
 
@@ -100,13 +100,13 @@ export default function SignInForm({
 
       <button
         type="submit"
-        disabled={state.name ==="sending"}
+        disabled={state.name === "sending"}
         className="self-start bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
       >
-        {state.name ==="sending" ? t("sending") : t("sendLink")}
+        {state.name === "sending" ? t("sending") : t("sendLink")}
       </button>
 
-      {state.name ==="error" ? (
+      {state.name === "error" ? (
         <p role="alert" className="text-base text-stamp">
           {tError(state.key)}
         </p>

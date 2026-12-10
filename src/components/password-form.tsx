@@ -8,16 +8,16 @@ import {MIN_PASSWORD_LENGTH, checkPassword} from "@/lib/password";
 type Mode ="signIn" |"signUp";
 
 type ErrorKey =
-  |"invalidCredentials"
-  |"emailNotConfirmed"
-  |"rateLimited"
-  |"passwordTooShort"
-  |"passwordTooLong"
-  |"passwordTooCommon"
-  |"passwordRejected"
-  |"signUpFailed"
-  |"noAuth"
-  |"generic";
+  | "invalidCredentials"
+  | "emailNotConfirmed"
+  | "rateLimited"
+  | "passwordTooShort"
+  | "passwordTooLong"
+  | "passwordTooCommon"
+  | "passwordRejected"
+  | "signUpFailed"
+  | "noAuth"
+  | "generic";
 
 /**
  * Signing in, or opening an account, with an email address and a password.
@@ -61,7 +61,7 @@ export default function PasswordForm({
 
     // Only when opening an account. Checking a password being used to sign in
     // would lock out anyone whose existing password predates these rules.
-    if (mode ==="signUp") {
+    if (mode === "signUp") {
       const problem = checkPassword(password);
       if (problem) {
         setState({
@@ -76,7 +76,7 @@ export default function PasswordForm({
 
     try {
       const response = await fetch(
-        mode ==="signUp" ?"/api/auth/sign-up" :"/api/auth/sign-in",
+        mode === "signUp" ?"/api/auth/sign-up" :"/api/auth/sign-in",
         {
           method: "POST",
           headers: {"Content-Type":"application/json"},
@@ -110,14 +110,26 @@ export default function PasswordForm({
     }
   }
 
-  if (state.name ==="confirm") {
+  if (state.name  === "confirm") {
     return (
-      <p
+      <div
         role="status"
         className="border border-dashed border-ink-faint/40 p-5 text-sm/relaxed"
       >
-        {t("confirmSent", {email})}
-      </p>
+        <p>{t("confirmSent", {email})}</p>
+
+        {/* The message tells an existing account holder to go back and sign
+            in, so there has to be something to go back with. Changing state
+            pushes no history entry, so the browser's own Back button leaves
+            the page entirely. */}
+        <button
+          type="button"
+          onClick={() => switchTo("signIn")}
+          className="press mt-4 border border-paper-edge px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink hover:border-ink"
+        >
+          {t("signIn")}
+        </button>
+      </div>
     );
   }
 
@@ -172,7 +184,7 @@ export default function PasswordForm({
             // Tells a password manager whether to offer a saved password or to
             // generate one, which it cannot work out from the markup alone.
             autoComplete={
-              mode ==="signUp" ?"new-password" :"current-password"
+              mode === "signUp" ?"new-password" :"current-password"
             }
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -190,7 +202,7 @@ export default function PasswordForm({
             {reveal ? t("hidePassword") : t("showPassword")}
           </button>
 
-          {mode ==="signUp" ? (
+          {mode === "signUp" ? (
             <p className="font-mono text-[0.65rem] text-ink-faint">
               {t("passwordHint", {count: MIN_PASSWORD_LENGTH})}
             </p>
@@ -199,17 +211,17 @@ export default function PasswordForm({
 
         <button
           type="submit"
-          disabled={state.name ==="working"}
+          disabled={state.name === "working"}
           className="press self-start bg-ink px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
         >
-          {state.name ==="working"
+          {state.name === "working"
             ? t("working")
-            : mode ==="signUp"
+            : mode === "signUp"
               ? t("createAccount")
               : t("signInAction")}
         </button>
 
-        {state.name ==="error" ? (
+        {state.name === "error" ? (
           <p role="alert" className="text-base text-stamp">
             {tError(state.key)}
           </p>
@@ -222,25 +234,25 @@ export default function PasswordForm({
 /** Maps a server error code onto an `AuthError` message key. */
 function mapCode(code: string | undefined): ErrorKey {
   switch (code) {
-    case"invalid_credentials":
-      return"invalidCredentials";
-    case"email_not_confirmed":
-      return"emailNotConfirmed";
-    case"rate_limited":
-      return"rateLimited";
-    case"password_tooShort":
-      return"passwordTooShort";
-    case"password_tooLong":
-      return"passwordTooLong";
-    case"password_tooCommon":
-      return"passwordTooCommon";
-    case"password_rejected":
-      return"passwordRejected";
-    case"sign_up_failed":
-      return"signUpFailed";
-    case"no_auth":
-      return"noAuth";
+    case "invalid_credentials":
+      return "invalidCredentials";
+    case "email_not_confirmed":
+      return "emailNotConfirmed";
+    case "rate_limited":
+      return "rateLimited";
+    case "password_tooShort":
+      return "passwordTooShort";
+    case "password_tooLong":
+      return "passwordTooLong";
+    case "password_tooCommon":
+      return "passwordTooCommon";
+    case "password_rejected":
+      return "passwordRejected";
+    case "sign_up_failed":
+      return "signUpFailed";
+    case "no_auth":
+      return "noAuth";
     default:
-      return"generic";
+      return "generic";
   }
 }

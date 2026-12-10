@@ -87,11 +87,11 @@ export default function LetterChat({
           {turns.map((turn, index) => (
             <li
               key={index}
-              className={turn.role ==="user" ?"" :"border-l-2 border-black/10 pl-4 dark:border-white/15"}
+              className={turn.role === "user" ?"" :"border-l-2 border-black/10 pl-4 dark:border-white/15"}
             >
               <p
                 className={`text-sm/relaxed whitespace-pre-line ${
-                  turn.role ==="user" ?"font-semibold" :""
+                  turn.role === "user" ?"font-semibold" :""
                 }`}
               >
                 {turn.content}

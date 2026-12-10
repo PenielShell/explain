@@ -41,11 +41,11 @@ export default async function SignInPage({
           <AuthPanel
             next={next ??"/letters"}
             linkProblem={
-              error ==="link" || error ==="browser" ? error : undefined
+              error === "link" || error === "browser" ? error : undefined
             }
             // `?mode=signup` arrives from the start page, so that link opens
             // on the form it promised rather than on sign-in.
-            startInSignUp={mode ==="signup"}
+            startInSignUp={mode === "signup"}
           />
         </div>
       </div>

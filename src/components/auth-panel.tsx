@@ -53,12 +53,12 @@ export default function AuthPanel({
                 :"border border-paper-edge-faint/40 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-wider text-ink-soft transition-colors hover:border-ink hover:text-ink"
             }
           >
-            {t(option ==="password" ?"methodPassword" :"methodLink")}
+            {t(option === "password" ?"methodPassword" :"methodLink")}
           </button>
         ))}
       </div>
 
-      {method ==="password" ? (
+      {method === "password" ? (
         <PasswordForm next={next} startInSignUp={startInSignUp} />
       ) : (
         <SignInForm next={next} linkProblem={linkProblem} />

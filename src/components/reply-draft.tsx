@@ -127,7 +127,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         </button>
       </form>
 
-      {result.kind ==="refused" ? (
+      {result.kind === "refused" ? (
         <div
           role="status"
           className="mt-5 border border-dashed border-stamp/45 p-5"
@@ -139,7 +139,7 @@ export default function ReplyDraft({letterId}: {letterId: string}) {
         </div>
       ) : null}
 
-      {result.kind ==="draft" ? (
+      {result.kind === "draft" ? (
         <div className="mt-5 flex flex-col gap-4">
           {result.subject ? (
             <p className="text-sm">

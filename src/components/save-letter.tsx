@@ -21,12 +21,13 @@ type State =
   | {
       name: "error";
       key:
-        |"badEmail"
-        |"emailRateLimited"
-        |"rateLimited"
-        |"sendFailed"
-        |"saveFailed"
-        |"generic";
+        | "badEmail"
+        | "emailRateLimited"
+        | "rateLimited"
+        | "sendFailed"
+        | "saveFailed"
+        | "sessionExpired"
+        | "generic";
     }
   | {name: "dismissed"};
 
@@ -54,10 +55,16 @@ export default function SaveLetter({
   const tError = useTranslations("AuthError");
   const locale = useLocale();
   const [state, setState] = useState<State>({name: "offer"});
+  /**
+   * Set when the server says the session is gone. `signedIn` is a prop fixed
+   * at render, so without this the component would go on offering a direct
+   * save that can only ever fail.
+   */
+  const [sessionLost, setSessionLost] = useState(false);
   const [email, setEmail] = useState("");
   const router = useRouter();
 
-  if (state.name ==="dismissed") return null;
+  if (state.name === "dismissed") return null;
 
   /** Signed in: no email, no link, just write it to their archive. */
   async function saveNow() {
@@ -69,6 +76,18 @@ export default function SaveLetter({
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({analysis, letterTypeKey, language: locale}),
       });
+
+      if (response.status === 401) {
+        // A session can expire, or be signed out in another tab, between
+        // this page rendering and this click. Retrying cannot succeed, and
+        // navigating away would lose the analysis, which exists only in
+        // memory. Park it where the sign-in flow will collect it, then hand
+        // the reader the sign-in form instead of a button that cannot work.
+        storePendingLetter({analysis, letterTypeKey, locale});
+        setSessionLost(true);
+        setState({name: "error", key: "sessionExpired"});
+        return;
+      }
 
       if (!response.ok) {
         setState({name: "error", key: "saveFailed"});
@@ -120,13 +139,13 @@ export default function SaveLetter({
         code?: string;
       };
       const key =
-        failure.code ==="bad_email"
+        failure.code === "bad_email"
           ?"badEmail"
-          : failure.code ==="email_rate_limited"
+          : failure.code === "email_rate_limited"
             ?"emailRateLimited"
-            : failure.code ==="rate_limited"
+            : failure.code === "rate_limited"
               ?"rateLimited"
-            : failure.code ==="send_failed"
+            : failure.code === "send_failed"
               ?"sendFailed"
               :"generic";
       setState({name: "error", key});
@@ -135,7 +154,7 @@ export default function SaveLetter({
     }
   }
 
-  if (state.name ==="saved") {
+  if (state.name === "saved") {
     return (
       <section role="status" className="sheet p-6">
         <h2 className="text-base font-semibold">{t("savedTitle")}</h2>
@@ -152,7 +171,7 @@ export default function SaveLetter({
     );
   }
 
-  if (signedIn) {
+  if (signedIn && !sessionLost) {
     return (
       <section className="sheet p-6">
         <h2 className="text-base font-semibold">{t("saveTitle")}</h2>
@@ -164,10 +183,10 @@ export default function SaveLetter({
           <button
             type="button"
             onClick={saveNow}
-            disabled={state.name ==="saving"}
+            disabled={state.name === "saving"}
             className="press bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper hover:bg-stamp disabled:opacity-50"
           >
-            {state.name ==="saving" ? t("saving") : t("saveCta")}
+            {state.name === "saving" ? t("saving") : t("saveCta")}
           </button>
           <button
             type="button"
@@ -178,7 +197,7 @@ export default function SaveLetter({
           </button>
         </div>
 
-        {state.name ==="error" ? (
+        {state.name === "error" ? (
           <p role="alert" className="mt-3 text-base text-stamp">
             {tError(state.key)}
           </p>
@@ -187,7 +206,7 @@ export default function SaveLetter({
     );
   }
 
-  if (state.name ==="sent") {
+  if (state.name === "sent") {
     return (
       <section
         role="status"
@@ -228,10 +247,10 @@ export default function SaveLetter({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={state.name ==="sending"}
+            disabled={state.name === "sending"}
             className="bg-ink px-6 py-3 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-stamp disabled:opacity-50"
           >
-            {state.name ==="sending" ? t("sending") : t("sendLink")}
+            {state.name === "sending" ? t("sending") : t("sendLink")}
           </button>
           <button
             type="button"
@@ -242,7 +261,7 @@ export default function SaveLetter({
           </button>
         </div>
 
-        {state.name ==="error" ? (
+        {state.name === "error" ? (
           <p role="alert" className="text-base text-stamp">
             {tError(state.key)}
           </p>

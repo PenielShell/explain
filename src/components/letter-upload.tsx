@@ -19,12 +19,12 @@ const ACCEPT_ATTRIBUTE = [...ACCEPTED_IMAGE_TYPES, ACCEPTED_PDF_TYPE].join(",");
 const MAX_MEGABYTES = MAX_UPLOAD_BYTES / 1024 / 1024;
 
 type Phase =
-  |"compressing"
-  |"uploading"
-  |"classifying"
-  |"retrieving"
-  |"reading"
-  |"retrying";
+  | "compressing"
+  | "uploading"
+  | "classifying"
+  | "retrieving"
+  | "reading"
+  | "retrying";
 
 /**
  * Keys that exist under the `UploadError` namespace. Typed as a union rather
@@ -33,13 +33,13 @@ type Phase =
  */
 type UploadErrorKey =
   | UploadRejection
-  |"decode"
-  |"declined"
-  |"invalidResult"
-  |"rateLimited"
-  |"unreachable"
-  |"noApiKey"
-  |"generic";
+  | "decode"
+  | "declined"
+  | "invalidResult"
+  | "rateLimited"
+  | "unreachable"
+  | "noApiKey"
+  | "generic";
 
 type State =
   | {name: "idle"}
@@ -130,44 +130,44 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
     let letterTypeKey: string | null = null;
 
     for await (const message of readSse(response.body)) {
-      if (message.event ==="status") {
+      if (message.event === "status") {
         const {phase} = message.data as {phase: Phase};
         // A retry restarts the summary, so drop what was drawn so far.
-        if (phase ==="retrying") summary ="";
+        if (phase === "retrying") summary ="";
         setState({name: "working", phase, summary});
         continue;
       }
 
-      if (message.event ==="classified") {
+      if (message.event === "classified") {
         letterTypeKey = (message.data as {letterType?: string}).letterType ?? null;
         continue;
       }
 
-      if (message.event ==="sources") {
+      if (message.event === "sources") {
         // Informational; the result event carries what the UI renders.
         continue;
       }
 
-      if (message.event ==="summary") {
+      if (message.event === "summary") {
         const {delta} = message.data as {delta: string};
         summary += delta;
         setState({name: "working", phase: "reading", summary});
         continue;
       }
 
-      if (message.event ==="result") {
+      if (message.event === "result") {
         const {analysis} = message.data as {analysis: LetterAnalysis};
         setState({name: "done", analysis, letterTypeKey});
         return;
       }
 
-      if (message.event ==="unreadable") {
+      if (message.event === "unreadable") {
         const {reason} = message.data as {reason: string | null};
         setState({name: "retake", reason});
         return;
       }
 
-      if (message.event ==="error") {
+      if (message.event === "error") {
         const {code} = message.data as {code?: string};
         setState({name: "error", messageKey: mapCode(code)});
         return;
@@ -178,7 +178,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
     setState({name: "error", messageKey: "generic"});
   }
 
-  if (state.name ==="done") {
+  if (state.name === "done") {
     return (
       <div className="flex flex-col gap-6">
         <LetterResult analysis={state.analysis} onStartOver={reset} />
@@ -220,7 +220,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
         onChange={(event) => choose(event.target.files?.[0])}
       />
 
-      {state.name ==="working" ? (
+      {state.name === "working" ? (
         <WorkingPanel phase={state.phase} summary={state.summary} />
       ) : (
         <div className="mt-8 flex flex-col gap-4">
@@ -253,7 +253,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
             </p>
           </div>
 
-          {state.name ==="ready" ? (
+          {state.name === "ready" ? (
             <div className="flex flex-wrap items-center gap-3 border-y border-ink-faint/30 py-4">
               <p className="min-w-0 flex-1 truncate text-sm">
                 {t("selectedFile", {
@@ -278,7 +278,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
             </div>
           ) : null}
 
-          {state.name ==="retake" ? (
+          {state.name === "retake" ? (
             <div
               role="status"
               className="border border-dashed border-stamp/45 p-5"
@@ -305,7 +305,7 @@ export default function LetterUpload({signedIn}: {signedIn?: boolean}) {
             </div>
           ) : null}
 
-          {state.name ==="error" ? (
+          {state.name === "error" ? (
             <div role="alert" className="border border-stamp/50 p-5">
               <p className="text-sm">
                 {tError(state.messageKey, {megabytes: MAX_MEGABYTES})}
@@ -359,23 +359,23 @@ function WorkingPanel({phase, summary}: {phase: Phase; summary: string}) {
 /** Maps a server error code onto an `UploadError` message key. */
 function mapCode(code: string | undefined): UploadErrorKey {
   switch (code) {
- case"too_large":
- return"tooLarge";
- case"bad_type":
- return"badType";
- case"empty_file":
- return"empty";
- case"declined":
- return"declined";
- case"invalid_result":
- return"invalidResult";
- case"rate_limited":
- return"rateLimited";
- case"unreachable":
- return"unreachable";
- case"no_api_key":
- return"noApiKey";
+ case "too_large":
+ return "tooLarge";
+ case "bad_type":
+ return "badType";
+ case "empty_file":
+ return "empty";
+ case "declined":
+ return "declined";
+ case "invalid_result":
+ return "invalidResult";
+ case "rate_limited":
+ return "rateLimited";
+ case "unreachable":
+ return "unreachable";
+ case "no_api_key":
+ return "noApiKey";
     default:
- return"generic";
+ return "generic";
   }
 }

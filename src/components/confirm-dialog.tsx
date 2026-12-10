@@ -63,7 +63,7 @@ function ConfirmDialogPanel({
     if (!dialog) return;
 
     // Guarded: happy-dom and older browsers may not implement showModal.
-    if (typeof dialog.showModal ==="function" && !dialog.open) {
+    if (typeof dialog.showModal === "function" && !dialog.open) {
       dialog.showModal();
     }
 

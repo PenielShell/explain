@@ -1,6 +1,7 @@
 import {getTranslations} from "next-intl/server";
 import {notFound, redirect} from "next/navigation";
 import DeleteLetterButton from "@/components/delete-letter-button";
+import SignedInBar from "@/components/signed-in-bar";
 import LetterChat from "@/components/letter-chat";
 import LetterResult from "@/components/letter-result";
 import ReplyDraft from "@/components/reply-draft";
@@ -41,38 +42,42 @@ export default async function LetterPage({
     .order("created_at", {ascending: true});
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
-      <Link
-        href="/letters"
-        className="font-mono text-xs uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
-      >
-        {t("back")}
-      </Link>
+    <>
+      <SignedInBar />
 
-      <div className="mt-6 flex flex-col gap-6">
-        {letter.analysis ? (
-          <LetterResult analysis={letter.analysis} />
-        ) : (
-          <p className="sheet p-6 text-base/relaxed">{letter.explanation}</p>
-        )}
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
+        <Link
+          href="/letters"
+          className="font-mono text-xs uppercase tracking-wider text-canvas-ink/70 underline decoration-dotted underline-offset-4 hover:text-canvas-ink"
+        >
+          {t("back")}
+        </Link>
 
-        <LetterChat
-          letterId={letter.id}
-          initialMessages={(messages ?? []).map((message) => ({
-            role: message.role as"user" |"assistant",
-            content: message.content,
-            citations: Array.isArray(message.citations)
-              ? (message.citations as string[])
-              : [],
-          }))}
-        />
+        <div className="mt-6 flex flex-col gap-6">
+          {letter.analysis ? (
+            <LetterResult analysis={letter.analysis} />
+          ) : (
+            <p className="sheet p-6 text-base/relaxed">{letter.explanation}</p>
+          )}
 
-        <ReplyDraft letterId={letter.id} />
+          <LetterChat
+            letterId={letter.id}
+            initialMessages={(messages ?? []).map((message) => ({
+              role: message.role as"user" |"assistant",
+              content: message.content,
+              citations: Array.isArray(message.citations)
+                ? (message.citations as string[])
+                : [],
+            }))}
+          />
 
-        <div className="ink-rule mt-2 pt-6 border-t">
-          <DeleteLetterButton letterId={letter.id} />
+          <ReplyDraft letterId={letter.id} />
+
+          <div className="ink-rule mt-2 pt-6 border-t">
+            <DeleteLetterButton letterId={letter.id} />
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
